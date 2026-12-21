@@ -1,0 +1,15 @@
+.grid-mascotas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+
+    // Tablets.
+    @media (min-width: 768px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    // Escritorio.
+    @media (min-width: 1200px) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
