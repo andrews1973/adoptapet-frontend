@@ -1,5 +1,5 @@
 
-// Obtiene las especies desde el backend.
+// Servicio	Comunicación con APIs o servicios externos. Obtiene las especies desde el backend.
 import api from "../api/axios.js";
 
 // Obtiene todas las especies disponibles.

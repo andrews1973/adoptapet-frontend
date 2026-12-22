@@ -1,45 +1,26 @@
 
-import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
-import { getMascotaById } from "../servicios/mascota.service.js";
+import useMascota from "../hooks/useMascota.js";
+import calcularEdad from "../helpers/calcularEdad.js";
 import "./DetalleMascota.scss";
 
+// Formatea el tamaño para mostrarlo correctamente.
+const formatearTamano = (tamano) => {
+    const tamanos = {
+        pequeno: "Pequeño",
+        mediano: "Mediano",
+        grande: "Grande",
+    };
+
+    return tamanos[tamano] || tamano;
+};
+
 function DetalleMascota() {
+    // Recuperamos el ID de la mascota desde la URL.
     const { id } = useParams();
 
-    const [mascota, setMascota] = useState(null);
-    const [cargando, setCargando] = useState(true);
-    const [error, setError] = useState(null);
-
-    useEffect(() => {
-        const cargarMascota = async () => {
-            try {
-                setCargando(true);
-                setError(null);
-
-                const data = await getMascotaById(id);
-                setMascota(data.mascota);
-            } catch (error) {
-                console.error("Error cargando la mascota:", error);
-                setError("No se ha podido cargar la información de la mascota.");
-            } finally {
-                setCargando(false);
-            }
-        };
-
-        cargarMascota();
-    }, [id]);
-
-    // Formatea el tamaño para mostrarlo correctamente.
-    const formatearTamano = (tamano) => {
-        const tamanos = {
-            pequeno: "Pequeño",
-            mediano: "Mediano",
-            grande: "Grande",
-        };
-
-        return tamanos[tamano] || tamano;
-    };
+    // Obtenemos los datos y estados mediante nuestro hook.
+    const { mascota, cargando, error } = useMascota(id);
 
     if (cargando) {
         return <p>Cargando información de la mascota...</p>;
@@ -93,6 +74,11 @@ function DetalleMascota() {
                             <span>Tamaño</span>
                             <strong>{formatearTamano(mascota.tamano)}</strong>
                         </div>
+
+                        <div>
+                            <span>Edad</span>
+                            <strong>{calcularEdad(mascota.fechaNacimiento)}</strong>
+                        </div>
                     </div>
 
                     <div className="detalle-mascota__descripcion">
@@ -110,3 +96,4 @@ function DetalleMascota() {
 }
 
 export default DetalleMascota;
+

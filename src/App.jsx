@@ -1,16 +1,30 @@
+
 import { BrowserRouter, Routes, Route } from "react-router";
+
+import PublicLayout from "./layouts/PublicLayout.jsx";
+import AdminLayout from "./layouts/AdminLayout.jsx";
+
 import Catalogo from "./pages/Catalogo.jsx";
 import DetalleMascota from "./pages/DetalleMascota.jsx";
+
+import DashboardAdmin from "./pages/admin/DashboardAdmin.jsx";
+import MascotasAdmin from "./pages/admin/MascotasAdmin.jsx";
 
 function App() {
     return (
         <BrowserRouter>
             <Routes>
-                {/* Catálogo de mascotas */}
-                <Route path="/" element={<Catalogo />} />
+                {/* Zona pública */}
+                <Route element={<PublicLayout />}>
+                    <Route path="/" element={<Catalogo />} />
+                    <Route path="/mascotas/:id" element={<DetalleMascota />} />
+                </Route>
 
-                {/* Ficha individual de una mascota */}
-                <Route path="/mascotas/:id" element={<DetalleMascota />} />
+                {/* Zona administrativa */}
+                <Route path="/admin" element={<AdminLayout />}>
+                    <Route index element={<DashboardAdmin />} />
+                    <Route path="mascotas" element={<MascotasAdmin />} />
+                </Route>
             </Routes>
         </BrowserRouter>
     );
