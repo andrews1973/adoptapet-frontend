@@ -1,4 +1,3 @@
-
 .mascota-card {
     overflow: hidden;
     border: 1px solid var(--color-borde);
@@ -51,6 +50,25 @@
             text-transform: capitalize;
         }
     }
+
+    &__boton {
+        display: inline-block;
+        margin-top: 1rem;
+        padding: 0.65rem 1.2rem;
+        background-color: #329D98;
+        color: #FFFFFF;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        text-align: center;
+        transition: background-color 0.2s ease;
+
+        &:hover {
+            background-color: #ffffff;
+            border: 1px solid #329D98;
+        }
+    }
+
 
     // Características de la mascota.
     &__detalles {

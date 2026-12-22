@@ -1,0 +1,125 @@
+
+.detalle-mascota {
+    width: 90%;
+    max-width: 1100px;
+    margin: 2rem auto;
+
+    &__volver {
+        display: inline-block;
+        margin-bottom: 1.5rem;
+        color: #287F7D;
+        text-decoration: none;
+        font-weight: 600;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    &__contenido {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 1.5rem;
+        background-color: #FFFFFF;
+        border: 1px solid #DCE7E5;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(35, 64, 79, 0.08);
+    }
+
+    &__imagen {
+        width: 100%;
+        height: 280px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #FCFAF4;
+        border-radius: 10px;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        span {
+            color: #647780;
+        }
+    }
+
+    &__informacion {
+        h1 {
+            margin: 0 0 0.5rem;
+            color: #23404F;
+            font-size: 2rem;
+        }
+    }
+
+    &__especie {
+        margin-bottom: 1.5rem;
+        color: #647780;
+        font-size: 1.1rem;
+    }
+
+    &__caracteristicas {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        margin-bottom: 2rem;
+
+        div {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            padding: 1rem;
+            background-color: #FCFAF4;
+            border-radius: 8px;
+        }
+
+        span {
+            color: #647780;
+            font-size: 0.9rem;
+        }
+
+        strong {
+            color: #23404F;
+        }
+    }
+
+    &__descripcion {
+        h2 {
+            margin-bottom: 0.75rem;
+            color: #23404F;
+            font-size: 1.3rem;
+        }
+
+        p {
+            color: #647780;
+            line-height: 1.7;
+        }
+    }
+
+    &__estado {
+        display: inline-block;
+        margin-top: 1.5rem;
+        padding: 0.6rem 1rem;
+        color: #287F7D;
+        background-color: #E8F4F2;
+        border-radius: 20px;
+        font-weight: 600;
+    }
+
+    // Tablets y escritorio.
+    @media (min-width: 768px) {
+        &__contenido {
+            grid-template-columns: 1fr 1fr;
+            align-items: start;
+            padding: 2rem;
+        }
+
+        &__imagen {
+            height: 380px;
+        }
+    }
+}

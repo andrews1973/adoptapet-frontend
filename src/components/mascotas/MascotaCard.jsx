@@ -1,8 +1,10 @@
+
+import { Link } from "react-router";
 import "./MascotaCard.scss";
-// recibiendo una prop llamada mascota mediante desestructuración. no necesita saber de dónde vienen los datos. 
-// Simplemente recibe una mascota y la representa.
+
+// Recibe una mascota y la representa.
 function MascotaCard({ mascota }) {
-    // Formatea el tamaño para mostrarlo correctamente.
+    // Formatea el texto de tamaño para mostrarlo correctamente.
     const formatearTamano = (tamano) => {
         const tamanos = {
             pequeno: "Pequeño",
@@ -12,6 +14,7 @@ function MascotaCard({ mascota }) {
 
         return tamanos[tamano] || tamano;
     };
+
     return (
         <article className="mascota-card">
 
@@ -31,12 +34,19 @@ function MascotaCard({ mascota }) {
             <div className="mascota-card__contenido">
                 <h2>{mascota.nombre}</h2>
 
-                <p>{mascota.especie?.nombre} · {mascota.raza || "Sin raza"}</p>
+                <p>
+                    {mascota.especie?.nombre} · {mascota.raza || "Sin raza"}
+                </p>
 
                 <div className="mascota-card__detalles">
                     <span>{mascota.sexo}</span>
                     <span>{formatearTamano(mascota.tamano)}</span>
                 </div>
+
+                {/* Enlace a la ficha individual. */}
+                <Link className="mascota-card__boton" to={`/mascotas/${mascota.id}`}>
+                    Ver detalles
+                </Link>
             </div>
 
         </article>

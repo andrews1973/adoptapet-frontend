@@ -16,6 +16,11 @@ export const getMascotas = async (filtros = {}, paginacion = {}) => {
 
     return response.data;
 };
-
-
 // GET /api/v1/mascotas?especieId=1&sexo=hembra&tamano=mediano&edadMin=1&edadMax=5&pagina=1&limite=9
+
+// Obtiene una mascota concreta mediante su ID.
+export const getMascotaById = async (id) => {
+    const response = await api.get(`/mascotas/${id}`);
+
+    return response.data;
+};
