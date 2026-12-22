@@ -1,8 +1,42 @@
+
 .catalogo {
     padding: 1.5rem;
 
     h1 {
         margin-bottom: 1.5rem;
         text-align: center;
+    }
+
+    // Paginación del catálogo.
+    &__paginacion {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+        margin-top: 2rem;
+
+        span {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        button {
+            padding: 0.6rem 1rem;
+            border: 1px solid #ccc;
+            border-radius: 0.4rem;
+            background-color: #fff;
+            color: #333;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+
+            &:hover:not(:disabled) { /*aplico el efecto al pasar el ratón, excepto cuando el botón está desactivado*/
+                background-color: #f0f0f0;
+            }
+
+            &:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+        }
     }
 }
