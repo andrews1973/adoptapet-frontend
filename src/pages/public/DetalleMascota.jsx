@@ -1,7 +1,7 @@
 
 import { Link, useParams } from "react-router";
-import useMascota from "../hooks/useMascota.js";
-import calcularEdad from "../helpers/calcularEdad.js";
+import useMascota from "../../hooks/useMascota.js";
+import calcularEdad from "../../helpers/calcularEdad.js";
 import "./DetalleMascota.scss";
 
 // Formatea el tamaño para mostrarlo correctamente.

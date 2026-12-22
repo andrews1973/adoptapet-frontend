@@ -4,8 +4,8 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import PublicLayout from "./layouts/PublicLayout.jsx";
 import AdminLayout from "./layouts/AdminLayout.jsx";
 
-import Catalogo from "./pages/Catalogo.jsx";
-import DetalleMascota from "./pages/DetalleMascota.jsx";
+import Catalogo from "./pages/public/Catalogo.jsx";
+import DetalleMascota from "./pages/public/DetalleMascota.jsx";
 
 import DashboardAdmin from "./pages/admin/DashboardAdmin.jsx";
 import MascotasAdmin from "./pages/admin/MascotasAdmin.jsx";

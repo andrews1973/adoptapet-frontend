@@ -1,11 +1,11 @@
 
 import { useEffect, useState } from "react";
 
-import { getMascotas } from "../servicios/mascota.service.js";
-import { getEspecies } from "../servicios/especie.service.js";
-import FiltrosMascotas from "../components/mascotas/FiltrosMascotas.jsx";
-import GridMascotas from "../components/mascotas/GridMascotas.jsx";
-import PaginacionMascotas from "../components/mascotas/PaginacionMascotas.jsx";
+import { getMascotas } from "../../servicios/mascota.service.js";
+import { getEspecies } from "../../servicios/especie.service.js";
+import FiltrosMascotas from "../../components/mascotas/FiltrosMascotas.jsx";
+import GridMascotas from "../../components/mascotas/GridMascotas.jsx";
+import PaginacionMascotas from "../../components/mascotas/PaginacionMascotas.jsx";
 
 import "./Catalogo.scss";
 
