@@ -1,12 +1,22 @@
+
 .mascota-card {
     overflow: hidden;
-    border: 1px solid #ddd;
-    border-radius: 12px;
-    background-color: #fff;
+    border: 1px solid var(--color-borde);
+    border-radius: 0.8rem;
+    background-color: var(--color-superficie);
+    box-shadow: var(--sombra-suave);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 
+    // Efecto al pasar el ratón por la tarjeta.
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(35, 64, 79, 0.12);
+    }
+
+    // Imagen de la mascota.
     &__imagen {
-        height: 200px;
-        background-color: #f1f1f1;
+        height: 210px;
+        background-color: #EDF4F2;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -16,32 +26,55 @@
             height: 100%;
             object-fit: cover;
         }
+
+        span {
+            color: var(--color-texto-secundario);
+            font-size: 0.9rem;
+        }
     }
 
+    // Información principal de la mascota.
     &__contenido {
-        padding: 1rem;
+        padding: 1.1rem;
 
         h2 {
             margin: 0 0 0.5rem;
+            color: var(--color-texto);
+            font-size: 1.3rem;
+            font-weight: 700;
         }
 
         p {
-            color: #666;
+            margin: 0;
+            color: var(--color-texto-secundario);
+            font-size: 0.95rem;
             text-transform: capitalize;
         }
     }
 
+    // Características de la mascota.
     &__detalles {
         display: flex;
-        gap: 0.75rem;
-        margin-top: 1rem;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 1.1rem;
 
         span {
-            padding: 0.35rem 0.65rem;
-            border-radius: 6px;
-            background-color: #e9f2ee;
-            font-size: 0.85rem;
+            padding: 0.4rem 0.75rem;
+            border: 1px solid #D5EAE7;
+            border-radius: 2rem;
+            background-color: #EAF5F3;
+            color: var(--color-principal-hover);
+            font-size: 0.8rem;
+            font-weight: 600;
             text-transform: capitalize;
+        }
+    }
+
+    // Tablets y escritorio.
+    @media (min-width: 768px) {
+        &__imagen {
+            height: 220px;
         }
     }
 }

@@ -1,0 +1,37 @@
+.paginacion-mascotas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2.5rem;
+
+    span {
+        color: var(--color-texto);
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    button {
+        min-height: 42px;
+        padding: 0.6rem 1.2rem;
+        border: 1px solid var(--color-principal);
+        border-radius: 0.5rem;
+        background-color: var(--color-superficie);
+        color: var(--color-principal);
+        font-weight: 600;
+        transition: background-color 0.2s ease, color 0.2s ease;
+
+        &:hover:not(:disabled) {
+            background-color: var(--color-principal);
+            color: #FFFFFF;
+        }
+
+        &:disabled {
+            border-color: var(--color-borde);
+            background-color: #F0F3F2;
+            color: #9AA9AD;
+            cursor: not-allowed;
+        }
+    }
+}
