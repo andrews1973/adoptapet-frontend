@@ -1,4 +1,3 @@
-
 .mascota-card {
     overflow: hidden;
     border: 1px solid var(--color-borde);
@@ -7,13 +6,13 @@
     box-shadow: var(--sombra-suave);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 
-    // Efecto al pasar el ratón por la tarjeta.
+    // Efecto al pasar el ratón.
     &:hover {
         transform: translateY(-4px);
         box-shadow: 0 8px 20px rgba(35, 64, 79, 0.12);
     }
 
-    // Imagen de la mascota.
+    // Imagen.
     &__imagen {
         height: 210px;
         background-color: #EDF4F2;
@@ -33,7 +32,7 @@
         }
     }
 
-    // Información principal de la mascota.
+    // Información principal.
     &__contenido {
         padding: 1.1rem;
 
@@ -52,26 +51,26 @@
         }
     }
 
-    // Enlace a la ficha de la mascota.
+    // Enlace a la ficha.
     &__boton {
         display: inline-block;
-        margin-top: 1rem;
-        padding: 0.65rem 1.2rem;
+        padding: 0.65rem 1rem;
+        border: 1px solid #329D98;
+        border-radius: 6px;
         background-color: #329D98;
         color: #FFFFFF;
-        border-radius: 6px;
         text-decoration: none;
         font-weight: 600;
         text-align: center;
-        transition: background-color 0.2s ease;
+        transition: background-color 0.2s ease, color 0.2s ease;
 
         &:hover {
-            background-color: #ffffff;
-            border: 1px solid #329D98;
+            background-color: #FFFFFF;
+            color: var(--color-principal-hover);
         }
     }
 
-    // Características de la mascota.
+    // Sexo y tamaño.
     &__detalles {
         display: flex;
         flex-wrap: wrap;
@@ -90,36 +89,45 @@
         }
     }
 
-    // Información adicional exclusiva de administración.
+    // Datos administrativos.
     &__datos-admin {
         display: flex;
         flex-direction: column;
-        gap: 0.4rem;
-        margin-top: 1rem;
+        gap: 0.6rem;
+        padding: 1rem;
 
         p {
             margin: 0;
-            overflow-wrap: anywhere;
+            color: var(--color-texto-secundario);
             font-size: 0.9rem;
-            text-transform: none;
+            overflow-wrap: anywhere;
         }
-    }
 
-    // Estado de la mascota en administración.
-    &__estado {
-        margin-top: 1rem !important;
-        font-weight: 600;
+        strong {
+            color: var(--color-texto);
+        }
     }
 
     // Acciones administrativas.
     &__acciones {
         display: flex;
+        flex-direction: row;
         flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
         gap: 0.6rem;
-        margin-top: 1rem;
+        padding: 1rem;
+
+        .mascota-card__boton,
+        button {
+            flex: 0 0 auto;
+            width: auto;
+            white-space: nowrap;
+            box-sizing: border-box;
+        }
 
         button {
-            padding: 0.6rem 0.9rem;
+            padding: 0.65rem 1rem;
             border: 1px solid var(--color-borde);
             border-radius: 6px;
             background-color: var(--color-superficie);
@@ -134,22 +142,20 @@
         }
     }
 
-    // Diferenciación visual del modo administración.
-    
-    // Diferenciación visual del modo administración.
+    // Diferenciación del modo administración.
     &--admin {
         display: grid;
-        grid-template-columns: 90px minmax(0, 1fr);
-        border-color: var(--color-borde);
+        grid-template-columns: 80px minmax(0, 1fr);
+        align-items: center;
 
         // Imagen compacta a la izquierda.
         .mascota-card__imagen {
-            width: 90px;
+            width: 80px;
             height: 100%;
             min-height: 120px;
         }
 
-        // Información a la derecha.
+        // Primer bloque.
         .mascota-card__contenido {
             min-width: 0;
             padding: 0.8rem;
@@ -159,41 +165,48 @@
             margin-top: 0.6rem;
         }
 
+        // Segundo bloque.
         .mascota-card__datos-admin {
-            margin-top: 0.7rem;
+            grid-column: 1 / -1;
+            padding: 0.8rem;
+            border-top: 1px solid var(--color-borde);
         }
 
-        .mascota-card__boton {
-            margin-top: 0.7rem;
-        }
-
+        // Tercer bloque.
         .mascota-card__acciones {
-            margin-top: 0.7rem;
+            grid-column: 1 / -1;
+            min-width: 0;
+            padding: 0 0.8rem 0.8rem;
         }
     }
 
-    // Tablets y escritorio.
-    @media (min-width: 768px) {
-        &__imagen {
-            height: 220px;
-        }
-
+    // Escritorio: cuatro zonas horizontales.
+    @media (min-width: 900px) {
         &--admin {
-            grid-template-columns: 110px minmax(0, 1fr);
+            grid-template-columns:
+                110px minmax(0, 1.2fr) minmax(0, 1.5fr) minmax(0, 2fr);
 
             .mascota-card__imagen {
                 width: 110px;
                 height: 100%;
-                min-height: 130px;
+                min-height: 140px;
             }
-        }
-    }
 
+            .mascota-card__contenido {
+                padding: 1rem;
+            }
 
-    // Tablets y escritorio.
-    @media (min-width: 768px) {
-        &__imagen {
-            height: 220px;
+            .mascota-card__datos-admin {
+                grid-column: auto;
+                padding: 1rem;
+                border-top: none;
+            }
+
+            .mascota-card__acciones {
+                grid-column: auto;
+                justify-content: flex-end;
+                padding: 1rem;
+            }
         }
     }
 }

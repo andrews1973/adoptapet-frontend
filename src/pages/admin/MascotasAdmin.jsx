@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import {
     getMascotasAdmin,
@@ -10,6 +9,7 @@ import { getEspecies } from "../../servicios/especie.service.js";
 import GridMascotas from "../../components/mascotas/GridMascotas.jsx";
 import PaginacionMascotas from "../../components/mascotas/PaginacionMascotas.jsx";
 import FormularioMascota from "../../components/mascotas/FormularioMascota.jsx";
+import "./MascotasAdmin.scss";
 
 function MascotasAdmin() {
     // Estado del listado.
@@ -21,7 +21,7 @@ function MascotasAdmin() {
     const [nombre, setNombre] = useState("");
     const [estado, setEstado] = useState("");
 
-    // Filtros que realmente se aplican al backend.
+    // Filtros aplicados al backend.
     const [filtrosAplicados, setFiltrosAplicados] = useState({});
 
     // Estado de la paginación.
@@ -29,7 +29,7 @@ function MascotasAdmin() {
     const [totalPaginas, setTotalPaginas] = useState(1);
     const [total, setTotal] = useState(0);
 
-    // Estado de la edición y creación.
+    // Estado de creación y edición.
     const [mascotaEditar, setMascotaEditar] = useState(null);
     const [mostrarFormularioCrear, setMostrarFormularioCrear] = useState(false);
     const [especies, setEspecies] = useState([]);
@@ -81,7 +81,7 @@ function MascotasAdmin() {
         cargarMascotas();
     }, [pagina, filtrosAplicados, recargar]);
 
-    // Aplicar los filtros al listado.
+    // Aplicar los filtros.
     const handleBuscar = (e) => {
         e.preventDefault();
 
@@ -189,7 +189,6 @@ function MascotasAdmin() {
             "pero sus datos se conservarán en la base de datos."
         );
 
-        // Si el administrador cancela, no hacemos nada.
         if (!confirmar) return;
 
         try {
@@ -197,7 +196,6 @@ function MascotasAdmin() {
 
             await eliminarMascota(mascota.id);
 
-            // Actualizar el listado después de la baja.
             setRecargar((valor) => valor + 1);
 
         } catch (error) {
@@ -210,26 +208,31 @@ function MascotasAdmin() {
     };
 
     return (
-        <section>
-            <h2>Gestión de mascotas</h2>
+        <section className="admin-mascotas">
 
-            <p>
-                Desde aquí podrás gestionar las mascotas de la protectora.
-            </p>
+            {/* Encabezado. */}
+            <header className="admin-mascotas__cabecera">
+                <div>
+                    <h2>Gestión de mascotas</h2>
+                    <p>
+                        Desde aquí podrás gestionar las mascotas de la protectora.
+                    </p>
+                </div>
 
-            {/* Botón para crear una mascota. */}
-            {!mostrarFormularioCrear && !mascotaEditar && (
-                <button
-                    type="button"
-                    onClick={handleMostrarCrear}
-                >
-                    Nueva mascota
-                </button>
-            )}
+                {!mostrarFormularioCrear && !mascotaEditar && (
+                    <button
+                        type="button"
+                        className="admin-mascotas__boton-nueva"
+                        onClick={handleMostrarCrear}
+                    >
+                        + Nueva mascota
+                    </button>
+                )}
+            </header>
 
             {/* Formulario de creación. */}
             {mostrarFormularioCrear && (
-                <div>
+                <div className="admin-mascotas__formulario">
                     <h3>Nueva mascota</h3>
 
                     <FormularioMascota
@@ -241,6 +244,7 @@ function MascotasAdmin() {
 
                     <button
                         type="button"
+                        className="admin-mascotas__boton-secundario"
                         onClick={handleCancelarCrear}
                         disabled={cargandoFormulario}
                     >
@@ -251,7 +255,7 @@ function MascotasAdmin() {
 
             {/* Formulario de edición. */}
             {mascotaEditar && (
-                <div>
+                <div className="admin-mascotas__formulario">
                     <h3>Editar mascota: {mascotaEditar.nombre}</h3>
 
                     <FormularioMascota
@@ -264,6 +268,7 @@ function MascotasAdmin() {
 
                     <button
                         type="button"
+                        className="admin-mascotas__boton-secundario"
                         onClick={handleCancelarEdicion}
                         disabled={cargandoFormulario}
                     >
@@ -272,65 +277,79 @@ function MascotasAdmin() {
                 </div>
             )}
 
-            {/* Buscador y filtros administrativos. */}
-            <form onSubmit={handleBuscar}>
-                <div>
-                    <label htmlFor="buscar-nombre">
-                        Buscar por nombre:
-                    </label>
+            {/* Buscador y filtros. */}
+            <section className="admin-mascotas__filtros">
+                <h3>Buscar y filtrar mascotas</h3>
 
-                    <input
-                        type="text"
-                        id="buscar-nombre"
-                        value={nombre}
-                        onChange={(e) => setNombre(e.target.value)}
-                        placeholder="Nombre de la mascota"
-                        maxLength={100}
-                    />
-                </div>
+                <form onSubmit={handleBuscar}>
+                    <div className="admin-mascotas__campo">
+                        <label htmlFor="buscar-nombre">
+                            Buscar por nombre
+                        </label>
 
-                <div>
-                    <label htmlFor="filtro-estado">
-                        Filtrar por estado:
-                    </label>
+                        <input
+                            type="text"
+                            id="buscar-nombre"
+                            value={nombre}
+                            onChange={(e) => setNombre(e.target.value)}
+                            placeholder="Nombre de la mascota"
+                            maxLength={100}
+                        />
+                    </div>
 
-                    <select
-                        id="filtro-estado"
-                        value={estado}
-                        onChange={(e) => setEstado(e.target.value)}
-                    >
-                        <option value="">Todas</option>
-                        <option value="disponible">Disponibles</option>
-                        <option value="adoptada">Adoptadas</option>
-                        <option value="inactiva">Inactivas</option>
-                    </select>
-                </div>
+                    <div className="admin-mascotas__campo">
+                        <label htmlFor="filtro-estado">
+                            Filtrar por estado
+                        </label>
 
-                <div>
-                    <button type="submit">
-                        Buscar
-                    </button>
+                        <select
+                            id="filtro-estado"
+                            value={estado}
+                            onChange={(e) => setEstado(e.target.value)}
+                        >
+                            <option value="">Todas</option>
+                            <option value="disponible">Disponibles</option>
+                            <option value="adoptada">Adoptadas</option>
+                            <option value="inactiva">Inactivas</option>
+                        </select>
+                    </div>
 
-                    <button
-                        type="button"
-                        onClick={handleLimpiar}
-                    >
-                        Limpiar filtros
-                    </button>
-                </div>
-            </form>
+                    <div className="admin-mascotas__botones-filtro">
+                        <button type="submit" className="admin-mascotas__boton-buscar">
+                            Buscar
+                        </button>
 
-            <p>
-                Total de mascotas: {total}
-            </p>
+                        <button
+                            type="button"
+                            className="admin-mascotas__boton-secundario"
+                            onClick={handleLimpiar}
+                        >
+                            Limpiar filtros
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            {/* Total de mascotas. */}
+            <div className="admin-mascotas__resumen">
+                <span>Total de mascotas</span>
+                <strong>{total}</strong>
+            </div>
+
+            {/* Errores del listado. */}
+            {error && (
+                <p className="admin-mascotas__error">{error}</p>
+            )}
 
             {/* Listado de mascotas. */}
             {cargando ? (
-                <p>Cargando mascotas...</p>
-            ) : error ? (
-                <p>{error}</p>
-            ) : mascotas.length === 0 ? (
-                <p>No hay mascotas que coincidan con la búsqueda.</p>
+                <p className="admin-mascotas__mensaje">
+                    Cargando mascotas...
+                </p>
+            ) : error ? null : mascotas.length === 0 ? (
+                <p className="admin-mascotas__mensaje">
+                    No hay mascotas que coincidan con la búsqueda.
+                </p>
             ) : (
                 <GridMascotas
                     mascotas={mascotas}
@@ -353,8 +372,3 @@ function MascotasAdmin() {
 }
 
 export default MascotasAdmin;
-
-
-
-
-

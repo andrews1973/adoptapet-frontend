@@ -1,5 +1,4 @@
 
-
 import { Link } from "react-router";
 import "./MascotaCard.scss";
 
@@ -9,7 +8,7 @@ function MascotaCard({
     onEditar,
     onEliminar,
 }) {
-    // Convierte el tamaño de la mascota a un texto legible.
+    // Convierte el tamaño a un texto legible.
     const formatearTamano = (tamano) => {
         const tamanos = {
             pequeno: "Pequeño",
@@ -21,7 +20,12 @@ function MascotaCard({
     };
 
     return (
-        <article className={`mascota-card ${modo === "admin" ? "mascota-card--admin" : ""}`}>
+        <article
+            className={`mascota-card ${
+                modo === "admin" ? "mascota-card--admin" : ""
+            }`}
+        >
+            {/* Imagen de la mascota. */}
             <div className="mascota-card__imagen">
                 {mascota.imagenUrl ? (
                     <img src={mascota.imagenUrl} alt={mascota.nombre} />
@@ -30,6 +34,7 @@ function MascotaCard({
                 )}
             </div>
 
+            {/* Primer bloque: información de la mascota. */}
             <div className="mascota-card__contenido">
                 <h2>{mascota.nombre}</h2>
 
@@ -42,53 +47,67 @@ function MascotaCard({
                     <span>{formatearTamano(mascota.tamano)}</span>
                 </div>
 
-                {/* Información adicional exclusiva del administrador. */}
-                {modo === "admin" && (
-                    <div className="mascota-card__datos-admin">
-                        <p className="mascota-card__estado">
-                             <strong>Estado:</strong> {mascota.estado}
-                        </p>
-
-                        <p>
-                             <strong>Código:</strong> {mascota.codigoIdentificacion}
-                        </p>
-
-                        <p>
-                             <strong>Microchip:</strong> {mascota.microchip || "Sin microchip"}
-                        </p>
-                    </div>
-                )}
-
-                <Link
-                    className="mascota-card__boton"
-                    to={`/mascotas/${mascota.id}`}
-                >
-                    Ver ficha
-                </Link>
-
-                {/* Acciones administrativas. */}
-                {modo === "admin" && (onEditar || onEliminar) && (
-                    <div className="mascota-card__acciones">
-                        {onEditar && (
-                            <button
-                                type="button"
-                                onClick={() => onEditar(mascota)}
-                            >
-                                Editar
-                            </button>
-                        )}
-
-                        {onEliminar && mascota.estado !== "inactiva" && (
-                            <button
-                                type="button"
-                                onClick={() => onEliminar(mascota)}
-                            >
-                                Dar de baja
-                            </button>
-                        )}
-                    </div>
+                {/* Enlace público dentro de la tarjeta. */}
+                {modo !== "admin" && (
+                    <Link
+                        className="mascota-card__boton"
+                        to={`/mascotas/${mascota.id}`}
+                    >
+                        Ver ficha
+                    </Link>
                 )}
             </div>
+
+            {/* Segundo bloque: información administrativa. */}
+            {modo === "admin" && (
+                <div className="mascota-card__datos-admin">
+                    <p>
+                        <strong>Estado:</strong> {mascota.estado}
+                    </p>
+
+                    <p>
+                        <strong>Código:</strong>{" "}
+                        {mascota.codigoIdentificacion}
+                    </p>
+
+                    <p>
+                        <strong>Microchip:</strong>{" "}
+                        {mascota.microchip || "Sin microchip"}
+                    </p>
+                </div>
+            )}
+
+            {/* Tercer bloque: acciones administrativas. */}
+            {modo === "admin" && (
+                <div className="mascota-card__acciones">
+                    <Link
+                        className="mascota-card__boton"
+                        to={`/mascotas/${mascota.id}`}
+                    >
+                        Ver ficha
+                    </Link>
+
+                    {onEditar && (
+                        <button
+                            type="button"
+                            className="mascota-card__accion-editar"
+                            onClick={() => onEditar(mascota)}
+                        >
+                            Editar
+                        </button>
+                    )}
+
+                    {onEliminar && mascota.estado !== "inactiva" && (
+                        <button
+                            type="button"
+                            className="mascota-card__accion-eliminar"
+                            onClick={() => onEliminar(mascota)}
+                        >
+                            Dar de baja
+                        </button>
+                    )}
+                </div>
+            )}
         </article>
     );
 }
