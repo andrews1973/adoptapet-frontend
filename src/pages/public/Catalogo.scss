@@ -1,3 +1,4 @@
+
 .catalogo {
     width: 100%;
     max-width: 1280px;
@@ -9,6 +10,34 @@
         color: var(--color-texto);
         font-size: 1.8rem;
         text-align: center;
+    }
+
+    // Buscador de mascotas.
+    &__buscador {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+
+        label {
+            color: var(--color-texto);
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--color-borde);
+            border-radius: 6px;
+            background-color: var(--color-superficie);
+            color: var(--color-texto);
+            font: inherit;
+
+            &:focus {
+                outline: 2px solid #329D98;
+                border-color: #329D98;
+            }
+        }
     }
 
     // Mensaje cuando el rango de edades no es válido.
@@ -75,4 +104,50 @@
     @media (min-width: 1200px) {
         padding: 2.5rem 2rem 4rem;
     }
+
+
+    // Botones para aplicar o limpiar los filtros.
+    &__acciones-busqueda {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin: 1.5rem 0 2rem;
+
+        button {
+            padding: 0.75rem 1.4rem;
+            border: 1px solid var(--color-principal);
+            border-radius: 0.5rem;
+            background-color: var(--color-principal);
+            color: #FFFFFF;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+
+            &:hover:not(:disabled) {
+                background-color: var(--color-principal-hover, #267D79);
+            }
+
+            &:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+
+            &:last-child {
+                background-color: var(--color-superficie);
+                color: var(--color-principal);
+
+                &:hover {
+                    background-color: #F0F3F2;
+                }
+            }
+        }
+    }
+
+    // Zona de resultados.
+    &__resultados {
+        min-height: 150px;
+    }
+
 }
+
+

@@ -15,13 +15,19 @@ function Catalogo() {
     const [pagina, setPagina] = useState(1);
     const [totalPaginas, setTotalPaginas] = useState(0);
 
-    // Cada estado guardará el valor seleccionado o introducido por el usuario
+    // Valores que el usuario introduce en los controles.
+    const [nombre, setNombre] = useState("");
+
     const [especies, setEspecies] = useState([]);
     const [especieId, setEspecieId] = useState("");
     const [sexo, setSexo] = useState("");
     const [tamano, setTamano] = useState("");
     const [edadMin, setEdadMin] = useState("");
     const [edadMax, setEdadMax] = useState("");
+    const [microchip, setMicrochip] = useState("");
+
+    // Filtros que se enviarán al backend.
+    const [filtrosAplicados, setFiltrosAplicados] = useState({});
 
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState(null);
@@ -32,13 +38,12 @@ function Catalogo() {
         edadMax !== "" &&
         Number(edadMax) < Number(edadMin);
 
-    useEffect(() => { // obtiene las especies y solamente necesitamos ejecutarla al montar el componente
+    useEffect(() => {
+        // Obtiene las especies al montar el componente.
         const cargarEspecies = async () => {
             try {
                 const data = await getEspecies();
-
                 setEspecies(data.especies);
-
             } catch (error) {
                 console.error("Error al obtener especies:", error);
             }
@@ -47,57 +52,15 @@ function Catalogo() {
         cargarEspecies();
     }, []);
 
-    // Reinicia la paginación cuando cambia algún filtro.
+    // Consulta las mascotas cuando se aplican filtros o cambia la página.
     useEffect(() => {
-        setPagina(1);
-    }, [especieId, sexo, tamano, edadMin, edadMax]);
-
-    useEffect(() => { // obtiene las mascotas y depende de pagina
         const cargarMascotas = async () => {
-
-            // Si el rango de edad no es válido, no consultamos el backend.
-            if (rangoEdadInvalido) {
-                setMascotas([]);
-                setTotalPaginas(0);
-                setError(null);
-                setCargando(false);
-                return;
-            }
-
             try {
                 setCargando(true);
                 setError(null);
 
-                // Creamos un objeto con los filtros seleccionados.
-                const filtros = {};
-
-                // Solo enviamos especieId si hay una especie seleccionada.
-                if (especieId !== "") {
-                    filtros.especieId = Number(especieId);
-                }
-
-                // Solo enviamos sexo si hay uno seleccionado.
-                if (sexo !== "") {
-                    filtros.sexo = sexo;
-                }
-
-                // Solo enviamos tamaño si hay uno seleccionado.
-                if (tamano !== "") {
-                    filtros.tamano = tamano;
-                }
-
-                // Solo enviamos edad mínima si se ha introducido.
-                if (edadMin !== "") {
-                    filtros.edadMin = Number(edadMin);
-                }
-
-                // Solo enviamos edad máxima si se ha introducido.
-                if (edadMax !== "") {
-                    filtros.edadMax = Number(edadMax);
-                }
-
                 const data = await getMascotas(
-                    filtros,
+                    filtrosAplicados,
                     { pagina, limite: 9 }
                 );
 
@@ -113,60 +76,147 @@ function Catalogo() {
         };
 
         cargarMascotas();
-    }, [pagina, especieId, sexo, tamano, edadMin, edadMax]);
+    }, [pagina, filtrosAplicados]);
 
-    if (cargando) {
-        return <p>Cargando mascotas...</p>;
-    }
+    // Aplica los filtros cuando el usuario pulsa Buscar.
+    const handleBuscar = (e) => {
+        e.preventDefault();
 
-    if (error) {
-        return <p>{error}</p>;
-    }
+        if (rangoEdadInvalido) {
+            return;
+        }
+
+        const filtros = {};
+
+        if (nombre.trim() !== "") {
+            filtros.nombre = nombre.trim();
+        }
+
+        if (especieId !== "") {
+            filtros.especieId = Number(especieId);
+        }
+
+        if (sexo !== "") {
+            filtros.sexo = sexo;
+        }
+
+        if (tamano !== "") {
+            filtros.tamano = tamano;
+        }
+
+        if (edadMin !== "") {
+            filtros.edadMin = Number(edadMin);
+        }
+
+        if (edadMax !== "") {
+            filtros.edadMax = Number(edadMax);
+        }
+
+        if (microchip !== "") {
+            filtros.microchip = microchip;
+        }
+
+        setPagina(1);
+        setFiltrosAplicados(filtros);
+    };
+
+    // Limpia los controles y recupera todas las mascotas disponibles.
+    const handleLimpiar = () => {
+        setNombre("");
+        setEspecieId("");
+        setSexo("");
+        setTamano("");
+        setEdadMin("");
+        setEdadMax("");
+        setMicrochip("");
+
+        setPagina(1);
+        setFiltrosAplicados({});
+    };
 
     return (
         <main className="catalogo">
             <h1>Encuentra a tu compañero</h1>
 
-            <FiltrosMascotas
-                especies={especies}
-                especieId={especieId}
-                setEspecieId={setEspecieId}
-                sexo={sexo}
-                setSexo={setSexo}
-                tamano={tamano}
-                setTamano={setTamano}
-                edadMin={edadMin}
-                setEdadMin={setEdadMin}
-                edadMax={edadMax}
-                setEdadMax={setEdadMax}
-            />
+            <form onSubmit={handleBuscar}>
+                {/* Buscador por nombre. */}
+                <div className="catalogo__buscador">
+                    <label htmlFor="buscar-mascota">
+                        Buscar mascota por nombre
+                    </label>
 
-            {rangoEdadInvalido && (
-                <p className="catalogo__error-filtro" role="alert">
-                    La edad máxima no puede ser inferior a la edad mínima.
-                </p>
-            )}
+                    <input
+                        type="search"
+                        id="buscar-mascota"
+                        placeholder="Escribe el nombre de una mascota..."
+                        value={nombre}
+                        onChange={(e) => setNombre(e.target.value)}
+                    />
+                </div>
 
-            {mascotas.length === 0 ? (
-                <p className="catalogo__sin-resultados">
-                    No se han encontrado mascotas con los filtros seleccionados.
-                </p>
-            ) : (
-                <>
-                    <GridMascotas mascotas={mascotas} />
+                <FiltrosMascotas
+                    especies={especies}
+                    especieId={especieId}
+                    setEspecieId={setEspecieId}
+                    sexo={sexo}
+                    setSexo={setSexo}
+                    tamano={tamano}
+                    setTamano={setTamano}
+                    edadMin={edadMin}
+                    setEdadMin={setEdadMin}
+                    edadMax={edadMax}
+                    setEdadMax={setEdadMax}
+                    microchip={microchip}
+                    setMicrochip={setMicrochip}
+                />
 
-                    {totalPaginas > 1 && (
-                        <PaginacionMascotas
-                            pagina={pagina}
-                            totalPaginas={totalPaginas}
-                            setPagina={setPagina}
-                        />
-                    )}
-                </>
-            )}
+                {rangoEdadInvalido && (
+                    <p className="catalogo__error-filtro" role="alert">
+                        La edad máxima no puede ser inferior a la edad mínima.
+                    </p>
+                )}
+
+                {/* Acciones de búsqueda. */}
+                <div className="catalogo__acciones-busqueda">
+                    <button type="submit" disabled={rangoEdadInvalido}>
+                        Buscar
+                    </button>
+
+                    <button type="button" onClick={handleLimpiar}>
+                        Limpiar filtros
+                    </button>
+                </div>
+            </form>
+
+            {/* Resultados de la búsqueda. */}
+            <section className="catalogo__resultados" aria-live="polite">
+                {cargando ? (
+                    <p>Cargando mascotas...</p>
+                ) : error ? (
+                    <p role="alert">{error}</p>
+                ) : mascotas.length === 0 ? (
+                    <p className="catalogo__sin-resultados">
+                        No se han encontrado mascotas con los filtros seleccionados.
+                    </p>
+                ) : (
+                    <>
+                        <GridMascotas mascotas={mascotas} />
+
+                        {totalPaginas > 1 && (
+                            <PaginacionMascotas
+                                pagina={pagina}
+                                totalPaginas={totalPaginas}
+                                setPagina={setPagina}
+                            />
+                        )}
+                    </>
+                )}
+            </section>
         </main>
     );
 }
 
 export default Catalogo;
+
+
 

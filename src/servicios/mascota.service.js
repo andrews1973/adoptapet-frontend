@@ -1,5 +1,5 @@
 
-// Servicio	Comunicación con APIs o servicios externos. 
+// Servicio	Comunicación con APIs 
 // Obtiene el catálogo de mascotas desde el backend.
 import api from "../api/axios.js";
 
@@ -40,5 +40,18 @@ export const actualizarMascota = async (id, datosMascota) => {
 // Dar de baja una mascota (baja lógica).
 export const eliminarMascota = async (id) => {
     const response = await api.delete(`/mascotas/${id}`);
+    return response.data;
+};
+
+// Obtener mascotas para administración.
+export const getMascotasAdmin = async (filtros = {}, paginacion = {}) => {
+    const response = await api.get("/mascotas/admin", {
+        params: {
+            ...filtros,
+            pagina: paginacion.pagina ?? 1,
+            limite: paginacion.limite ?? 9,
+        },
+    });
+
     return response.data;
 };

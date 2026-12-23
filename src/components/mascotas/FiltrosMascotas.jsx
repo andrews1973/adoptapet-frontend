@@ -1,9 +1,6 @@
 
-// especies	Array con las especies recibidas del backend.
-// especieId	ID de la especie seleccionada.
-// setEspecieId	Función para actualizar la selección.
-// la peticion sera GET /api/v1/mascotas?especieId=2&pagina=1&limite=9 en caso de gato
 import "./FiltrosMascotas.scss";
+
 function FiltrosMascotas({
     especies,
     especieId,
@@ -16,16 +13,9 @@ function FiltrosMascotas({
     setEdadMin,
     edadMax,
     setEdadMax,
+    microchip,
+    setMicrochip,
 }) {
-    // Restablece todos los filtros a sus valores iniciales.
-    const limpiarFiltros = () => {
-        setEspecieId("");
-        setSexo("");
-        setTamano("");
-        setEdadMin("");
-        setEdadMax("");
-    };
-
     return (
         <div className="filtros-mascotas">
             <div className="filtros-mascotas__campo">
@@ -105,14 +95,20 @@ function FiltrosMascotas({
                 />
             </div>
 
-            {/* Botón para limpiar todos los filtros */}
-            <button
-                type="button"
-                className="filtros-mascotas__limpiar"
-                onClick={limpiarFiltros}
-            >
-                Limpiar filtros
-            </button>
+            {/* Filtro por microchip */}
+            <div className="filtros-mascotas__campo">
+                <label htmlFor="microchip">Microchip:</label>
+
+                <select
+                    id="microchip"
+                    value={microchip}
+                    onChange={(e) => setMicrochip(e.target.value)}
+                >
+                    <option value="">Todos</option>
+                    <option value="si">Con microchip</option>
+                    <option value="no">Sin microchip</option>
+                </select>
+            </div>
         </div>
     );
 }

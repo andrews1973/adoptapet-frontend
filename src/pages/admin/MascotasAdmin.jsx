@@ -1,10 +1,252 @@
+
+import { useEffect, useState } from "react";
+import { getMascotasAdmin, actualizarMascota } from "../../servicios/mascota.service.js";
+import { getEspecies } from "../../servicios/especie.service.js";
+import GridMascotas from "../../components/mascotas/GridMascotas.jsx";
+import PaginacionMascotas from "../../components/mascotas/PaginacionMascotas.jsx";
+import FormularioMascota from "../../components/mascotas/FormularioMascota.jsx";
+
 function MascotasAdmin() {
+    // Estado del listado.
+    const [mascotas, setMascotas] = useState([]);
+    const [cargando, setCargando] = useState(true);
+    const [error, setError] = useState(null);
+
+    // Valores de los filtros.
+    const [nombre, setNombre] = useState("");
+    const [estado, setEstado] = useState("");
+
+    // Filtros que realmente se aplican al backend.
+    const [filtrosAplicados, setFiltrosAplicados] = useState({});
+
+    // Estado de la paginación.
+    const [pagina, setPagina] = useState(1);
+    const [totalPaginas, setTotalPaginas] = useState(1);
+    const [total, setTotal] = useState(0);
+
+    // Estado de la edición.
+    const [mascotaEditar, setMascotaEditar] = useState(null);
+    const [especies, setEspecies] = useState([]);
+    const [cargandoFormulario, setCargandoFormulario] = useState(false);
+    const [errorFormulario, setErrorFormulario] = useState(null);
+
+    // Permite volver a cargar el listado después de editar.
+    const [recargar, setRecargar] = useState(0);
+
+    // Obtener las especies para el formulario.
+    useEffect(() => {
+        const cargarEspecies = async () => {
+            try {
+                const data = await getEspecies();
+                setEspecies(data.especies);
+            } catch (error) {
+                console.error("Error cargando especies:", error);
+                setErrorFormulario("No se han podido cargar las especies.");
+            }
+        };
+
+        cargarEspecies();
+    }, []);
+
+    // Obtener mascotas del backend.
+    useEffect(() => {
+        const cargarMascotas = async () => {
+            try {
+                setCargando(true);
+                setError(null);
+
+                const data = await getMascotasAdmin(
+                    filtrosAplicados,
+                    { pagina, limite: 9 }
+                );
+
+                setMascotas(data.mascotas);
+                setTotal(data.total);
+                setTotalPaginas(data.totalPaginas);
+
+            } catch (error) {
+                console.error("Error cargando mascotas:", error);
+                setError("No se han podido cargar las mascotas.");
+            } finally {
+                setCargando(false);
+            }
+        };
+
+        cargarMascotas();
+    }, [pagina, filtrosAplicados, recargar]);
+
+    // Aplicar los filtros al listado.
+    const handleBuscar = (e) => {
+        e.preventDefault();
+
+        const filtros = {};
+
+        if (nombre.trim()) {
+            filtros.nombre = nombre.trim();
+        }
+
+        if (estado) {
+            filtros.estado = estado;
+        }
+
+        setPagina(1);
+        setFiltrosAplicados(filtros);
+    };
+
+    // Limpiar los filtros.
+    const handleLimpiar = () => {
+        setNombre("");
+        setEstado("");
+        setPagina(1);
+        setFiltrosAplicados({});
+    };
+
+    // Seleccionar una mascota para editar.
+    const handleEditar = (mascota) => {
+        setMascotaEditar(mascota);
+        setErrorFormulario(null);
+    };
+
+    // Cancelar la edición.
+    const handleCancelarEdicion = () => {
+        setMascotaEditar(null);
+        setErrorFormulario(null);
+    };
+
+    // Guardar los cambios de la mascota.
+    const handleActualizar = async (datosMascota) => {
+        try {
+            setCargandoFormulario(true);
+            setErrorFormulario(null);
+
+            await actualizarMascota(mascotaEditar.id, datosMascota);
+
+            // Cerrar el formulario y actualizar el listado.
+            setMascotaEditar(null);
+            setRecargar((valor) => valor + 1);
+
+        } catch (error) {
+            console.error("Error actualizando mascota:", error);
+            setErrorFormulario(
+                error.response?.data?.msg ||
+                "No se han podido guardar los cambios."
+            );
+        } finally {
+            setCargandoFormulario(false);
+        }
+    };
+
     return (
         <section>
             <h2>Gestión de mascotas</h2>
-            <p>Desde aquí podrás gestionar las mascotas de la protectora.</p>
+
+            <p>
+                Desde aquí podrás gestionar las mascotas de la protectora.
+            </p>
+
+            {/* Formulario de edición. */}
+            {mascotaEditar && (
+                <div>
+                    <h3>Editar mascota: {mascotaEditar.nombre}</h3>
+
+                    <FormularioMascota
+                        mascota={mascotaEditar}
+                        especies={especies}
+                        onSubmit={handleActualizar}
+                        cargando={cargandoFormulario}
+                        error={errorFormulario}
+                    />
+
+                    <button
+                        type="button"
+                        onClick={handleCancelarEdicion}
+                        disabled={cargandoFormulario}
+                    >
+                        Cancelar edición
+                    </button>
+                </div>
+            )}
+
+            {/* Buscador y filtros administrativos. */}
+            <form onSubmit={handleBuscar}>
+                <div>
+                    <label htmlFor="buscar-nombre">
+                        Buscar por nombre:
+                    </label>
+
+                    <input
+                        type="text"
+                        id="buscar-nombre"
+                        value={nombre}
+                        onChange={(e) => setNombre(e.target.value)}
+                        placeholder="Nombre de la mascota"
+                        maxLength={100}
+                    />
+                </div>
+
+                <div>
+                    <label htmlFor="filtro-estado">
+                        Filtrar por estado:
+                    </label>
+
+                    <select
+                        id="filtro-estado"
+                        value={estado}
+                        onChange={(e) => setEstado(e.target.value)}
+                    >
+                        <option value="">Todas</option>
+                        <option value="disponible">Disponibles</option>
+                        <option value="adoptada">Adoptadas</option>
+                        <option value="inactiva">Inactivas</option>
+                    </select>
+                </div>
+
+                <div>
+                    <button type="submit">
+                        Buscar
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={handleLimpiar}
+                    >
+                        Limpiar filtros
+                    </button>
+                </div>
+            </form>
+
+            <p>
+                Total de mascotas: {total}
+            </p>
+
+            {/* Listado de mascotas. */}
+            {cargando ? (
+                <p>Cargando mascotas...</p>
+            ) : error ? (
+                <p>{error}</p>
+            ) : mascotas.length === 0 ? (
+                <p>No hay mascotas que coincidan con la búsqueda.</p>
+            ) : (
+                <GridMascotas
+                    mascotas={mascotas}
+                    modo="admin"
+                    onEditar={handleEditar}
+                />
+            )}
+
+            {/* Paginación. */}
+            {!cargando && !error && totalPaginas > 1 && (
+                <PaginacionMascotas
+                    pagina={pagina}
+                    totalPaginas={totalPaginas}
+                    setPagina={setPagina}
+                />
+            )}
         </section>
     );
 }
 
 export default MascotasAdmin;
+
+
+

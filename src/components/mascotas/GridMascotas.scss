@@ -1,3 +1,4 @@
+
 .grid-mascotas {
     display: grid;
     grid-template-columns: 1fr;
@@ -13,5 +14,11 @@
     @media (min-width: 1200px) {
         grid-template-columns: repeat(3, 1fr);
         gap: 2rem;
+    }
+
+    // Administración: listado compacto en filas.
+    &--admin {
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
     }
 }

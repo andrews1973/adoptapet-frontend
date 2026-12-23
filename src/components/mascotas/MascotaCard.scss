@@ -1,3 +1,4 @@
+
 .mascota-card {
     overflow: hidden;
     border: 1px solid var(--color-borde);
@@ -51,6 +52,7 @@
         }
     }
 
+    // Enlace a la ficha de la mascota.
     &__boton {
         display: inline-block;
         margin-top: 1rem;
@@ -68,7 +70,6 @@
             border: 1px solid #329D98;
         }
     }
-
 
     // Características de la mascota.
     &__detalles {
@@ -88,6 +89,106 @@
             text-transform: capitalize;
         }
     }
+
+    // Información adicional exclusiva de administración.
+    &__datos-admin {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        margin-top: 1rem;
+
+        p {
+            margin: 0;
+            overflow-wrap: anywhere;
+            font-size: 0.9rem;
+            text-transform: none;
+        }
+    }
+
+    // Estado de la mascota en administración.
+    &__estado {
+        margin-top: 1rem !important;
+        font-weight: 600;
+    }
+
+    // Acciones administrativas.
+    &__acciones {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 1rem;
+
+        button {
+            padding: 0.6rem 0.9rem;
+            border: 1px solid var(--color-borde);
+            border-radius: 6px;
+            background-color: var(--color-superficie);
+            color: var(--color-texto);
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+
+            &:hover {
+                background-color: #EDF4F2;
+            }
+        }
+    }
+
+    // Diferenciación visual del modo administración.
+    
+    // Diferenciación visual del modo administración.
+    &--admin {
+        display: grid;
+        grid-template-columns: 90px minmax(0, 1fr);
+        border-color: var(--color-borde);
+
+        // Imagen compacta a la izquierda.
+        .mascota-card__imagen {
+            width: 90px;
+            height: 100%;
+            min-height: 120px;
+        }
+
+        // Información a la derecha.
+        .mascota-card__contenido {
+            min-width: 0;
+            padding: 0.8rem;
+        }
+
+        .mascota-card__detalles {
+            margin-top: 0.6rem;
+        }
+
+        .mascota-card__datos-admin {
+            margin-top: 0.7rem;
+        }
+
+        .mascota-card__boton {
+            margin-top: 0.7rem;
+        }
+
+        .mascota-card__acciones {
+            margin-top: 0.7rem;
+        }
+    }
+
+    // Tablets y escritorio.
+    @media (min-width: 768px) {
+        &__imagen {
+            height: 220px;
+        }
+
+        &--admin {
+            grid-template-columns: 110px minmax(0, 1fr);
+
+            .mascota-card__imagen {
+                width: 110px;
+                height: 100%;
+                min-height: 130px;
+            }
+        }
+    }
+
 
     // Tablets y escritorio.
     @media (min-width: 768px) {
