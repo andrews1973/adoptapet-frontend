@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import {
     getMascotasAdmin,
     actualizarMascota,
-    crearMascota
+    crearMascota,
+    eliminarMascota
 } from "../../servicios/mascota.service.js";
 import { getEspecies } from "../../servicios/especie.service.js";
 import GridMascotas from "../../components/mascotas/GridMascotas.jsx";
@@ -35,7 +36,7 @@ function MascotasAdmin() {
     const [cargandoFormulario, setCargandoFormulario] = useState(false);
     const [errorFormulario, setErrorFormulario] = useState(null);
 
-    // Permite volver a cargar el listado después de crear o editar.
+    // Permite volver a cargar el listado.
     const [recargar, setRecargar] = useState(0);
 
     // Obtener las especies para el formulario.
@@ -140,7 +141,6 @@ function MascotasAdmin() {
 
             await crearMascota(datosMascota);
 
-            // Cerrar el formulario y actualizar el listado.
             setMostrarFormularioCrear(false);
             setPagina(1);
             setFiltrosAplicados({});
@@ -167,7 +167,6 @@ function MascotasAdmin() {
 
             await actualizarMascota(mascotaEditar.id, datosMascota);
 
-            // Cerrar el formulario y actualizar el listado.
             setMascotaEditar(null);
             setRecargar((valor) => valor + 1);
 
@@ -179,6 +178,34 @@ function MascotasAdmin() {
             );
         } finally {
             setCargandoFormulario(false);
+        }
+    };
+
+    // Dar de baja una mascota.
+    const handleEliminar = async (mascota) => {
+        const confirmar = window.confirm(
+            `¿Quieres dar de baja a ${mascota.nombre}?\n\n` +
+            "La mascota dejará de aparecer en el catálogo público, " +
+            "pero sus datos se conservarán en la base de datos."
+        );
+
+        // Si el administrador cancela, no hacemos nada.
+        if (!confirmar) return;
+
+        try {
+            setError(null);
+
+            await eliminarMascota(mascota.id);
+
+            // Actualizar el listado después de la baja.
+            setRecargar((valor) => valor + 1);
+
+        } catch (error) {
+            console.error("Error dando de baja la mascota:", error);
+            setError(
+                error.response?.data?.msg ||
+                "No se ha podido dar de baja la mascota."
+            );
         }
     };
 
@@ -309,6 +336,7 @@ function MascotasAdmin() {
                     mascotas={mascotas}
                     modo="admin"
                     onEditar={handleEditar}
+                    onEliminar={handleEliminar}
                 />
             )}
 
@@ -325,6 +353,8 @@ function MascotasAdmin() {
 }
 
 export default MascotasAdmin;
+
+
 
 
 
