@@ -1,6 +1,10 @@
 
 import { useEffect, useState } from "react";
-import { getMascotasAdmin, actualizarMascota } from "../../servicios/mascota.service.js";
+import {
+    getMascotasAdmin,
+    actualizarMascota,
+    crearMascota
+} from "../../servicios/mascota.service.js";
 import { getEspecies } from "../../servicios/especie.service.js";
 import GridMascotas from "../../components/mascotas/GridMascotas.jsx";
 import PaginacionMascotas from "../../components/mascotas/PaginacionMascotas.jsx";
@@ -24,13 +28,14 @@ function MascotasAdmin() {
     const [totalPaginas, setTotalPaginas] = useState(1);
     const [total, setTotal] = useState(0);
 
-    // Estado de la edición.
+    // Estado de la edición y creación.
     const [mascotaEditar, setMascotaEditar] = useState(null);
+    const [mostrarFormularioCrear, setMostrarFormularioCrear] = useState(false);
     const [especies, setEspecies] = useState([]);
     const [cargandoFormulario, setCargandoFormulario] = useState(false);
     const [errorFormulario, setErrorFormulario] = useState(null);
 
-    // Permite volver a cargar el listado después de editar.
+    // Permite volver a cargar el listado después de crear o editar.
     const [recargar, setRecargar] = useState(0);
 
     // Obtener las especies para el formulario.
@@ -101,9 +106,23 @@ function MascotasAdmin() {
         setFiltrosAplicados({});
     };
 
+    // Mostrar el formulario de creación.
+    const handleMostrarCrear = () => {
+        setMascotaEditar(null);
+        setMostrarFormularioCrear(true);
+        setErrorFormulario(null);
+    };
+
     // Seleccionar una mascota para editar.
     const handleEditar = (mascota) => {
+        setMostrarFormularioCrear(false);
         setMascotaEditar(mascota);
+        setErrorFormulario(null);
+    };
+
+    // Cancelar la creación.
+    const handleCancelarCrear = () => {
+        setMostrarFormularioCrear(false);
         setErrorFormulario(null);
     };
 
@@ -111,6 +130,33 @@ function MascotasAdmin() {
     const handleCancelarEdicion = () => {
         setMascotaEditar(null);
         setErrorFormulario(null);
+    };
+
+    // Crear una nueva mascota.
+    const handleCrear = async (datosMascota) => {
+        try {
+            setCargandoFormulario(true);
+            setErrorFormulario(null);
+
+            await crearMascota(datosMascota);
+
+            // Cerrar el formulario y actualizar el listado.
+            setMostrarFormularioCrear(false);
+            setPagina(1);
+            setFiltrosAplicados({});
+            setNombre("");
+            setEstado("");
+            setRecargar((valor) => valor + 1);
+
+        } catch (error) {
+            console.error("Error creando mascota:", error);
+            setErrorFormulario(
+                error.response?.data?.msg ||
+                "No se ha podido crear la mascota."
+            );
+        } finally {
+            setCargandoFormulario(false);
+        }
     };
 
     // Guardar los cambios de la mascota.
@@ -143,6 +189,38 @@ function MascotasAdmin() {
             <p>
                 Desde aquí podrás gestionar las mascotas de la protectora.
             </p>
+
+            {/* Botón para crear una mascota. */}
+            {!mostrarFormularioCrear && !mascotaEditar && (
+                <button
+                    type="button"
+                    onClick={handleMostrarCrear}
+                >
+                    Nueva mascota
+                </button>
+            )}
+
+            {/* Formulario de creación. */}
+            {mostrarFormularioCrear && (
+                <div>
+                    <h3>Nueva mascota</h3>
+
+                    <FormularioMascota
+                        especies={especies}
+                        onSubmit={handleCrear}
+                        cargando={cargandoFormulario}
+                        error={errorFormulario}
+                    />
+
+                    <button
+                        type="button"
+                        onClick={handleCancelarCrear}
+                        disabled={cargandoFormulario}
+                    >
+                        Cancelar
+                    </button>
+                </div>
+            )}
 
             {/* Formulario de edición. */}
             {mascotaEditar && (
