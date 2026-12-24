@@ -10,6 +10,8 @@ import DetalleMascota from "./pages/public/DetalleMascota.jsx";
 import DashboardAdmin from "./pages/admin/DashboardAdmin.jsx";
 import MascotasAdmin from "./pages/admin/MascotasAdmin.jsx";
 
+import Registro from "./pages/auth/Registro.jsx";
+
 function App() {
     return (
         <BrowserRouter>
@@ -19,6 +21,9 @@ function App() {
                     <Route path="/" element={<Catalogo />} />
                     <Route path="/mascotas/:id" element={<DetalleMascota />} />
                 </Route>
+
+                {/* Zona de autenticación */}
+                <Route path="/registro" element={<Registro />} />
 
                 {/* Zona administrativa */}
                 <Route path="/admin" element={<AdminLayout />}>
@@ -31,3 +36,4 @@ function App() {
 }
 
 export default App;
+
