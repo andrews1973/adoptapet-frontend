@@ -1,4 +1,6 @@
+
 import axios from "axios";
+import { auth } from "../config/firebase.js";
 
 // Creamos una instancia de Axios.
 const api = axios.create({
@@ -6,6 +8,19 @@ const api = axios.create({
     headers: {
         "Content-Type": "application/json",
     },
+});
+
+// Añadimos automáticamente el token de Firebase a las peticiones.
+api.interceptors.request.use(async (config) => {
+    const usuarioFirebase = auth.currentUser;
+
+    if (usuarioFirebase) {
+        const token = await usuarioFirebase.getIdToken();
+
+        config.headers.Authorization = `Bearer ${token}`;
+    }
+
+    return config;
 });
 
 export default api;

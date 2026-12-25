@@ -1,11 +1,18 @@
+
 import { useState } from "react";
+import useForm from "../../hooks/useForm.js";
+import useAuth from "../../hooks/useAuth.js";
 import { registrarEnFirebase, registrarPerfil } from "../../servicios/auth.service.js";
 
 import "./Registro.scss";
 
 const Registro = () => {
 
-    const [formulario, setFormulario] = useState({
+    const {
+        valores: formulario,
+        handleChange,
+        resetForm
+    } = useForm({
         nombre: "",
         apellidos: "",
         email: "",
@@ -14,19 +21,13 @@ const Registro = () => {
         confirmarPassword: ""
     });
 
+    const { recargarPerfil } = useAuth();
+
     const [error, setError] = useState("");
     const [mensaje, setMensaje] = useState("");
     const [cargando, setCargando] = useState(false);
 
     // Actualizamos los campos del formulario.
-    const handleChange = (e) => {
-        const { name, value } = e.target;
-
-        setFormulario({
-            ...formulario,
-            [name]: value
-        });
-    };
 
     // Registramos al usuario.
     const handleSubmit = async (e) => {
@@ -68,16 +69,12 @@ const Registro = () => {
                 token
             );
 
+            // Actualizamos el perfil en el contexto de autenticación.
+            await recargarPerfil();
+
             setMensaje("Registro completado correctamente");
 
-            setFormulario({
-                nombre: "",
-                apellidos: "",
-                email: "",
-                telefono: "",
-                password: "",
-                confirmarPassword: ""
-            });
+            resetForm();
 
         } catch (error) {
             console.error("Error en el registro:", error);
@@ -207,3 +204,4 @@ const Registro = () => {
 };
 
 export default Registro;
+

@@ -1,3 +1,4 @@
+
 import {
     createUserWithEmailAndPassword,
     signInWithEmailAndPassword,
@@ -44,10 +45,25 @@ export const iniciarSesionFirebase = async (email, password) => {
     return credenciales.user;
 };
 
+// Obtener el perfil del usuario desde PostgreSQL.
+export const obtenerPerfilUsuario = async (token) => {
+    const respuesta = await api.get(
+        "/usuarios/perfil",
+        {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }
+    );
+
+    return respuesta.data;
+};
+
 // Cerrar sesión en Firebase.
 export const cerrarSesionFirebase = async () => {
     await signOut(auth);
 };
+
 
 /*
 - registrarEnFirebase: crea una cuenta con correo y contraseña.
