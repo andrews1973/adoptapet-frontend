@@ -1,6 +1,8 @@
 
 import { Link } from "react-router";
 
+import "./NavBar.scss";
+
 function NavBar({ autenticado, usuario, onLogout }) {
     return (
         <nav className="navbar">
@@ -10,6 +12,7 @@ function NavBar({ autenticado, usuario, onLogout }) {
 
             <div className="navbar__enlaces">
                 <Link to="/">Inicio</Link>
+                <Link to="/mascotas">Mascotas</Link>
 
                 {!autenticado ? (
                     <>

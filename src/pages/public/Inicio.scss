@@ -1,0 +1,188 @@
+
+.inicio {
+    width: 100%;
+    color: #333B35;
+
+    // Presentación principal.
+    &__hero {
+        display: flex;
+        align-items: center;
+        min-height: 480px;
+        padding: 3rem 1.5rem;
+        background:
+            linear-gradient(
+                90deg,
+                rgba(31, 48, 37, 0.82),
+                rgba(31, 48, 37, 0.25)
+            ),
+            url("https://images.unsplash.com/photo-1552053831-71594a27632d?w=1600")
+            center / cover no-repeat;
+        color: #FFFFFF;
+    }
+
+    &__hero-contenido {
+        width: 100%;
+        max-width: 650px;
+        margin: 0 auto;
+    }
+
+    &__etiqueta {
+        display: inline-block;
+        margin-bottom: 1rem;
+        padding: 0.5rem 1rem;
+        border-radius: 30px;
+        background-color: rgba(255, 255, 255, 0.18);
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    &__hero h1 {
+        max-width: 550px;
+        margin-bottom: 1.2rem;
+        font-size: 2.5rem;
+        line-height: 1.15;
+    }
+
+    &__hero p {
+        max-width: 480px;
+        margin-bottom: 2rem;
+        font-size: 1.1rem;
+        line-height: 1.7;
+    }
+
+    // Botones principales.
+    &__boton {
+        display: inline-block;
+        padding: 0.9rem 1.5rem;
+        border: 2px solid #426B55;
+        border-radius: 8px;
+        background-color: #426B55;
+        color: #FFFFFF;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+
+        &:hover {
+            background-color: #345640;
+            border-color: #345640;
+            transform: translateY(-2px);
+        }
+    }
+
+    // Sección del proceso de adopción.
+    &__proceso {
+        padding: 4rem 1.5rem;
+        background-color: #FAF7F0;
+    }
+
+    &__seccion-titulo {
+        max-width: 650px;
+        margin: 0 auto 2.5rem;
+        text-align: center;
+
+        span {
+            color: #648A70;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        h2 {
+            margin: 0.8rem 0;
+            color: #426B55;
+            font-size: 2rem;
+        }
+
+        p {
+            color: #68736B;
+            line-height: 1.6;
+        }
+    }
+
+    &__pasos {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    &__paso {
+        padding: 2rem;
+        border: 1px solid #E5E9E2;
+        border-radius: 12px;
+        background-color: #FFFFFF;
+
+        h3 {
+            margin: 1rem 0 0.7rem;
+            color: #426B55;
+            font-size: 1.3rem;
+        }
+
+        p {
+            margin: 0;
+            color: #68736B;
+            line-height: 1.7;
+        }
+    }
+
+    &__paso-numero {
+        color: #D99A6C;
+        font-size: 2rem;
+        font-weight: 700;
+    }
+
+    // Invitación final.
+    &__invitacion {
+        display: flex;
+        justify-content: center;
+        padding: 4rem 1.5rem;
+        background-color: #EAF0E8;
+        text-align: center;
+
+        div {
+            max-width: 650px;
+        }
+
+        h2 {
+            margin-bottom: 1rem;
+            color: #426B55;
+            font-size: 2rem;
+        }
+
+        p {
+            margin-bottom: 1.8rem;
+            color: #59675D;
+            line-height: 1.7;
+        }
+    }
+
+    // Adaptación para tablets y escritorio.
+    @media (min-width: 768px) {
+        &__hero {
+            min-height: 580px;
+            padding: 4rem 3rem;
+        }
+
+        &__hero h1 {
+            font-size: 3.8rem;
+        }
+
+        &__proceso {
+            padding: 5rem 3rem;
+        }
+
+        &__pasos {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        &__invitacion {
+            padding: 5rem 3rem;
+
+            h2 {
+                font-size: 2.5rem;
+            }
+        }
+    }
+}

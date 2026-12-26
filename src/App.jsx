@@ -21,6 +21,8 @@ import Login from "./pages/auth/Login.jsx";
 import MisSolicitudes from "./pages/public/MisSolicitudes.jsx";
 import SolicitudesAdmin from "./pages/admin/SolicitudesAdmin.jsx";
 
+import Inicio from "./pages/public/Inicio.jsx";
+
 function App() {
     return (
         <BrowserRouter>
@@ -28,7 +30,8 @@ function App() {
                 <Routes>
                     {/* Zona pública */}
                     <Route element={<PublicLayout />}>
-                        <Route path="/" element={<Catalogo />} />
+                        <Route path="/" element={<Inicio />} />
+                        <Route path="/mascotas" element={<Catalogo />} />
                         <Route path="/mascotas/:id" element={<DetalleMascota />} />
 
                         <Route
