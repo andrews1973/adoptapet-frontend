@@ -27,13 +27,29 @@ export const getMascotaById = async (id) => {
 
 // Crear una mascota.
 export const crearMascota = async (datosMascota) => {
-    const response = await api.post("/mascotas", datosMascota);
+    const formData = new FormData();
+
+    Object.entries(datosMascota).forEach(([campo, valor]) => {
+        if (valor !== undefined && valor !== null) {
+            formData.append(campo, valor);
+        }
+    });
+
+    const response = await api.post("/mascotas", formData);
     return response.data;
 };
 
 // Actualizar una mascota.
 export const actualizarMascota = async (id, datosMascota) => {
-    const response = await api.put(`/mascotas/${id}`, datosMascota);
+    const formData = new FormData();
+
+    Object.entries(datosMascota).forEach(([campo, valor]) => {
+        if (valor !== undefined && valor !== null) {
+            formData.append(campo, valor);
+        }
+    });
+
+    const response = await api.put(`/mascotas/${id}`, formData);
     return response.data;
 };
 

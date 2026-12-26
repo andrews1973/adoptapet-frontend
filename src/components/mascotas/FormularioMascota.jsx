@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+
+import { useEffect, useState } from "react";
 import useForm from "../../hooks/useForm.js";
 import "./FormularioMascota.scss";
 
@@ -23,6 +24,9 @@ function FormularioMascota({
 }) {
     const { valores, handleChange, setForm } = useForm(formularioInicial);
 
+    const [imagen, setImagen] = useState(null);
+    const [vistaPrevia, setVistaPrevia] = useState(null);
+
     // Si recibimos una mascota, cargamos sus datos para editarla.
     // Si no, dejamos el formulario vacío.
     useEffect(() => {
@@ -39,10 +43,25 @@ function FormularioMascota({
                 descripcion: mascota.descripcion ?? "",
                 microchip: mascota.microchip ?? "",
             });
+
+            setVistaPrevia(mascota.imagenUrl ?? null);
         } else {
             setForm(formularioInicial);
+            setVistaPrevia(null);
         }
+
+        setImagen(null);
     }, [mascota]);
+
+    // Creamos una vista previa de la imagen seleccionada.
+    useEffect(() => {
+        if (!imagen) return;
+
+        const url = URL.createObjectURL(imagen);
+        setVistaPrevia(url);
+
+        return () => URL.revokeObjectURL(url);
+    }, [imagen]);
 
     // Envía los datos del formulario al componente padre.
     const handleSubmit = (e) => {
@@ -54,9 +73,19 @@ function FormularioMascota({
             raza: valores.raza.trim() || null,
             fechaNacimiento: valores.fechaNacimiento || null,
             microchip: valores.microchip.trim() || null,
+            imagen,
         };
 
         onSubmit(datosMascota);
+    };
+
+    // Guarda la imagen seleccionada.
+    const handleImagenChange = (e) => {
+        const archivo = e.target.files[0];
+
+        if (archivo) {
+            setImagen(archivo);
+        }
     };
 
     return (
@@ -166,6 +195,27 @@ function FormularioMascota({
                 />
             </div>
 
+            {/* Imagen de la mascota. */}
+            <div className="formulario-mascota__campo">
+                <label htmlFor="imagen">Imagen de la mascota</label>
+                <input
+                    type="file"
+                    id="imagen"
+                    name="imagen"
+                    accept="image/*"
+                    onChange={handleImagenChange}
+                />
+
+                {vistaPrevia && (
+                    <div className="formulario-mascota__vista-previa">
+                        <img
+                            src={vistaPrevia}
+                            alt="Vista previa de la mascota"
+                        />
+                    </div>
+                )}
+            </div>
+
             {error && (
                 <p className="formulario-mascota__error">{error}</p>
             )}
@@ -183,3 +233,9 @@ function FormularioMascota({
 
 export default FormularioMascota;
 
+/*
+- imagen: almacena el archivo seleccionado (File).
+- vistaPrevia: almacena la dirección que utilizamos para mostrar la imagen.
+- URL.createObjectURL(): permite visualizar una imagen local antes de subirla.
+- URL.revokeObjectURL(): libera el recurso temporal cuando cambiamos de imagen.
+*/
