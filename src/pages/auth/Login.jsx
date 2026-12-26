@@ -1,20 +1,18 @@
 
-
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 import useForm from "../../hooks/useForm.js";
 import { iniciarSesionFirebase } from "../../servicios/auth.service.js";
 
 import "./Login.scss";
 
-//import { auth } from "../../config/firebase.js";*/
 import useAuth from "../../hooks/useAuth.js";
+
 const Login = () => {
 
-                const { usuario } = useAuth();
-
-console.log("Usuario autenticado:", usuario);
+    const { recargarPerfil } = useAuth();
+    const navigate = useNavigate();
 
     const {
         valores: formulario,
@@ -45,15 +43,28 @@ console.log("Usuario autenticado:", usuario);
                 formulario.password
             );
 
-            setMensaje("Sesión iniciada correctamente");
+            // Recuperamos el perfil desde PostgreSQL.
+            const usuario = await recargarPerfil();
+
+            if (!usuario) {
+                setError("No se ha podido recuperar el perfil del usuario");
+                return;
+            }
 
             resetForm();
+
+            // Redirigimos según el rol del usuario.
+            if (usuario.rol === "admin") {
+                navigate("/admin", { replace: true });
+            } else {
+                navigate("/", { replace: true });
+            }
 
 /*
             console.log("Usuario autenticado:", auth.currentUser);
             console.log("UID:", auth.currentUser.uid);
-            console.log("Email:", auth.currentUser.email);
 */
+
         } catch (error) {
             console.error("Error en el inicio de sesión:", error);
 

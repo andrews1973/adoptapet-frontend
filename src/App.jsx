@@ -18,6 +18,9 @@ import MascotasAdmin from "./pages/admin/MascotasAdmin.jsx";
 import Registro from "./pages/auth/Registro.jsx";
 import Login from "./pages/auth/Login.jsx";
 
+import MisSolicitudes from "./pages/public/MisSolicitudes.jsx";
+import SolicitudesAdmin from "./pages/admin/SolicitudesAdmin.jsx";
+
 function App() {
     return (
         <BrowserRouter>
@@ -27,6 +30,15 @@ function App() {
                     <Route element={<PublicLayout />}>
                         <Route path="/" element={<Catalogo />} />
                         <Route path="/mascotas/:id" element={<DetalleMascota />} />
+
+                        <Route
+                            path="/mis-solicitudes"
+                            element={
+                                <PrivateRoute>
+                                    <MisSolicitudes />
+                                </PrivateRoute>
+                            }
+                        />
                     </Route>
 
                     {/* Zona de autenticación */}
@@ -44,6 +56,7 @@ function App() {
                     >
                         <Route index element={<DashboardAdmin />} />
                         <Route path="mascotas" element={<MascotasAdmin />} />
+                        <Route path="solicitudes" element={<SolicitudesAdmin />} />
                     </Route>
                 </Routes>
             </AuthProvider>

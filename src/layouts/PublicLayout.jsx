@@ -16,13 +16,11 @@ function PublicLayout() {
 
     return (
         <div className="public-layout">
-            <NavBar />
-
-            {autenticado && (
-                <button onClick={handleLogout}>
-                    Cerrar sesión
-                </button>
-            )}
+            <NavBar
+                usuario={usuario}
+                autenticado={autenticado}
+                onLogout={handleLogout}
+            />
 
             <main className="public-layout__main">
                 <Outlet />
@@ -36,3 +34,4 @@ function PublicLayout() {
 }
 
 export default PublicLayout;
+

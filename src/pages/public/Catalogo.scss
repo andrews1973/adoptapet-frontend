@@ -12,6 +12,18 @@
         text-align: center;
     }
 
+    &__bienvenida {
+        margin-bottom: 0.3rem;
+
+        p {
+            color: #23404F;
+            font-size: 1.3rem;
+            text-align: center;
+            margin-bottom: 0;
+        }
+
+    }
+
     // Buscador de mascotas.
     &__buscador {
         display: flex;

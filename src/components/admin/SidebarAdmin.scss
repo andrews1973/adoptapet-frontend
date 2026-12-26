@@ -1,0 +1,40 @@
+
+.sidebar-admin {
+    width: 220px;
+    min-height: 100%;
+    padding: 1.5rem 1rem;
+    background-color: #F4F7F6;
+    border-right: 1px solid #DCE7E5;
+
+    &__nav {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        a {
+            display: block;
+            padding: 0.8rem 1rem;
+            color: #23404F;
+            text-decoration: none;
+            border-radius: 6px;
+
+            &:hover {
+                background-color: #DCECE9;
+                color: #287F7D;
+            }
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    .sidebar-admin {
+        width: 100%;
+        min-height: auto;
+        padding: 0.75rem;
+
+        &__nav {
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+    }
+}

@@ -1,6 +1,6 @@
 
 import { Link } from "react-router";
-
+import "./SidebarAdmin.scss";
 function SidebarAdmin() {
     return (
         <aside className="sidebar-admin">
@@ -8,7 +8,7 @@ function SidebarAdmin() {
                 <Link to="/admin">Inicio</Link>
                 <Link to="/admin/mascotas">Mascotas</Link>
                 <Link to="/admin/solicitudes">Solicitudes</Link>
-                <Link to="/admin/citas">Citas</Link>
+                {/*<Link to="/admin/citas">Citas</Link>*/}
             </nav>
         </aside>
     );

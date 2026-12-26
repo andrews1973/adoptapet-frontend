@@ -1,7 +1,10 @@
 
+import { useState } from "react";
 import { Link, useParams } from "react-router";
 import useMascota from "../../hooks/useMascota.js";
+import useAuth from "../../hooks/useAuth.js";
 import calcularEdad from "../../helpers/calcularEdad.js";
+import { crearSolicitud } from "../../servicios/solicitudAdopcion.service.js";
 import "./DetalleMascota.scss";
 
 // Formatea el tamaño para mostrarlo correctamente.
@@ -21,6 +24,36 @@ function DetalleMascota() {
 
     // Obtenemos los datos y estados mediante nuestro hook.
     const { mascota, cargando, error } = useMascota(id);
+
+    // Recuperamos el estado de autenticación.
+    const { autenticado } = useAuth();
+
+    // Estado del formulario de solicitud.
+    const [mensaje, setMensaje] = useState("");
+    const [enviando, setEnviando] = useState(false);
+    const [errorSolicitud, setErrorSolicitud] = useState("");
+    const [solicitudEnviada, setSolicitudEnviada] = useState(false);
+
+    // Enviar una solicitud de adopción.
+    const handleEnviarSolicitud = async (e) => {
+        e.preventDefault();
+
+        setEnviando(true);
+        setErrorSolicitud("");
+
+        try {
+            const respuesta = await crearSolicitud(id, mensaje);
+
+            setSolicitudEnviada(true);
+            setMensaje("");
+        } catch (error) {
+            setErrorSolicitud(
+                error.response?.data?.msg || "Error al enviar la solicitud"
+            );
+        } finally {
+            setEnviando(false);
+        }
+    };
 
     if (cargando) {
         return <p>Cargando información de la mascota...</p>;
@@ -89,6 +122,50 @@ function DetalleMascota() {
                     <p className="detalle-mascota__estado">
                         Estado: {mascota.estado}
                     </p>
+
+                    {/* Formulario de solicitud de adopción. */}
+                    {mascota.estado === "disponible" && (
+                        <div className="detalle-mascota__solicitud">
+                            <h2>¿Quieres adoptar a {mascota.nombre}?</h2>
+
+                            {!autenticado ? (
+                                <p>
+                                    <Link to="/login">
+                                        Inicia sesión
+                                    </Link>{" "}
+                                    para solicitar su adopción.
+                                </p>
+                            ) : solicitudEnviada ? (
+                                <p className="detalle-mascota__exito">
+                                    Tu solicitud se ha enviado correctamente.
+                                </p>
+                            ) : (
+                                <form onSubmit={handleEnviarSolicitud}>
+                                    <label htmlFor="mensaje">
+                                        Cuéntanos por qué quieres adoptar a {mascota.nombre}
+                                    </label>
+
+                                    <textarea
+                                        id="mensaje"
+                                        value={mensaje}
+                                        onChange={(e) => setMensaje(e.target.value)}
+                                        maxLength={1000}
+                                        placeholder="Escribe un mensaje (opcional)..."
+                                    />
+
+                                    {errorSolicitud && (
+                                        <p className="detalle-mascota__error">
+                                            {errorSolicitud}
+                                        </p>
+                                    )}
+
+                                    <button type="submit" disabled={enviando}>
+                                        {enviando ? "Enviando..." : "Solicitar adopción"}
+                                    </button>
+                                </form>
+                            )}
+                        </div>
+                    )}
                 </div>
             </section>
         </main>
@@ -96,4 +173,5 @@ function DetalleMascota() {
 }
 
 export default DetalleMascota;
+
 

@@ -1,8 +1,17 @@
+
+import useAuth from "../../hooks/useAuth.js";
+
 function DashboardAdmin() {
+
+    const { usuario } = useAuth();
+
     return (
         <section>
-            <h2>Panel de administración</h2>
-            <p>Bienvenido a la administración de AdoptaPet.</p>
+            <h2>¡Bienvenido/a, {usuario?.nombre}!</h2>
+            <p>
+                Desde aquí puedes gestionar las mascotas y las solicitudes
+                de adopción de AdoptaPet.
+            </p>
         </section>
     );
 }

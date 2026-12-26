@@ -7,6 +7,8 @@ import FiltrosMascotas from "../../components/mascotas/FiltrosMascotas.jsx";
 import GridMascotas from "../../components/mascotas/GridMascotas.jsx";
 import PaginacionMascotas from "../../components/mascotas/PaginacionMascotas.jsx";
 
+import useAuth from "../../hooks/useAuth.js";
+
 import "./Catalogo.scss";
 
 function Catalogo() {
@@ -37,6 +39,8 @@ function Catalogo() {
         edadMin !== "" &&
         edadMax !== "" &&
         Number(edadMax) < Number(edadMin);
+
+    const { usuario, autenticado } = useAuth();
 
     useEffect(() => {
         // Obtiene las especies al montar el componente.
@@ -136,6 +140,12 @@ function Catalogo() {
 
     return (
         <main className="catalogo">
+            {autenticado && (
+                <div className="catalogo__bienvenida">
+                    <p>¡Bienvenido/a, {usuario?.nombre}!</p>
+                </div>
+            )}
+
             <h1>Encuentra a tu compañero</h1>
 
             <form onSubmit={handleBuscar}>

@@ -4,6 +4,8 @@ import NavBarAdmin from "../components/admin/NavBarAdmin.jsx";
 import SidebarAdmin from "../components/admin/SidebarAdmin.jsx";
 import useAuth from "../hooks/useAuth.js";
 
+import "./AdminLayout.scss";
+
 function AdminLayout() {
 
     const { cerrarSesion } = useAuth();
@@ -17,11 +19,7 @@ function AdminLayout() {
 
     return (
         <div className="admin-layout">
-            <NavBarAdmin />
-
-            <button onClick={handleLogout}>
-                Cerrar sesión
-            </button>
+            <NavBarAdmin onLogout={handleLogout} />
 
             <div className="admin-layout__contenido">
                 <SidebarAdmin />
