@@ -1,14 +1,15 @@
+@use "../../styles/abstracts" as *;
+
+$color-error-filtro: #C44736;
+$color-fondo-deshabilitado: #F0F3F2;
 
 .catalogo {
-    width: 100%;
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 1.5rem 1rem 3rem;
+    @include contenedor(1280px);
+    padding: $espaciado-lg $espaciado-md 3rem;
 
     h1 {
-        margin: 0 0 2rem;
-        color: var(--color-texto);
-        font-size: 1.8rem;
+        @include titulo(1.8rem);
+        margin: 0 0 $espaciado-xl;
         text-align: center;
     }
 
@@ -16,96 +17,52 @@
         margin-bottom: 0.3rem;
 
         p {
-            color: #23404F;
+            color: $color-texto;
             font-size: 1.3rem;
             text-align: center;
             margin-bottom: 0;
         }
-
     }
 
     // Buscador de mascotas.
     &__buscador {
         display: flex;
         flex-direction: column;
-        gap: 0.5rem;
-        margin-bottom: 1.5rem;
+        gap: $espaciado-xs;
+        margin-bottom: $espaciado-lg;
 
         label {
-            color: var(--color-texto);
-            font-weight: 600;
+            @include etiqueta-campo;
         }
 
         input {
-            width: 100%;
-            padding: 0.8rem 1rem;
-            border: 1px solid var(--color-borde);
-            border-radius: 6px;
-            background-color: var(--color-superficie);
-            color: var(--color-texto);
+            @include campo-control;
+            padding: 0.8rem $espaciado-md;
             font: inherit;
 
             &:focus {
-                outline: 2px solid #329D98;
-                border-color: #329D98;
+                @include foco-campo;
             }
         }
     }
 
     // Mensaje cuando el rango de edades no es válido.
     &__error-filtro {
-        margin: 1rem 0;
-        color: #C44736;
+        @include mensaje-error($color: $color-error-filtro);
+        margin: $espaciado-md 0;
         font-size: 0.9rem;
-        font-weight: 600;
     }
 
     // Mensaje cuando no hay mascotas disponibles con los filtros seleccionados.
     &__sin-resultados {
-        margin: 2rem 0;
-        color: var(--color-texto-secundario);
+        margin: $espaciado-xl 0;
+        color: $color-texto-secundario;
         text-align: center;
     }
 
-    // Paginación del catálogo.
-    &__paginacion {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 1rem;
-        margin-top: 2.5rem;
-
-        span {
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-
-        button {
-            padding: 0.65rem 1.2rem;
-            border: 1px solid var(--color-principal);
-            border-radius: 0.5rem;
-            background-color: var(--color-superficie);
-            color: var(--color-principal);
-            font-weight: 600;
-            transition: background-color 0.2s ease, color 0.2s ease;
-
-            &:hover:not(:disabled) {
-                background-color: var(--color-principal);
-                color: #FFFFFF;
-            }
-
-            &:disabled {
-                border-color: var(--color-borde);
-                background-color: #F0F3F2;
-                color: #9AA9AD;
-                cursor: not-allowed;
-            }
-        }
-    }
-
     // Tablets.
-    @media (min-width: 768px) {
-        padding: 2rem 1.5rem 4rem;
+    @media (min-width: $bp-tablet) {
+        padding: $espaciado-xl $espaciado-lg 4rem;
 
         h1 {
             font-size: 2.2rem;
@@ -113,31 +70,20 @@
     }
 
     // Escritorio.
-    @media (min-width: 1200px) {
-        padding: 2.5rem 2rem 4rem;
+    @media (min-width: $bp-escritorio) {
+        padding: 2.5rem $espaciado-xl 4rem;
     }
-
 
     // Botones para aplicar o limpiar los filtros.
     &__acciones-busqueda {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.75rem;
-        margin: 1.5rem 0 2rem;
+        gap: $espaciado-sm;
+        margin: $espaciado-lg 0 $espaciado-xl;
 
         button {
-            padding: 0.75rem 1.4rem;
-            border: 1px solid var(--color-principal);
-            border-radius: 0.5rem;
-            background-color: var(--color-principal);
-            color: #FFFFFF;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s ease;
-
-            &:hover:not(:disabled) {
-                background-color: var(--color-principal-hover, #267D79);
-            }
+            padding: $espaciado-sm 1.4rem;
+            @include boton-primario($radio: 0.5rem, $solo-habilitado: true);
 
             &:disabled {
                 opacity: 0.5;
@@ -145,11 +91,11 @@
             }
 
             &:last-child {
-                background-color: var(--color-superficie);
-                color: var(--color-principal);
+                background-color: $color-superficie;
+                color: $color-principal;
 
                 &:hover {
-                    background-color: #F0F3F2;
+                    background-color: $color-fondo-deshabilitado;
                 }
             }
         }
@@ -159,7 +105,4 @@
     &__resultados {
         min-height: 150px;
     }
-
 }
-
-

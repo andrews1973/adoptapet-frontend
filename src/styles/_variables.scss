@@ -1,0 +1,40 @@
+// Colores globales tomados de las variables CSS de src/index.css.
+$color-principal: var(--color-principal);
+$color-principal-hover: var(--color-principal-hover);
+$color-acento: var(--color-acento);
+$color-texto: var(--color-texto);
+$color-fondo: var(--color-fondo);
+$color-superficie: var(--color-superficie);
+$color-borde: var(--color-borde);
+$color-texto-secundario: var(--color-texto-secundario);
+$sombra-suave: var(--sombra-suave);
+
+// Colores y sombras repetidos que no están en index.css.
+$color-blanco: #FFFFFF;
+$color-error: #C0392B;
+$color-fondo-suave: #EDF4F2;
+$color-principal-oscuro: #206966;
+$color-verde-marca: #426B55;
+$color-verde-marca-hover: #345640;
+$color-borde-calido: #E5E9E2;
+$sombra-elevada: 0 8px 20px rgba(35, 64, 79, 0.12);
+
+// Espaciados de uso frecuente.
+$espaciado-xs: 0.5rem;
+$espaciado-sm: 0.75rem;
+$espaciado-md: 1rem;
+$espaciado-lg: 1.5rem;
+$espaciado-xl: 2rem;
+
+// Radios y grosores de letra.
+$radio-pequeno: 6px;
+$radio-mediano: 8px;
+$radio-tarjeta: 0.8rem;
+$radio-grande: 12px;
+$peso-seminegrita: 600;
+$peso-negrita: 700;
+$peso-extra-negrita: 800;
+
+// Puntos de ruptura para el diseño Mobile First.
+$bp-tablet: 768px;
+$bp-escritorio: 1200px;

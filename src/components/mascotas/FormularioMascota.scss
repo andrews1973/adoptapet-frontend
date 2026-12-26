@@ -1,38 +1,30 @@
+@use "../../styles/abstracts" as *;
 
 .formulario-mascota {
+    @include tarjeta($radio: $radio-grande);
     display: grid;
     grid-template-columns: 1fr;
     gap: 1.25rem;
-    padding: 1.5rem;
-    background-color: #FFFFFF;
-    border: 1px solid #DCE7E5;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(35, 64, 79, 0.08);
+    padding: $espaciado-lg;
 
     &__campo {
         display: flex;
         flex-direction: column;
-        gap: 0.5rem;
+        gap: $espaciado-xs;
 
         label {
-            color: #23404F;
-            font-weight: 600;
+            @include etiqueta-campo;
         }
 
         input,
         select,
         textarea {
-            width: 100%;
-            padding: 0.75rem;
-            border: 1px solid #DCE7E5;
-            border-radius: 6px;
-            background-color: #FCFAF4;
-            color: #23404F;
+            @include campo-control($fondo: $color-fondo);
+            padding: $espaciado-sm;
             font: inherit;
 
             &:focus {
-                outline: 2px solid #329D98;
-                border-color: #329D98;
+                @include foco-campo;
             }
         }
 
@@ -48,37 +40,26 @@
     &__vista-previa {
         width: 100%;
         max-width: 280px;
-        margin-top: 0.5rem;
+        margin-top: $espaciado-xs;
 
         img {
             display: block;
             width: 100%;
             height: 200px;
             object-fit: cover;
-            border: 1px solid #DCE7E5;
-            border-radius: 8px;
+            border: 1px solid $color-borde;
+            border-radius: $radio-mediano;
         }
     }
 
     &__error {
-        color: #C0392B;
-        font-weight: 600;
+        @include mensaje-error;
     }
 
     button {
         padding: 0.85rem 1.2rem;
-        border: none;
-        border-radius: 6px;
-        background-color: #329D98;
-        color: #FFFFFF;
         font: inherit;
-        font-weight: 600;
-        cursor: pointer;
-        transition: background-color 0.2s ease;
-
-        &:hover {
-            background-color: #287F7D;
-        }
+        @include boton-primario($borde: null);
 
         &:disabled {
             opacity: 0.6;
@@ -87,9 +68,9 @@
     }
 
     // Tablets y escritorio.
-    @media (min-width: 768px) {
+    @media (min-width: $bp-tablet) {
         grid-template-columns: repeat(2, 1fr);
-        padding: 2rem;
+        padding: $espaciado-xl;
 
         &__campo:last-of-type {
             grid-column: 1 / -1;

@@ -1,17 +1,21 @@
+@use "../../styles/abstracts" as *;
+
+$color-enlace-navbar: #46594A;
+$color-enlace-navbar-hover: #D18B5D;
 
 .navbar {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1rem;
-    padding: 1rem 1.5rem;
-    background-color: #FFFFFF;
-    border-bottom: 1px solid #E5E9E2;
+    gap: $espaciado-md;
+    padding: $espaciado-md $espaciado-lg;
+    background-color: $color-superficie;
+    border-bottom: 1px solid $color-borde-calido;
 
     &__logo {
-        color: #426B55;
+        color: $color-verde-marca;
         font-size: 1.7rem;
-        font-weight: 800;
+        font-weight: $peso-extra-negrita;
         text-decoration: none;
         letter-spacing: -1px;
     }
@@ -24,41 +28,36 @@
         gap: 0.8rem;
 
         a {
-            color: #46594A;
+            color: $color-enlace-navbar;
             font-size: 0.9rem;
-            font-weight: 600;
+            font-weight: $peso-seminegrita;
             text-decoration: none;
             transition: color 0.2s ease;
 
             &:hover {
-                color: #D18B5D;
+                color: $color-enlace-navbar-hover;
             }
         }
 
         button {
-            padding: 0.65rem 1rem;
-            border: none;
-            border-radius: 7px;
-            background-color: #426B55;
-            color: #FFFFFF;
+            padding: 0.65rem $espaciado-md;
             font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s ease;
-
-            &:hover {
-                background-color: #345640;
-            }
+            @include boton-primario(
+                $fondo: $color-verde-marca,
+                $fondo-hover: $color-verde-marca-hover,
+                $borde: null,
+                $radio: 7px
+            );
         }
     }
 
-    @media (min-width: 768px) {
+    @media (min-width: $bp-tablet) {
         flex-direction: row;
         justify-content: space-between;
-        padding: 1rem 4rem;
+        padding: $espaciado-md 4rem;
 
         &__enlaces {
-            gap: 2rem;
+            gap: $espaciado-xl;
         }
     }
 }

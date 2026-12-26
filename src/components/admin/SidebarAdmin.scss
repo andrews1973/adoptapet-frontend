@@ -1,26 +1,30 @@
+@use "../../styles/abstracts" as *;
+
+$color-fondo-sidebar: #F4F7F6;
+$color-hover-sidebar: #DCECE9;
 
 .sidebar-admin {
     width: 220px;
     min-height: 100%;
-    padding: 1.5rem 1rem;
-    background-color: #F4F7F6;
-    border-right: 1px solid #DCE7E5;
+    padding: $espaciado-lg $espaciado-md;
+    background-color: $color-fondo-sidebar;
+    border-right: 1px solid $color-borde;
 
     &__nav {
         display: flex;
         flex-direction: column;
-        gap: 0.5rem;
+        gap: $espaciado-xs;
 
         a {
             display: block;
-            padding: 0.8rem 1rem;
-            color: #23404F;
+            padding: 0.8rem $espaciado-md;
+            color: $color-texto;
             text-decoration: none;
-            border-radius: 6px;
+            border-radius: $radio-pequeno;
 
             &:hover {
-                background-color: #DCECE9;
-                color: #287F7D;
+                background-color: $color-hover-sidebar;
+                color: $color-principal-hover;
             }
         }
     }
@@ -30,7 +34,7 @@
     .sidebar-admin {
         width: 100%;
         min-height: auto;
-        padding: 0.75rem;
+        padding: $espaciado-sm;
 
         &__nav {
             flex-direction: row;

@@ -1,24 +1,30 @@
+@use "../../styles/abstracts" as *;
+
+$color-hover-boton: #267E7A;
+$color-error-fondo: #FFF1F1;
+$color-error-borde: #E8B4B4;
+$color-error-texto: #A52A2A;
+
 .admin-mascotas {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: $espaciado-lg;
     width: 100%;
 
     // Encabezado.
     &__cabecera {
         display: flex;
         flex-direction: column;
-        gap: 1rem;
+        gap: $espaciado-md;
 
         h2 {
-            margin: 0 0 0.5rem;
-            color: var(--color-texto);
-            font-size: 1.7rem;
+            @include titulo(1.7rem);
+            margin: 0 0 $espaciado-xs;
         }
 
         p {
             margin: 0;
-            color: var(--color-texto-secundario);
+            color: $color-texto-secundario;
             line-height: 1.5;
         }
     }
@@ -26,53 +32,35 @@
     // Botón de nueva mascota.
     &__boton-nueva {
         align-self: flex-start;
-        padding: 0.75rem 1.2rem;
-        border: 1px solid #329D98;
-        border-radius: 6px;
-        background-color: #329D98;
-        color: #FFFFFF;
-        font-weight: 600;
-        cursor: pointer;
-        transition: background-color 0.2s ease;
-
-        &:hover {
-            background-color: #267E7A;
-        }
+        padding: $espaciado-sm 1.2rem;
+        @include boton-primario($fondo-hover: $color-hover-boton);
     }
 
     // Panel de creación y edición.
     &__formulario {
+        @include tarjeta;
         padding: 1.2rem;
-        border: 1px solid var(--color-borde);
-        border-radius: 0.8rem;
-        background-color: var(--color-superficie);
-        box-shadow: var(--sombra-suave);
 
         h3 {
+            @include titulo(1.2rem);
             margin: 0 0 1.2rem;
-            color: var(--color-texto);
-            font-size: 1.2rem;
         }
     }
 
     // Panel de filtros.
     &__filtros {
+        @include tarjeta;
         padding: 1.2rem;
-        border: 1px solid var(--color-borde);
-        border-radius: 0.8rem;
-        background-color: var(--color-superficie);
-        box-shadow: var(--sombra-suave);
 
         h3 {
+            @include titulo(1.1rem);
             margin: 0 0 1.2rem;
-            color: var(--color-texto);
-            font-size: 1.1rem;
         }
 
         form {
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: $espaciado-md;
         }
     }
 
@@ -83,24 +71,18 @@
         gap: 0.4rem;
 
         label {
-            color: var(--color-texto);
-            font-size: 0.9rem;
-            font-weight: 600;
+            @include etiqueta-campo(0.9rem);
         }
 
         input,
         select {
-            width: 100%;
+            @include campo-control;
             min-height: 42px;
             padding: 0.65rem 0.8rem;
-            border: 1px solid var(--color-borde);
-            border-radius: 6px;
-            background-color: #FFFFFF;
-            color: var(--color-texto);
             font: inherit;
 
             &:focus {
-                outline: 2px solid #329D98;
+                outline: 2px solid $color-principal;
                 outline-offset: 1px;
             }
         }
@@ -114,33 +96,14 @@
         align-items: center;
     }
 
-    &__boton-buscar,
-    &__boton-secundario {
-        padding: 0.65rem 1rem;
-        border: 1px solid var(--color-borde);
-        border-radius: 6px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: background-color 0.2s ease;
-    }
-
     &__boton-buscar {
-        border-color: #329D98;
-        background-color: #329D98;
-        color: #FFFFFF;
-
-        &:hover {
-            background-color: #267E7A;
-        }
+        padding: 0.65rem $espaciado-md;
+        @include boton-primario($fondo-hover: $color-hover-boton);
     }
 
     &__boton-secundario {
-        background-color: var(--color-superficie);
-        color: var(--color-texto);
-
-        &:hover {
-            background-color: #EDF4F2;
-        }
+        padding: 0.65rem $espaciado-md;
+        @include boton-secundario;
 
         &:disabled {
             opacity: 0.6;
@@ -153,42 +116,42 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 1rem;
-        padding: 1rem 1.2rem;
-        border: 1px solid var(--color-borde);
+        gap: $espaciado-md;
+        padding: $espaciado-md 1.2rem;
+        border: 1px solid $color-borde;
         border-radius: 0.7rem;
-        background-color: var(--color-superficie);
+        background-color: $color-superficie;
 
         span {
-            color: var(--color-texto-secundario);
-            font-weight: 600;
+            color: $color-texto-secundario;
+            font-weight: $peso-seminegrita;
         }
 
         strong {
-            color: var(--color-principal-hover);
+            color: $color-principal-hover;
             font-size: 1.4rem;
         }
     }
 
     // Mensajes y errores.
     &__mensaje {
-        padding: 1rem;
-        border-radius: 6px;
-        background-color: #EDF4F2;
-        color: var(--color-texto-secundario);
+        padding: $espaciado-md;
+        border-radius: $radio-pequeno;
+        background-color: $color-fondo-suave;
+        color: $color-texto-secundario;
         text-align: center;
     }
 
     &__error {
-        padding: 0.9rem 1rem;
-        border: 1px solid #E8B4B4;
-        border-radius: 6px;
-        background-color: #FFF1F1;
-        color: #A52A2A;
+        padding: 0.9rem $espaciado-md;
+        border: 1px solid $color-error-borde;
+        border-radius: $radio-pequeno;
+        background-color: $color-error-fondo;
+        color: $color-error-texto;
     }
 
     // Tablet.
-    @media (min-width: 768px) {
+    @media (min-width: $bp-tablet) {
         gap: 1.75rem;
 
         &__cabecera {
@@ -202,7 +165,7 @@
                 display: grid;
                 grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
                 align-items: end;
-                gap: 1rem;
+                gap: $espaciado-md;
             }
         }
 

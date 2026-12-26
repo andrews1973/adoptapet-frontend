@@ -1,3 +1,4 @@
+@use "../styles/abstracts" as *;
 
 .admin-layout {
     min-height: 100vh;
@@ -12,7 +13,7 @@
     &__main {
         flex: 1;
         min-width: 0;
-        padding: 2rem;
+        padding: $espaciado-xl;
     }
 }
 
@@ -23,7 +24,7 @@
         }
 
         &__main {
-            padding: 1rem;
+            padding: $espaciado-md;
         }
     }
 }

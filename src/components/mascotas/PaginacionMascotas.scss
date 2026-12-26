@@ -1,36 +1,31 @@
+@use "../../styles/abstracts" as *;
+
+$color-deshabilitado-fondo: #F0F3F2;
+$color-deshabilitado-texto: #9AA9AD;
+
 .paginacion-mascotas {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: $espaciado-md;
     margin-top: 2.5rem;
 
     span {
-        color: var(--color-texto);
+        color: $color-texto;
         font-size: 0.9rem;
-        font-weight: 600;
+        font-weight: $peso-seminegrita;
     }
 
     button {
         min-height: 42px;
         padding: 0.6rem 1.2rem;
-        border: 1px solid var(--color-principal);
-        border-radius: 0.5rem;
-        background-color: var(--color-superficie);
-        color: var(--color-principal);
-        font-weight: 600;
-        transition: background-color 0.2s ease, color 0.2s ease;
-
-        &:hover:not(:disabled) {
-            background-color: var(--color-principal);
-            color: #FFFFFF;
-        }
+        @include boton-contorno($radio: 0.5rem, $solo-habilitado: true);
 
         &:disabled {
-            border-color: var(--color-borde);
-            background-color: #F0F3F2;
-            color: #9AA9AD;
+            border-color: $color-borde;
+            background-color: $color-deshabilitado-fondo;
+            color: $color-deshabilitado-texto;
             cursor: not-allowed;
         }
     }

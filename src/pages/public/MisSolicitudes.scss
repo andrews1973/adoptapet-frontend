@@ -1,45 +1,43 @@
+@use "../../styles/abstracts" as *;
+
+$color-estado-pendiente: #B7791F;
 
 .mis-solicitudes {
-    width: 90%;
-    max-width: 1100px;
-    margin: 2rem auto;
+    @include contenedor(1100px, 90%, $espaciado-xl auto);
 
     h1 {
-        margin-bottom: 2rem;
-        color: #23404F;
+        @include titulo;
+        margin-bottom: $espaciado-xl;
     }
 
     &__lista {
         display: flex;
         flex-direction: column;
-        gap: 1.5rem;
+        gap: $espaciado-lg;
     }
 
     &__tarjeta {
+        @include tarjeta($radio: $radio-grande);
         display: flex;
         flex-direction: column-reverse;
-        gap: 1.5rem;
-        padding: 1.5rem;
-        background-color: #FFFFFF;
-        border: 1px solid #DCE7E5;
-        border-radius: 12px;
-        box-shadow: 0 3px 12px rgba(35, 64, 79, 0.08);
+        gap: $espaciado-lg;
+        padding: $espaciado-lg;
     }
 
     &__informacion {
         h2 {
-            margin-bottom: 0.5rem;
-            color: #23404F;
+            @include titulo;
+            margin-bottom: $espaciado-xs;
         }
 
         p {
             margin-bottom: 0.8rem;
-            color: #647780;
+            color: $color-texto-secundario;
         }
 
         a {
-            color: #287F7D;
-            font-weight: 600;
+            color: $color-principal-hover;
+            font-weight: $peso-seminegrita;
             text-decoration: none;
 
             &:hover {
@@ -52,7 +50,7 @@
         width: 100%;
         height: 200px;
         overflow: hidden;
-        border-radius: 8px;
+        border-radius: $radio-mediano;
 
         img {
             width: 100%;
@@ -62,47 +60,47 @@
     }
 
     &__mensaje {
-        margin: 1rem 0;
+        margin: $espaciado-md 0;
 
         strong {
-            color: #23404F;
+            color: $color-texto;
         }
     }
 
     &__estado {
-        font-weight: 600;
+        font-weight: $peso-seminegrita;
 
         &--pendiente {
-            color: #B7791F;
+            color: $color-estado-pendiente;
         }
 
         &--aceptada {
-            color: #287F7D;
+            color: $color-principal-hover;
         }
 
         &--rechazada {
-            color: #C0392B;
+            color: $color-error;
         }
     }
 
     &__vacio {
-        padding: 2rem;
+        padding: $espaciado-xl;
         text-align: center;
-        background-color: #FCFAF4;
+        background-color: $color-fondo;
         border-radius: 10px;
 
         a {
-            color: #287F7D;
-            font-weight: 600;
+            color: $color-principal-hover;
+            font-weight: $peso-seminegrita;
         }
     }
 
     &__error {
-        color: #C0392B;
+        color: $color-error;
     }
 
     // Tablets y escritorio.
-    @media (min-width: 768px) {
+    @media (min-width: $bp-tablet) {
         &__tarjeta {
             flex-direction: row;
             justify-content: space-between;

@@ -1,0 +1,154 @@
+/*bloque de código CSS reutilizable que podemos definir una vez y 
+utilizar en distintos archivos SCSS.
+@use los importamos, los recursos y con @include los usamos
+*/
+@use "variables" as *; // as *: permite utilizar sus variables y mixins directamente, sin escribir un prefijo.
+
+// Superficie común de tarjetas y paneles.
+@mixin tarjeta($radio: $radio-tarjeta, $sombra: $sombra-suave) {
+    border: 1px solid $color-borde;
+    border-radius: $radio;
+    background-color: $color-superficie;
+    box-shadow: $sombra;
+}
+
+// Contenedor centrado con ancho máximo.
+@mixin contenedor($max-width, $ancho: 100%, $margen: 0 auto) {
+    width: $ancho;
+    max-width: $max-width;
+    margin: $margen;
+}
+
+// Base común de campos de formulario.
+@mixin campo-control($radio: $radio-pequeno, $fondo: $color-superficie) {
+    width: 100%;
+    border: 1px solid $color-borde;
+    border-radius: $radio;
+    background-color: $fondo;
+    color: $color-texto;
+}
+
+@mixin etiqueta-campo($tamano: null) {
+    color: $color-texto;
+    font-weight: $peso-seminegrita;
+
+    @if $tamano {
+        font-size: $tamano;
+    }
+}
+
+@mixin foco-campo($offset: null) {
+    outline: 2px solid $color-principal;
+    border-color: $color-principal;
+
+    @if $offset {
+        outline-offset: $offset;
+    }
+}
+
+// Botón principal relleno.
+@mixin boton-primario(
+    $fondo: $color-principal,
+    $fondo-hover: $color-principal-hover,
+    $borde: $fondo,
+    $radio: $radio-pequeno,
+    $color-hover: null,
+    $transicion: background-color 0.2s ease,
+    $solo-habilitado: false,
+    $cursor: pointer
+) {
+    @if $borde {
+        border: 1px solid $borde;
+    } @else {
+        border: none;
+    }
+
+    border-radius: $radio;
+    background-color: $fondo;
+    color: $color-blanco;
+    font-weight: $peso-seminegrita;
+
+    @if $cursor {
+        cursor: $cursor;
+    }
+
+    @if $transicion {
+        transition: $transicion;
+    }
+
+    @if $solo-habilitado {
+        &:hover:not(:disabled) {
+            background-color: $fondo-hover;
+
+            @if $color-hover {
+                color: $color-hover;
+            }
+        }
+    } @else {
+        &:hover {
+            background-color: $fondo-hover;
+
+            @if $color-hover {
+                color: $color-hover;
+            }
+        }
+    }
+}
+
+// Botón secundario sobre superficie blanca.
+@mixin boton-secundario($radio: $radio-pequeno) {
+    border: 1px solid $color-borde;
+    border-radius: $radio;
+    background-color: $color-superficie;
+    color: $color-texto;
+    font-weight: $peso-seminegrita;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+        background-color: $color-fondo-suave;
+    }
+}
+
+// Botón de contorno que se rellena al pasar el ratón.
+@mixin boton-contorno(
+    $color: $color-principal,
+    $radio: $radio-pequeno,
+    $solo-habilitado: false
+) {
+    border: 1px solid $color;
+    border-radius: $radio;
+    background-color: $color-superficie;
+    color: $color;
+    font-weight: $peso-seminegrita;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    @if $solo-habilitado {
+        &:hover:not(:disabled) {
+            background-color: $color;
+            color: $color-blanco;
+        }
+    } @else {
+        &:hover {
+            background-color: $color;
+            color: $color-blanco;
+        }
+    }
+}
+
+// Color y tamaño comunes de títulos.
+@mixin titulo($tamano: null, $color: $color-texto) {
+    color: $color;
+
+    @if $tamano {
+        font-size: $tamano;
+    }
+}
+
+@mixin mensaje-error($color: $color-error, $peso: $peso-seminegrita) {
+    color: $color;
+
+    @if $peso {
+        font-weight: $peso;
+    }
+}

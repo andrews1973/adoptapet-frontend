@@ -1,36 +1,42 @@
+@use "../../styles/abstracts" as *;
+
+$color-verde-registro: #287A54;
+$color-texto-ayuda: #555555;
+$color-borde-contenedor: #DDDDDD;
+$color-borde-campo: #CCCCCC;
+$color-error-registro: #C62828;
+
 .registro {
-    padding: 2rem 1rem;
+    padding: $espaciado-xl $espaciado-md;
 
     &__contenedor {
-        width: 100%;
-        max-width: 500px;
-        margin: 0 auto;
-        padding: 2rem;
-        background-color: #fff;
-        border: 1px solid #ddd;
+        @include contenedor(500px);
+        padding: $espaciado-xl;
+        background-color: $color-blanco;
+        border: 1px solid $color-borde-contenedor;
         border-radius: 10px;
 
         h1 {
-            margin-bottom: 0.75rem;
+            margin-bottom: $espaciado-sm;
         }
 
         p {
-            margin-bottom: 1.5rem;
-            color: #555;
+            margin-bottom: $espaciado-lg;
+            color: $color-texto-ayuda;
         }
 
         form {
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: $espaciado-md;
         }
 
         button {
             padding: 0.85rem;
             border: none;
-            border-radius: 6px;
-            background-color: #287a54;
-            color: #fff;
+            border-radius: $radio-pequeno;
+            background-color: $color-verde-registro;
+            color: $color-blanco;
             font-size: 1rem;
             cursor: pointer;
 
@@ -47,23 +53,23 @@
         gap: 0.4rem;
 
         label {
-            font-weight: 600;
+            font-weight: $peso-seminegrita;
         }
 
         input {
             width: 100%;
-            padding: 0.75rem;
-            border: 1px solid #ccc;
+            padding: $espaciado-sm;
+            border: 1px solid $color-borde-campo;
             border-radius: 5px;
             font-size: 1rem;
         }
     }
 
     &__error {
-        color: #c62828 !important;
+        color: $color-error-registro !important;
     }
 
     &__mensaje {
-        color: #287a54 !important;
+        color: $color-verde-registro !important;
     }
 }

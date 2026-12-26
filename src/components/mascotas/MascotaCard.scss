@@ -1,21 +1,23 @@
+@use "../../styles/abstracts" as *;
+
+$color-borde-etiqueta: #D5EAE7;
+$color-fondo-etiqueta: #EAF5F3;
+
 .mascota-card {
+    @include tarjeta;
     overflow: hidden;
-    border: 1px solid var(--color-borde);
-    border-radius: 0.8rem;
-    background-color: var(--color-superficie);
-    box-shadow: var(--sombra-suave);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 
     // Efecto al pasar el ratón.
     &:hover {
         transform: translateY(-4px);
-        box-shadow: 0 8px 20px rgba(35, 64, 79, 0.12);
+        box-shadow: $sombra-elevada;
     }
 
     // Imagen.
     &__imagen {
         height: 210px;
-        background-color: #EDF4F2;
+        background-color: $color-fondo-suave;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -27,7 +29,7 @@
         }
 
         span {
-            color: var(--color-texto-secundario);
+            color: $color-texto-secundario;
             font-size: 0.9rem;
         }
     }
@@ -37,15 +39,14 @@
         padding: 1.1rem;
 
         h2 {
-            margin: 0 0 0.5rem;
-            color: var(--color-texto);
-            font-size: 1.3rem;
-            font-weight: 700;
+            @include titulo(1.3rem);
+            margin: 0 0 $espaciado-xs;
+            font-weight: $peso-negrita;
         }
 
         p {
             margin: 0;
-            color: var(--color-texto-secundario);
+            color: $color-texto-secundario;
             font-size: 0.95rem;
             text-transform: capitalize;
         }
@@ -54,20 +55,15 @@
     // Enlace a la ficha.
     &__boton {
         display: inline-block;
-        padding: 0.65rem 1rem;
-        border: 1px solid #329D98;
-        border-radius: 6px;
-        background-color: #329D98;
-        color: #FFFFFF;
+        padding: 0.65rem $espaciado-md;
         text-decoration: none;
-        font-weight: 600;
         text-align: center;
-        transition: background-color 0.2s ease, color 0.2s ease;
-
-        &:hover {
-            background-color: #FFFFFF;
-            color: var(--color-principal-hover);
-        }
+        @include boton-primario(
+            $fondo-hover: $color-superficie,
+            $color-hover: $color-principal-hover,
+            $transicion: (background-color 0.2s ease, color 0.2s ease),
+            $cursor: null
+        );
     }
 
     // Sexo y tamaño.
@@ -78,13 +74,13 @@
         margin-top: 1.1rem;
 
         span {
-            padding: 0.4rem 0.75rem;
-            border: 1px solid #D5EAE7;
+            padding: 0.4rem $espaciado-sm;
+            border: 1px solid $color-borde-etiqueta;
             border-radius: 2rem;
-            background-color: #EAF5F3;
-            color: var(--color-principal-hover);
+            background-color: $color-fondo-etiqueta;
+            color: $color-principal-hover;
             font-size: 0.8rem;
-            font-weight: 600;
+            font-weight: $peso-seminegrita;
             text-transform: capitalize;
         }
     }
@@ -94,17 +90,17 @@
         display: flex;
         flex-direction: column;
         gap: 0.6rem;
-        padding: 1rem;
+        padding: $espaciado-md;
 
         p {
             margin: 0;
-            color: var(--color-texto-secundario);
+            color: $color-texto-secundario;
             font-size: 0.9rem;
             overflow-wrap: anywhere;
         }
 
         strong {
-            color: var(--color-texto);
+            color: $color-texto;
         }
     }
 
@@ -116,7 +112,7 @@
         align-items: center;
         justify-content: flex-start;
         gap: 0.6rem;
-        padding: 1rem;
+        padding: $espaciado-md;
 
         .mascota-card__boton,
         button {
@@ -127,18 +123,8 @@
         }
 
         button {
-            padding: 0.65rem 1rem;
-            border: 1px solid var(--color-borde);
-            border-radius: 6px;
-            background-color: var(--color-superficie);
-            color: var(--color-texto);
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s ease;
-
-            &:hover {
-                background-color: #EDF4F2;
-            }
+            padding: 0.65rem $espaciado-md;
+            @include boton-secundario;
         }
     }
 
@@ -169,7 +155,7 @@
         .mascota-card__datos-admin {
             grid-column: 1 / -1;
             padding: 0.8rem;
-            border-top: 1px solid var(--color-borde);
+            border-top: 1px solid $color-borde;
         }
 
         // Tercer bloque.
@@ -193,19 +179,19 @@
             }
 
             .mascota-card__contenido {
-                padding: 1rem;
+                padding: $espaciado-md;
             }
 
             .mascota-card__datos-admin {
                 grid-column: auto;
-                padding: 1rem;
+                padding: $espaciado-md;
                 border-top: none;
             }
 
             .mascota-card__acciones {
                 grid-column: auto;
                 justify-content: flex-end;
-                padding: 1rem;
+                padding: $espaciado-md;
             }
         }
     }

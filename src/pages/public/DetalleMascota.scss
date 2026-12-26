@@ -1,15 +1,16 @@
+@use "../../styles/abstracts" as *;
+
+$color-fondo-estado: #E8F4F2;
 
 .detalle-mascota {
-    width: 90%;
-    max-width: 1100px;
-    margin: 2rem auto;
+    @include contenedor(1100px, 90%, $espaciado-xl auto);
 
     &__volver {
         display: inline-block;
-        margin-bottom: 1.5rem;
-        color: #287F7D;
+        margin-bottom: $espaciado-lg;
+        color: $color-principal-hover;
         text-decoration: none;
-        font-weight: 600;
+        font-weight: $peso-seminegrita;
 
         &:hover {
             text-decoration: underline;
@@ -17,14 +18,11 @@
     }
 
     &__contenido {
+        @include tarjeta($radio: $radio-grande);
         display: grid;
         grid-template-columns: 1fr;
-        gap: 2rem;
-        padding: 1.5rem;
-        background-color: #FFFFFF;
-        border: 1px solid #DCE7E5;
-        border-radius: 12px;
-        box-shadow: 0 3px 12px rgba(35, 64, 79, 0.08);
+        gap: $espaciado-xl;
+        padding: $espaciado-lg;
     }
 
     &__imagen {
@@ -34,7 +32,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background-color: #FCFAF4;
+        background-color: $color-fondo;
         border-radius: 10px;
 
         img {
@@ -44,103 +42,98 @@
         }
 
         span {
-            color: #647780;
+            color: $color-texto-secundario;
         }
     }
 
     &__informacion {
         h1 {
-            margin: 0 0 0.5rem;
-            color: #23404F;
-            font-size: 2rem;
+            @include titulo(2rem);
+            margin: 0 0 $espaciado-xs;
         }
     }
 
     &__especie {
-        margin-bottom: 1.5rem;
-        color: #647780;
+        margin-bottom: $espaciado-lg;
+        color: $color-texto-secundario;
         font-size: 1.1rem;
     }
 
     &__caracteristicas {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        gap: 1rem;
-        margin-bottom: 2rem;
+        gap: $espaciado-md;
+        margin-bottom: $espaciado-xl;
 
         div {
             display: flex;
             flex-direction: column;
             gap: 0.4rem;
-            padding: 1rem;
-            background-color: #FCFAF4;
-            border-radius: 8px;
+            padding: $espaciado-md;
+            background-color: $color-fondo;
+            border-radius: $radio-mediano;
         }
 
         span {
-            color: #647780;
+            color: $color-texto-secundario;
             font-size: 0.9rem;
         }
 
         strong {
-            color: #23404F;
+            color: $color-texto;
         }
     }
 
     &__descripcion {
         h2 {
-            margin-bottom: 0.75rem;
-            color: #23404F;
-            font-size: 1.3rem;
+            @include titulo(1.3rem);
+            margin-bottom: $espaciado-sm;
         }
 
         p {
-            color: #647780;
+            color: $color-texto-secundario;
             line-height: 1.7;
         }
     }
 
     &__estado {
         display: inline-block;
-        margin-top: 1.5rem;
-        padding: 0.6rem 1rem;
-        color: #287F7D;
-        background-color: #E8F4F2;
+        margin-top: $espaciado-lg;
+        padding: 0.6rem $espaciado-md;
+        color: $color-principal-hover;
+        background-color: $color-fondo-estado;
         border-radius: 20px;
-        font-weight: 600;
+        font-weight: $peso-seminegrita;
     }
-
 
     // Formulario de solicitud de adopción.
     &__solicitud {
-        margin-top: 2rem;
-        padding: 1.5rem;
-        background-color: #FCFAF4;
+        margin-top: $espaciado-xl;
+        padding: $espaciado-lg;
+        background-color: $color-fondo;
         border-radius: 10px;
 
         h2 {
-            margin-bottom: 1rem;
-            color: #23404F;
-            font-size: 1.3rem;
+            @include titulo(1.3rem);
+            margin-bottom: $espaciado-md;
         }
 
         form {
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: $espaciado-md;
         }
 
         label {
-            color: #23404F;
-            font-weight: 600;
+            @include etiqueta-campo;
         }
 
         textarea {
             width: 100%;
             min-height: 110px;
             padding: 0.8rem;
-            border: 1px solid #DCE7E5;
-            border-radius: 8px;
+            border: 1px solid $color-borde;
+            border-radius: $radio-mediano;
             font-family: inherit;
             font-size: 1rem;
             resize: vertical;
@@ -148,16 +141,13 @@
 
         button {
             padding: 0.8rem 1.2rem;
-            color: #FFFFFF;
-            background-color: #287F7D;
-            border: none;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-
-            &:hover {
-                background-color: #206966;
-            }
+            @include boton-primario(
+                $fondo: $color-principal-hover,
+                $fondo-hover: $color-principal-oscuro,
+                $borde: null,
+                $radio: $radio-mediano,
+                $transicion: null
+            );
 
             &:disabled {
                 opacity: 0.6;
@@ -167,22 +157,20 @@
     }
 
     &__exito {
-        color: #287F7D;
-        font-weight: 600;
+        color: $color-principal-hover;
+        font-weight: $peso-seminegrita;
     }
 
     &__error {
-        color: #C0392B;
-        font-weight: 600;
+        @include mensaje-error;
     }
 
-
     // Tablets y escritorio.
-    @media (min-width: 768px) {
+    @media (min-width: $bp-tablet) {
         &__contenido {
             grid-template-columns: 1fr 1fr;
             align-items: start;
-            padding: 2rem;
+            padding: $espaciado-xl;
         }
 
         &__imagen {
