@@ -207,6 +207,33 @@ function MascotasAdmin() {
         }
     };
 
+    // Dar de alta una mascota.
+    const handleActivar = async (mascota) => {
+        const confirmar = window.confirm(
+            `¿Quieres dar de alta a ${mascota.nombre}?\n\n` +
+            "La mascota volverá a aparecer en el catálogo público."
+        );
+
+        if (!confirmar) return;
+
+        try {
+            setError(null);
+
+            await actualizarMascota(mascota.id, {
+                estado: "disponible"
+            });
+
+            setRecargar((valor) => valor + 1);
+
+        } catch (error) {
+            console.error("Error dando de alta la mascota:", error);
+            setError(
+                error.response?.data?.msg ||
+                "No se ha podido dar de alta la mascota."
+            );
+        }
+    };
+
     return (
         <section className="admin-mascotas">
 
@@ -356,6 +383,7 @@ function MascotasAdmin() {
                     modo="admin"
                     onEditar={handleEditar}
                     onEliminar={handleEliminar}
+                    onActivar={handleActivar}
                 />
             )}
 

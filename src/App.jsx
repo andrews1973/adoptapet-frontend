@@ -3,25 +3,24 @@ import { BrowserRouter, Routes, Route } from "react-router";
 
 import { AuthProvider } from "./context/AuthContext.jsx";
 
-import PrivateRoute from "./components/routes/PrivateRoute.jsx";
 import AdminRoute from "./components/routes/AdminRoute.jsx";
+import PrivateRoute from "./components/routes/PrivateRoute.jsx";
+import PublicRoute from "./components/routes/PublicRoute.jsx";
 
-import PublicLayout from "./layouts/PublicLayout.jsx";
 import AdminLayout from "./layouts/AdminLayout.jsx";
-
-import Catalogo from "./pages/public/Catalogo.jsx";
-import DetalleMascota from "./pages/public/DetalleMascota.jsx";
+import PublicLayout from "./layouts/PublicLayout.jsx";
 
 import DashboardAdmin from "./pages/admin/DashboardAdmin.jsx";
 import MascotasAdmin from "./pages/admin/MascotasAdmin.jsx";
-
-import Registro from "./pages/auth/Registro.jsx";
-import Login from "./pages/auth/Login.jsx";
-
-import MisSolicitudes from "./pages/public/MisSolicitudes.jsx";
 import SolicitudesAdmin from "./pages/admin/SolicitudesAdmin.jsx";
 
+import Catalogo from "./pages/public/Catalogo.jsx";
+import DetalleMascota from "./pages/public/DetalleMascota.jsx";
 import Inicio from "./pages/public/Inicio.jsx";
+import MisSolicitudes from "./pages/public/MisSolicitudes.jsx";
+
+import Login from "./pages/auth/Login.jsx";
+import Registro from "./pages/auth/Registro.jsx";
 
 function App() {
     return (
@@ -35,6 +34,24 @@ function App() {
                         <Route path="/mascotas/:id" element={<DetalleMascota />} />
 
                         <Route
+                            path="/registro"
+                            element={
+                                <PublicRoute>
+                                    <Registro />
+                                </PublicRoute>
+                            }
+                        />
+
+                        <Route
+                            path="/login"
+                            element={
+                                <PublicRoute>
+                                    <Login />
+                                </PublicRoute>
+                            }
+                        />
+
+                        <Route
                             path="/mis-solicitudes"
                             element={
                                 <PrivateRoute>
@@ -43,10 +60,6 @@ function App() {
                             }
                         />
                     </Route>
-
-                    {/* Zona de autenticación */}
-                    <Route path="/registro" element={<Registro />} />
-                    <Route path="/login" element={<Login />} />
 
                     {/* Zona administrativa */}
                     <Route
@@ -68,6 +81,7 @@ function App() {
 }
 
 export default App;
+
 
 
 

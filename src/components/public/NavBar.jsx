@@ -1,28 +1,34 @@
 
-import { Link } from "react-router";
+import { NavLink } from "react-router";
 
 import "./NavBar.scss";
 
 function NavBar({ autenticado, usuario, onLogout }) {
     return (
         <nav className="navbar">
-            <Link to="/" className="navbar__logo">
+            <NavLink to="/" end className="navbar__logo">
                 AdoptaPet
-            </Link>
+            </NavLink>
 
             <div className="navbar__enlaces">
-                <Link to="/">Inicio</Link>
-                <Link to="/mascotas">Mascotas</Link>
+                <NavLink to="/" end>Inicio</NavLink>
+                <NavLink to="/mascotas">Mascotas</NavLink>
 
                 {!autenticado ? (
                     <>
-                        <Link to="/login">Iniciar sesión</Link>
-                        <Link to="/registro">Registrarse</Link>
+                        <NavLink to="/login">Iniciar sesión</NavLink>
+                        <NavLink to="/registro">Registrarse</NavLink>
                     </>
                 ) : (
                     <>
                         {usuario?.rol === "usuario" && (
-                            <Link to="/mis-solicitudes">Mis solicitudes</Link>
+                            <NavLink to="/mis-solicitudes">
+                                Mis solicitudes
+                            </NavLink>
+                        )}
+
+                        {usuario?.rol === "admin" && (
+                            <NavLink to="/admin">Administración</NavLink>
                         )}
 
                         <button onClick={onLogout}>
@@ -36,4 +42,5 @@ function NavBar({ autenticado, usuario, onLogout }) {
 }
 
 export default NavBar;
+
 

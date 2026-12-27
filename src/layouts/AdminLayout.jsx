@@ -1,14 +1,16 @@
 
 import { Outlet, useNavigate } from "react-router";
-import NavBarAdmin from "../components/admin/NavBarAdmin.jsx";
+
+import NavBar from "../components/public/NavBar.jsx";
 import SidebarAdmin from "../components/admin/SidebarAdmin.jsx";
+
 import useAuth from "../hooks/useAuth.js";
 
 import "./AdminLayout.scss";
 
 function AdminLayout() {
 
-    const { cerrarSesion } = useAuth();
+    const { cerrarSesion, autenticado, usuario } = useAuth();
     const navigate = useNavigate();
 
     // Cerramos la sesión y volvemos al login.
@@ -19,7 +21,11 @@ function AdminLayout() {
 
     return (
         <div className="admin-layout">
-            <NavBarAdmin onLogout={handleLogout} />
+            <NavBar
+                autenticado={autenticado}
+                usuario={usuario}
+                onLogout={handleLogout}
+            />
 
             <div className="admin-layout__contenido">
                 <SidebarAdmin />
@@ -33,3 +39,4 @@ function AdminLayout() {
 }
 
 export default AdminLayout;
+

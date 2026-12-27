@@ -32,3 +32,10 @@ export const actualizarEstadoSolicitud = async (id, estado) => {
 
     return respuesta.data;
 };
+
+// Cancelar una solicitud de adopción.
+export const cancelarSolicitud = async (id) => {
+    const respuesta = await api.patch(`/solicitudes/${id}/cancelar`);
+
+    return respuesta.data;
+};

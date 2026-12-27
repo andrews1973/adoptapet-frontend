@@ -1,0 +1,62 @@
+
+@use "../../styles/abstracts" as *;
+
+.dashboard-admin {
+    &__bienvenida {
+        margin-bottom: $espaciado-xl;
+
+        h1 {
+            margin-bottom: $espaciado-sm;
+        }
+
+        p {
+            color: $color-texto-secundario;
+        }
+    }
+
+    &__accesos {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $espaciado-lg;
+    }
+
+    &__tarjeta {
+        @include tarjeta($radio-mediano);
+
+        display: flex;
+        flex-direction: column;
+        gap: $espaciado-sm;
+        padding: $espaciado-lg;
+        text-decoration: none;
+        color: $color-texto;
+        transition: box-shadow 0.2s ease;
+
+        h2 {
+            margin: 0;
+        }
+
+        p {
+            margin: 0;
+            color: $color-texto-secundario;
+        }
+
+        span {
+            margin-top: $espaciado-sm;
+            color: $color-principal;
+            font-weight: $peso-seminegrita;
+        }
+
+        &:hover {
+            box-shadow: $sombra-elevada;
+        }
+    }
+}
+
+@media (min-width: $bp-tablet) {
+    .dashboard-admin {
+        &__accesos {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+}
+

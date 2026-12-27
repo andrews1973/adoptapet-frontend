@@ -1,3 +1,4 @@
+
 @use "../../styles/abstracts" as *;
 
 $color-fondo-sidebar: #F4F7F6;
@@ -26,6 +27,12 @@ $color-hover-sidebar: #DCECE9;
                 background-color: $color-hover-sidebar;
                 color: $color-principal-hover;
             }
+
+            &[aria-current="page"] {
+                background-color: $color-hover-sidebar;
+                color: $color-principal;
+                font-weight: $peso-negrita;
+            }
         }
     }
 }
@@ -42,3 +49,4 @@ $color-hover-sidebar: #DCECE9;
         }
     }
 }
+

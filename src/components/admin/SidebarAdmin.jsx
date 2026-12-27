@@ -1,14 +1,16 @@
 
-import { Link } from "react-router";
+import { NavLink } from "react-router";
+
 import "./SidebarAdmin.scss";
+
 function SidebarAdmin() {
     return (
         <aside className="sidebar-admin">
             <nav className="sidebar-admin__nav">
-                <Link to="/admin">Inicio</Link>
-                <Link to="/admin/mascotas">Mascotas</Link>
-                <Link to="/admin/solicitudes">Solicitudes</Link>
-                {/*<Link to="/admin/citas">Citas</Link>*/}
+                <NavLink to="/admin" end>Inicio</NavLink>
+                <NavLink to="/admin/mascotas">Mascotas</NavLink>
+                <NavLink to="/admin/solicitudes">Solicitudes</NavLink>
+                {/*<NavLink to="/admin/citas">Citas</NavLink>*/}
             </nav>
         </aside>
     );

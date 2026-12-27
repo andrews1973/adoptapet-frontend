@@ -39,15 +39,20 @@ $color-enlace-navbar-hover: #D18B5D;
             }
         }
 
+        a[aria-current="page"] {
+            color: $color-principal;
+            font-weight: $peso-negrita;
+            text-decoration: underline;
+            text-underline-offset: 5px;
+        }
+
         button {
             padding: 0.65rem $espaciado-md;
             font-size: 0.9rem;
-            @include boton-primario(
-                $fondo: $color-verde-marca,
+            @include boton-primario($fondo: $color-verde-marca,
                 $fondo-hover: $color-verde-marca-hover,
                 $borde: null,
-                $radio: 7px
-            );
+                $radio: 7px);
         }
     }
 

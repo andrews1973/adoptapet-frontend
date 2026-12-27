@@ -1,4 +1,3 @@
-
 import MascotaCard from "./MascotaCard.jsx";
 import "./GridMascotas.scss";
 
@@ -8,6 +7,7 @@ function GridMascotas({
     modo = "publico", // en funcion de publico o admin mostraremos cosas distintas
     onEditar,
     onEliminar,
+    onActivar,
 }) {
     return (
         <div className={`grid-mascotas ${modo === "admin" ? "grid-mascotas--admin" : ""}`}>
@@ -19,6 +19,7 @@ function GridMascotas({
                     modo={modo}
                     onEditar={onEditar}
                     onEliminar={onEliminar}
+                    onActivar={onActivar}
                 />
             ))}
 

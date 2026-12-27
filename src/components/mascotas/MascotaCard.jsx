@@ -1,4 +1,3 @@
-
 import { Link } from "react-router";
 import "./MascotaCard.scss";
 
@@ -7,6 +6,7 @@ function MascotaCard({
     modo = "publico",
     onEditar,
     onEliminar,
+    onActivar,
 }) {
     // Convierte el tamaño a un texto legible.
     const formatearTamano = (tamano) => {
@@ -21,9 +21,8 @@ function MascotaCard({
 
     return (
         <article
-            className={`mascota-card ${
-                modo === "admin" ? "mascota-card--admin" : ""
-            }`}
+            className={`mascota-card ${modo === "admin" ? "mascota-card--admin" : ""
+                }`}
         >
             {/* Imagen de la mascota. */}
             <div className="mascota-card__imagen">
@@ -97,13 +96,23 @@ function MascotaCard({
                         </button>
                     )}
 
-                    {onEliminar && mascota.estado !== "inactiva" && (
+                    {onEliminar && mascota.estado === "disponible" && (
                         <button
                             type="button"
                             className="mascota-card__accion-eliminar"
                             onClick={() => onEliminar(mascota)}
                         >
                             Dar de baja
+                        </button>
+                    )}
+
+                    {onActivar && mascota.estado === "inactiva" && (
+                        <button
+                            type="button"
+                            className="mascota-card__accion-editar"
+                            onClick={() => onActivar(mascota)}
+                        >
+                            Dar de alta
                         </button>
                     )}
                 </div>
