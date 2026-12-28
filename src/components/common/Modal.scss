@@ -1,0 +1,67 @@
+@use "../../styles/abstracts" as *;
+
+.modal {
+    width: 90%;
+    max-width: 450px;
+    padding: $espaciado-xl;
+    background-color: $color-superficie;
+    border-radius: $radio-tarjeta;
+    box-shadow: $sombra-elevada;
+
+    &__fondo {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: $espaciado-md;
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    h2 {
+        margin: 0 0 $espaciado-md;
+        color: $color-texto;
+    }
+
+    p {
+        margin-bottom: $espaciado-xl;
+        color: $color-texto-secundario;
+        line-height: 1.5;
+    }
+
+    &__botones {
+        display: flex;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: $espaciado-sm;
+    }
+
+    &__boton-cancelar,
+    &__boton-confirmar {
+        padding: 0.7rem $espaciado-lg;
+        border: none;
+        border-radius: $radio-pequeno;
+        font-weight: $peso-seminegrita;
+        cursor: pointer;
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    }
+
+    &__boton-cancelar {
+        background-color: $color-borde;
+        color: $color-texto;
+    }
+
+    &__boton-confirmar {
+        background-color: $color-principal;
+        color: $color-blanco;
+
+        &:hover:not(:disabled) {
+            background-color: $color-principal-hover;
+        }
+    }
+}

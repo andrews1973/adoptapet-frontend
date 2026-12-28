@@ -7,7 +7,8 @@ function NavBar({ autenticado, usuario, onLogout }) {
     return (
         <nav className="navbar">
             <NavLink to="/" end className="navbar__logo">
-                AdoptaPet
+                <img src="https://res.cloudinary.com/rntlqzwx/image/upload/v1798390661/adoptapet-logo.jpg" alt="logo" />
+                Adopta<span>Pet</span>
             </NavLink>
 
             <div className="navbar__enlaces">

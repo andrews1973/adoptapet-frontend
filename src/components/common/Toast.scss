@@ -1,0 +1,55 @@
+
+@use "../../styles/abstracts" as *;
+
+.toast {
+    position: fixed;
+    top: $espaciado-lg;
+    right: $espaciado-md;
+    z-index: 1100;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: $espaciado-md;
+
+    width: calc(100% - 2rem);
+    max-width: 400px;
+    padding: $espaciado-md;
+
+    border-radius: $radio-mediano;
+    box-shadow: $sombra-elevada;
+
+    p {
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    &--exito {
+        background-color: #E5F4E9;
+        color: #276738;
+        border-left: 4px solid #398A50;
+    }
+
+    &--error {
+        background-color: #FCEAEA;
+        color: #963B39;
+        border-left: 4px solid #B94A48;
+    }
+
+    &--info {
+        background-color: #E8F1FA;
+        color: #285B85;
+        border-left: 4px solid #397CB3;
+    }
+
+    &__cerrar {
+        flex-shrink: 0;
+        padding: 0;
+        border: none;
+        background: none;
+        color: inherit;
+        font-size: 1.5rem;
+        line-height: 1;
+        cursor: pointer;
+    }
+}

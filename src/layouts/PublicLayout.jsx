@@ -3,6 +3,8 @@ import { Outlet, useNavigate } from "react-router";
 import NavBar from "../components/public/NavBar.jsx";
 import useAuth from "../hooks/useAuth.js";
 
+import "./PublicLayout.scss";
+
 function PublicLayout() {
 
     const { usuario, autenticado, cerrarSesion } = useAuth();
@@ -24,6 +26,7 @@ function PublicLayout() {
 
             <main className="public-layout__main">
                 <Outlet />
+                 <img className="public-layout__main__img" src="https://res.cloudinary.com/rntlqzwx/image/upload/v1798391039/adoptapet-logo-letras.png" alt="adoptapet" />
             </main>
 
             <footer className="public-layout__footer">

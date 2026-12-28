@@ -24,7 +24,7 @@ $color-texto-invitacion: #59675D;
                 rgba(31, 48, 37, 0.82),
                 rgba(31, 48, 37, 0.25)
             ),
-            url("https://images.unsplash.com/photo-1552053831-71594a27632d?w=1600")
+            url("https://res.cloudinary.com/rntlqzwx/image/upload/v1798389858/hero-adoptapet.jpg")
             center / cover no-repeat;
         color: $color-blanco;
     }
@@ -140,26 +140,49 @@ $color-texto-invitacion: #59675D;
         font-weight: $peso-negrita;
     }
 
-    // Invitación final.
+    // Invitación final con vídeo de fondo.
     &__invitacion {
+        position: relative;
         display: flex;
         justify-content: center;
+        align-items: center;
+        min-height: 400px;
         padding: 4rem $espaciado-lg;
+        overflow: hidden;
         background-color: $color-fondo-invitacion;
         text-align: center;
+        color: $color-blanco;
+    }
 
-        div {
-            max-width: 650px;
-        }
+    &__invitacion-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        
+    }
+
+    &__invitacion-overlay {
+        position: absolute;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    &__invitacion-contenido {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 650px;
 
         h2 {
-            @include titulo(2rem, $color-verde-marca);
+            @include titulo(2rem, $color-blanco);
             margin-bottom: $espaciado-md;
         }
 
         p {
             margin-bottom: 1.8rem;
-            color: $color-texto-invitacion;
+            color: $color-blanco;
             line-height: 1.7;
         }
     }
@@ -184,6 +207,7 @@ $color-texto-invitacion: #59675D;
         }
 
         &__invitacion {
+            min-height: 700px;
             padding: 5rem 3rem;
 
             h2 {

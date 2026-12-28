@@ -12,12 +12,27 @@ $color-enlace-navbar-hover: #D18B5D;
     background-color: $color-superficie;
     border-bottom: 1px solid $color-borde-calido;
 
+    
+
     &__logo {
         color: $color-verde-marca;
         font-size: 1.7rem;
         font-weight: $peso-extra-negrita;
         text-decoration: none;
         letter-spacing: -1px;
+
+        img {
+            max-width: 60px;
+            margin-right: -2px;
+        }
+        
+        span {
+            color: $color-acento;
+        }
+    }
+
+    &__span {
+        color: $color-verde-marca;
     }
 
     &__enlaces {

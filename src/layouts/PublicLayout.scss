@@ -1,0 +1,30 @@
+@use "../styles/abstracts" as *;
+
+.public-layout {
+    &__main {
+        &__img {
+            display: block;
+            width: 90%;
+            max-width: 400px;
+            height: auto;
+            margin: $espaciado-xl auto;
+        }
+    }
+
+    &__footer {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: $espaciado-lg $espaciado-md;
+        background-color: $color-superficie;
+        border-top: 1px solid $color-borde;
+        text-align: center;
+
+        p {
+            margin: 0;
+            color: $color-texto-secundario;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+    }
+}

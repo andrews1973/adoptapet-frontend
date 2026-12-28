@@ -139,8 +139,20 @@ $color-fondo-estado: #E8F4F2;
             resize: vertical;
         }
 
-        button {
+    }
+
+    &__exito {
+        color: $color-principal-hover;
+        font-weight: $peso-seminegrita;
+    }
+
+    &__error {
+        @include mensaje-error;
+    }
+
+    button {
             padding: 0.8rem 1.2rem;
+            margin-bottom: 1rem;
             @include boton-primario(
                 $fondo: $color-principal-hover,
                 $fondo-hover: $color-principal-oscuro,
@@ -154,16 +166,6 @@ $color-fondo-estado: #E8F4F2;
                 cursor: not-allowed;
             }
         }
-    }
-
-    &__exito {
-        color: $color-principal-hover;
-        font-weight: $peso-seminegrita;
-    }
-
-    &__error {
-        @include mensaje-error;
-    }
 
     // Tablets y escritorio.
     @media (min-width: $bp-tablet) {

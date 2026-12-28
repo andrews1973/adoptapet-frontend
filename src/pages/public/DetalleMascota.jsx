@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 import useMascota from "../../hooks/useMascota.js";
 import useAuth from "../../hooks/useAuth.js";
 import calcularEdad from "../../helpers/calcularEdad.js";
@@ -33,6 +33,13 @@ function DetalleMascota() {
     const [enviando, setEnviando] = useState(false);
     const [errorSolicitud, setErrorSolicitud] = useState("");
     const [solicitudEnviada, setSolicitudEnviada] = useState(false);
+
+    const navigate = useNavigate();
+
+    // Volver a la página anterior.
+    const handleVolver = () => {
+        navigate(-1);
+    };
 
     // Enviar una solicitud de adopción.
     const handleEnviarSolicitud = async (e) => {
@@ -69,9 +76,9 @@ function DetalleMascota() {
 
     return (
         <main className="detalle-mascota">
-            <Link to="/" className="detalle-mascota__volver">
-                ← Volver al catálogo
-            </Link>
+            <button type="button" onClick={handleVolver}>
+                Volver
+            </button>
 
             <section className="detalle-mascota__contenido">
 
@@ -164,10 +171,16 @@ function DetalleMascota() {
                                     </button>
                                 </form>
                             )}
+                            <button type="button" onClick={handleVolver}>
+                                Cancelar
+                            </button>
                         </div>
                     )}
+
                 </div>
+
             </section>
+
         </main>
     );
 }

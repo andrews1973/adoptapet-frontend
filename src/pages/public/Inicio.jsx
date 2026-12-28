@@ -72,18 +72,37 @@ function Inicio() {
 
             {/* Invitación a conocer las mascotas. */}
             <section className="inicio__invitacion">
-                <div>
+
+                {/* Vídeo de fondo. */}
+                <video
+                    className="inicio__invitacion-video"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    aria-hidden="true"
+                >
+                    <source src="https://res.cloudinary.com/rntlqzwx/video/upload/v1798393427/adptapet.mp4" />
+                </video>
+
+                {/* Capa oscura para mejorar la lectura. */}
+                <div className="inicio__invitacion-overlay"></div>
+
+                {/* Contenido de la sección. */}
+                <div className="inicio__invitacion-contenido">
                     <h2>Su nueva vida puede empezar contigo.</h2>
+
                     <p>
                         Hay una amistad esperando a que la descubras.
                         ¿Te animas a conocerla?
                     </p>
-                    <Link to="/mascotas" className="inicio__boton">
-                        Ver todas las mascotas
-                    </Link>
-                </div>
-            </section>
 
+                    <a className="inicio__boton" href="/mascotas">
+                        Ver todas las mascotas
+                    </a>
+                </div>
+
+            </section>
         </div>
     );
 }

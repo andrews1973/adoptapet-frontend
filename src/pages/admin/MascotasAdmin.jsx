@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import {
     getMascotasAdmin,
@@ -9,6 +10,10 @@ import { getEspecies } from "../../servicios/especie.service.js";
 import GridMascotas from "../../components/mascotas/GridMascotas.jsx";
 import PaginacionMascotas from "../../components/mascotas/PaginacionMascotas.jsx";
 import FormularioMascota from "../../components/mascotas/FormularioMascota.jsx";
+
+import Modal from "../../components/common/Modal.jsx";
+import Toast from "../../components/common/Toast.jsx";
+
 import "./MascotasAdmin.scss";
 
 function MascotasAdmin() {
@@ -38,6 +43,13 @@ function MascotasAdmin() {
 
     // Permite volver a cargar el listado.
     const [recargar, setRecargar] = useState(0);
+
+    // Estado del modal de confirmación.
+    const [modal, setModal] = useState(null);
+    const [cargandoModal, setCargandoModal] = useState(false);
+
+    // Estado de las notificaciones.
+    const [toast, setToast] = useState(null);
 
     // Obtener las especies para el formulario.
     useEffect(() => {
@@ -141,6 +153,11 @@ function MascotasAdmin() {
 
             await crearMascota(datosMascota);
 
+            setToast({
+                mensaje: "La mascota se ha registrado correctamente.",
+                tipo: "exito"
+            });
+
             setMostrarFormularioCrear(false);
             setPagina(1);
             setFiltrosAplicados({});
@@ -167,6 +184,11 @@ function MascotasAdmin() {
 
             await actualizarMascota(mascotaEditar.id, datosMascota);
 
+            setToast({
+                mensaje: "Los datos de la mascota se han actualizado correctamente.",
+                tipo: "exito"
+            });
+
             setMascotaEditar(null);
             setRecargar((valor) => valor + 1);
 
@@ -181,56 +203,56 @@ function MascotasAdmin() {
         }
     };
 
-    // Dar de baja una mascota.
-    const handleEliminar = async (mascota) => {
-        const confirmar = window.confirm(
-            `¿Quieres dar de baja a ${mascota.nombre}?\n\n` +
-            "La mascota dejará de aparecer en el catálogo público, " +
-            "pero sus datos se conservarán en la base de datos."
-        );
-
-        if (!confirmar) return;
-
-        try {
-            setError(null);
-
-            await eliminarMascota(mascota.id);
-
-            setRecargar((valor) => valor + 1);
-
-        } catch (error) {
-            console.error("Error dando de baja la mascota:", error);
-            setError(
-                error.response?.data?.msg ||
-                "No se ha podido dar de baja la mascota."
-            );
-        }
+    // Abrir el modal para dar de baja una mascota.
+    const handleEliminar = (mascota) => {
+        setModal({ mascota, accion: "baja" });
     };
 
-    // Dar de alta una mascota.
-    const handleActivar = async (mascota) => {
-        const confirmar = window.confirm(
-            `¿Quieres dar de alta a ${mascota.nombre}?\n\n` +
-            "La mascota volverá a aparecer en el catálogo público."
-        );
+    // Abrir el modal para dar de alta una mascota.
+    const handleActivar = (mascota) => {
+        setModal({ mascota, accion: "alta" });
+    };
 
-        if (!confirmar) return;
+    // Confirmar la acción del modal.
+    const handleConfirmarModal = async () => {
+        if (!modal) return;
+
+        const { mascota, accion } = modal;
 
         try {
+            setCargandoModal(true);
             setError(null);
 
-            await actualizarMascota(mascota.id, {
-                estado: "disponible"
+            if (accion === "baja") {
+                await eliminarMascota(mascota.id);
+            } else {
+                await actualizarMascota(mascota.id, {
+                    estado: "disponible"
+                });
+            }
+
+            setToast({
+                mensaje: accion === "baja"
+                    ? "La mascota se ha dado de baja correctamente."
+                    : "La mascota se ha dado de alta correctamente.",
+                tipo: "exito"
             });
 
+            setModal(null);
             setRecargar((valor) => valor + 1);
 
         } catch (error) {
-            console.error("Error dando de alta la mascota:", error);
-            setError(
-                error.response?.data?.msg ||
-                "No se ha podido dar de alta la mascota."
-            );
+            console.error("Error realizando la acción:", error);
+
+            setToast({
+                mensaje: error.response?.data?.msg ||
+                    (accion === "baja"
+                        ? "No se ha podido dar de baja la mascota."
+                        : "No se ha podido dar de alta la mascota."),
+                tipo: "error"
+            });
+        } finally {
+            setCargandoModal(false);
         }
     };
 
@@ -395,6 +417,35 @@ function MascotasAdmin() {
                     setPagina={setPagina}
                 />
             )}
+
+            {/* Modal de confirmación. */}
+            {modal && (
+                <Modal
+                    titulo={
+                        modal.accion === "baja"
+                            ? "Dar de baja mascota"
+                            : "Dar de alta mascota"
+                    }
+                    mensaje={
+                        modal.accion === "baja"
+                            ? `¿Quieres dar de baja a ${modal.mascota.nombre}? La mascota dejará de aparecer en el catálogo público, pero sus datos se conservarán en la base de datos.`
+                            : `¿Quieres dar de alta a ${modal.mascota.nombre}? La mascota volverá a aparecer en el catálogo público.`
+                    }
+                    onConfirmar={handleConfirmarModal}
+                    onCancelar={() => setModal(null)}
+                    cargando={cargandoModal}
+                />
+            )}
+
+            {/* Notificación Toast. */}
+            {toast && (
+                <Toast
+                    mensaje={toast.mensaje}
+                    tipo={toast.tipo}
+                    onCerrar={() => setToast(null)}
+                />
+            )}
+
         </section>
     );
 }

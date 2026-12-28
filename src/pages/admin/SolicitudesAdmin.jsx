@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 
 import {
     obtenerSolicitudesAdmin,
@@ -81,7 +82,18 @@ function SolicitudesAdmin() {
                             className="solicitudes-admin__tarjeta"
                         >
                             <div>
-                                <h3>{solicitud.mascota.nombre}</h3>
+                                <div>
+                                   <h3>{solicitud.mascota.nombre}</h3>
+
+                                
+                                    <strong>Código:</strong>{" "}
+                                    <Link
+                                        to={`/mascotas/${solicitud.mascota.id}`}
+                                    >
+                                        {solicitud.mascota.codigoIdentificacion}
+                                    </Link>
+                                
+                                </div>
 
                                 <p>
                                     <strong>Solicitante:</strong>{" "}

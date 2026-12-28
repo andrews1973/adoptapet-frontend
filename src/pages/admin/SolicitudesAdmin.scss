@@ -20,20 +20,35 @@ $sombra-tarjeta-admin: 0 2px 6px rgba(0, 0, 0, 0.05);
     &__tarjeta {
         @include tarjeta($radio: $radio-mediano, $sombra: $sombra-tarjeta-admin);
         display: flex;
-        justify-content: space-between;
-        align-items: center;
+        flex-direction: column;
+        align-items: stretch;
         gap: $espaciado-lg;
-        padding: $espaciado-lg;
+        padding: $espaciado-md;
+
+        > div {
+            display: flex;
+            flex-direction: column;
+            gap: $espaciado-md;
+        }
 
         h3 {
             @include titulo($color: $color-principal-hover);
-            margin-bottom: $espaciado-md;
+            margin-bottom: 0.3rem;
+            text-decoration: underline;
         }
 
         p {
-            margin-bottom: $espaciado-xs;
+            margin-bottom: 0;
             color: $color-texto-tarjeta;
             line-height: 1.5;
+            padding-left: $espaciado-md;
+
+            strong {
+                display: block;
+            }
+        }
+        a:hover {
+            text-decoration: underline;
         }
     }
 
@@ -41,10 +56,10 @@ $sombra-tarjeta-admin: 0 2px 6px rgba(0, 0, 0, 0.05);
         display: flex;
         flex-direction: column;
         gap: $espaciado-sm;
-        min-width: 120px;
 
         button {
             padding: 0.7rem $espaciado-md;
+
             @include boton-primario(
                 $fondo: $color-principal-hover,
                 $fondo-hover: $color-principal-oscuro,
@@ -68,20 +83,19 @@ $sombra-tarjeta-admin: 0 2px 6px rgba(0, 0, 0, 0.05);
     }
 }
 
-@media (max-width: 767px) {
+@media (min-width: $bp-escritorio) {
     .solicitudes-admin {
         &__tarjeta {
-            flex-direction: column;
-            align-items: stretch;
-            padding: $espaciado-md;
+            padding: $espaciado-lg;
+
+            div {
+                flex-direction: row;
+                gap: $espaciado-lg;
+            }
         }
 
         &__acciones {
-            flex-direction: row;
-
-            button {
-                flex: 1;
-            }
+            min-width: 120px;
         }
     }
 }
