@@ -2,11 +2,16 @@
 import {
     createUserWithEmailAndPassword,
     signInWithEmailAndPassword,
-    signOut
+    signOut,
+    GoogleAuthProvider,
+    signInWithPopup
 } from "firebase/auth";
 
 import { auth } from "../config/firebase.js";
 import api from "../api/axios.js";
+
+// Proveedor de autenticación de Google.
+const proveedorGoogle = new GoogleAuthProvider();
 
 // Registrar un usuario en Firebase.
 export const registrarEnFirebase = async (email, password) => {
@@ -45,6 +50,16 @@ export const iniciarSesionFirebase = async (email, password) => {
     return credenciales.user;
 };
 
+// Iniciar sesión con Google mediante Firebase.
+export const iniciarSesionGoogleFirebase = async () => {
+    const credenciales = await signInWithPopup(
+        auth,
+        proveedorGoogle
+    );
+
+    return credenciales.user;
+};
+
 // Obtener el perfil del usuario desde PostgreSQL.
 export const obtenerPerfilUsuario = async (token) => {
     const respuesta = await api.get(
@@ -68,6 +83,7 @@ export const cerrarSesionFirebase = async () => {
 /*
 - registrarEnFirebase: crea una cuenta con correo y contraseña.
 - iniciarSesionFirebase: autentica a un usuario existente.
+- iniciarSesionGoogleFirebase: autentica mediante una cuenta de Google.
 - cerrarSesionFirebase: cierra su sesión.
 1. registrarEnFirebase() crea la cuenta.
 2. Obtenemos el usuario de Firebase.

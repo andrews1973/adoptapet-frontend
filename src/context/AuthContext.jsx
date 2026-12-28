@@ -30,11 +30,13 @@ export const AuthProvider = ({ children }) => {
             return respuesta.usuario;
 
         } catch (error) {
-            console.error("Error al obtener el perfil:", error);
+            // Un 403 puede indicar que el usuario todavía no tiene perfil.
+            if (error.response?.status !== 403) {
+                console.error("Error al obtener el perfil:", error);
+            }
 
             setUsuario(null);
             setAutenticado(false);
-
             return null;
         }
     };
