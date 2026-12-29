@@ -1,5 +1,5 @@
 
-import { BrowserRouter, Routes, Route } from "react-router";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router";
 
 import { AuthProvider } from "./context/AuthContext.jsx";
 
@@ -17,7 +17,7 @@ import SolicitudesAdmin from "./pages/admin/SolicitudesAdmin.jsx";
 import Catalogo from "./pages/public/Catalogo.jsx";
 import DetalleMascota from "./pages/public/DetalleMascota.jsx";
 import Inicio from "./pages/public/Inicio.jsx";
-import MisSolicitudes from "./pages/public/MisSolicitudes.jsx";
+import MisSolicitudes from "./pages/user/MisSolicitudes.jsx";
 
 import Login from "./pages/auth/Login.jsx";
 import Registro from "./pages/auth/Registro.jsx";
@@ -33,32 +33,19 @@ function App() {
                         <Route path="/mascotas" element={<Catalogo />} />
                         <Route path="/mascotas/:id" element={<DetalleMascota />} />
 
-                        <Route
-                            path="/registro"
-                            element={
-                                <PublicRoute>
-                                    <Registro />
-                                </PublicRoute>
-                            }
-                        />
+                        {/* Rutas exclusivas para usuarios no autenticados */}
+                        <Route element={<PublicRoute />}>
+                            <Route path="/registro" element={<Registro />} />
+                            <Route path="/login" element={<Login />} />
+                        </Route>
 
-                        <Route
-                            path="/login"
-                            element={
-                                <PublicRoute>
-                                    <Login />
-                                </PublicRoute>
-                            }
-                        />
-
-                        <Route
-                            path="/mis-solicitudes"
-                            element={
-                                <PrivateRoute>
-                                    <MisSolicitudes />
-                                </PrivateRoute>
-                            }
-                        />
+                        {/* Rutas para usuarios autenticados */}
+                        <Route element={<PrivateRoute />}>
+                            <Route
+                                path="/mis-solicitudes"
+                                element={<MisSolicitudes />}
+                            />
+                        </Route>
                     </Route>
 
                     {/* Zona administrativa */}
@@ -74,6 +61,9 @@ function App() {
                         <Route path="mascotas" element={<MascotasAdmin />} />
                         <Route path="solicitudes" element={<SolicitudesAdmin />} />
                     </Route>
+
+                    {/* Ruta comodín */}
+                    <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
             </AuthProvider>
         </BrowserRouter>
@@ -81,6 +71,8 @@ function App() {
 }
 
 export default App;
+
+
 
 
 

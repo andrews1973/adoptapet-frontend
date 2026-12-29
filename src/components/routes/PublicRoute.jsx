@@ -1,8 +1,8 @@
-import { Navigate } from "react-router";
+import { Navigate, Outlet } from "react-router";
 
 import useAuth from "../../hooks/useAuth.js";
 
-const PublicRoute = ({ children }) => {
+const PublicRoute = () => {
     const { autenticado, cargando } = useAuth();
 
     // Esperamos a comprobar el estado de autenticación.
@@ -15,7 +15,7 @@ const PublicRoute = ({ children }) => {
         return <Navigate to="/" replace />;
     }
 
-    return children;
+    return <Outlet />;
 };
 
 export default PublicRoute;

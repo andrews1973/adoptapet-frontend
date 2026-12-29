@@ -82,7 +82,7 @@ function Inicio() {
                     playsInline
                     aria-hidden="true"
                 >
-                    <source src="https://res.cloudinary.com/rntlqzwx/video/upload/v1798393427/adptapet.mp4" />
+                    <source src="https://res.cloudinary.com/rntlqzwx/video/upload/v1798484656/adoptapet.mp4" />
                 </video>
 
                 {/* Capa oscura para mejorar la lectura. */}

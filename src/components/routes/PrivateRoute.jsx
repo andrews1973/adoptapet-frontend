@@ -1,9 +1,10 @@
 
-import { Navigate } from "react-router";
+import { Navigate, Outlet } from "react-router";
+
 import useAuth from "../../hooks/useAuth.js";
 
 // Comprobar si el usuario está autenticado.
-const PrivateRoute = ({ children }) => {
+const PrivateRoute = () => {
     const { autenticado, cargando } = useAuth();
 
     // Esperamos a que Firebase compruebe la sesión.
@@ -16,7 +17,7 @@ const PrivateRoute = ({ children }) => {
         return <Navigate to="/login" replace />;
     }
 
-    return children;
+    return <Outlet />;
 };
 
 export default PrivateRoute;
