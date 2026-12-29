@@ -64,6 +64,13 @@ function SolicitudesAdmin() {
         return new Date(fecha).toLocaleDateString("es-ES");
     };
 
+    // Mostrar primero las solicitudes pendientes.
+    const solicitudesOrdenadas = [...solicitudes].sort(
+        (a, b) =>
+            Number(b.estado === "pendiente") -
+            Number(a.estado === "pendiente")
+    );
+
     return (
         <section className="solicitudes-admin">
             <h2>Solicitudes de adopción</h2>
@@ -76,23 +83,21 @@ function SolicitudesAdmin() {
                 <p>No hay solicitudes de adopción.</p>
             ) : (
                 <div className="solicitudes-admin__lista">
-                    {solicitudes.map((solicitud) => (
+                    {solicitudesOrdenadas.map((solicitud) => (
                         <article
                             key={solicitud.id}
                             className="solicitudes-admin__tarjeta"
                         >
                             <div>
                                 <div>
-                                   <h3>{solicitud.mascota.nombre}</h3>
+                                    <h3>{solicitud.mascota.nombre}</h3>
 
-                                
                                     <strong>Código:</strong>{" "}
                                     <Link
                                         to={`/mascotas/${solicitud.mascota.id}`}
                                     >
                                         {solicitud.mascota.codigoIdentificacion}
                                     </Link>
-                                
                                 </div>
 
                                 <p>
@@ -103,7 +108,20 @@ function SolicitudesAdmin() {
 
                                 <p>
                                     <strong>Correo:</strong>{" "}
-                                    {solicitud.usuario.email}
+                                    <a href={`mailto:${solicitud.usuario.email}`}>
+                                        {solicitud.usuario.email}
+                                    </a>
+                                </p>
+
+                                <p>
+                                    <strong>Teléfono:</strong>{" "}
+                                    {solicitud.usuario.telefono ? (
+                                        <a href={`tel:${solicitud.usuario.telefono}`}>
+                                            {solicitud.usuario.telefono}
+                                        </a>
+                                    ) : (
+                                        "No facilitado"
+                                    )}
                                 </p>
 
                                 <p>
@@ -164,3 +182,4 @@ function SolicitudesAdmin() {
 }
 
 export default SolicitudesAdmin;
+

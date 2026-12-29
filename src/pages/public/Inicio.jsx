@@ -92,10 +92,10 @@ function Inicio() {
                 <div className="inicio__invitacion-contenido">
                     <h2>Su nueva vida puede empezar contigo.</h2>
 
-                    <p>
+                    <h3>
                         Hay una amistad esperando a que la descubras.
                         ¿Te animas a conocerla?
-                    </p>
+                    </h3>
 
                     <a className="inicio__boton" href="/mascotas">
                         Ver todas las mascotas

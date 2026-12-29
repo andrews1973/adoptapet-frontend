@@ -61,3 +61,15 @@ a:hover {
 #root {
     min-height: 100vh;
 }
+
+button {
+  padding: 0.65rem 1rem;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 7px;
+  background-color: #426B55;
+  color: #FFFFFF;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}

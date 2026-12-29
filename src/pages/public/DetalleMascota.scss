@@ -108,6 +108,12 @@ $color-fondo-estado: #E8F4F2;
 
     // Formulario de solicitud de adopción.
     &__solicitud {
+        grid-column: 1 / -1;
+        width: 100%;
+        margin-top: $espaciado-xl;
+        padding: $espaciado-lg;
+        background-color: $color-fondo;
+        border-radius: 10px;
         margin-top: $espaciado-xl;
         padding: $espaciado-lg;
         background-color: $color-fondo;
@@ -151,21 +157,19 @@ $color-fondo-estado: #E8F4F2;
     }
 
     button {
-            padding: 0.8rem 1.2rem;
-            margin-bottom: 1rem;
-            @include boton-primario(
-                $fondo: $color-principal-hover,
-                $fondo-hover: $color-principal-oscuro,
-                $borde: null,
-                $radio: $radio-mediano,
-                $transicion: null
-            );
+        padding: 0.8rem 1.2rem;
+        margin-bottom: 1rem;
+        @include boton-primario($fondo: $color-principal-hover,
+            $fondo-hover: $color-principal-oscuro,
+            $borde: null,
+            $radio: $radio-mediano,
+            $transicion: null);
 
-            &:disabled {
-                opacity: 0.6;
-                cursor: not-allowed;
-            }
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
         }
+    }
 
     // Tablets y escritorio.
     @media (min-width: $bp-tablet) {
@@ -178,5 +182,6 @@ $color-fondo-estado: #E8F4F2;
         &__imagen {
             height: 380px;
         }
+
     }
 }

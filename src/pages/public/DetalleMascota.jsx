@@ -1,10 +1,16 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import useMascota from "../../hooks/useMascota.js";
 import useAuth from "../../hooks/useAuth.js";
 import calcularEdad from "../../helpers/calcularEdad.js";
-import { crearSolicitud } from "../../servicios/solicitudAdopcion.service.js";
+import {
+    crearSolicitud,
+    obtenerMisSolicitudes,
+    cancelarSolicitud
+} from "../../servicios/solicitudAdopcion.service.js";
+import Modal from "../../components/common/Modal.jsx";
+import Toast from "../../components/common/Toast.jsx";
 import "./DetalleMascota.scss";
 
 // Formatea el tamaño para mostrarlo correctamente.
@@ -32,9 +38,47 @@ function DetalleMascota() {
     const [mensaje, setMensaje] = useState("");
     const [enviando, setEnviando] = useState(false);
     const [errorSolicitud, setErrorSolicitud] = useState("");
-    const [solicitudEnviada, setSolicitudEnviada] = useState(false);
+    const [solicitudPendiente, setSolicitudPendiente] = useState(null);
+    const [comprobandoSolicitud, setComprobandoSolicitud] = useState(true);
+    const [cancelando, setCancelando] = useState(false);
+    const [mostrarModal, setMostrarModal] = useState(false);
+    const [toast, setToast] = useState(null);
 
     const navigate = useNavigate();
+
+    // Comprobar si el usuario ya tiene una solicitud pendiente.
+    useEffect(() => {
+        const comprobarSolicitud = async () => {
+            if (!autenticado) {
+                setComprobandoSolicitud(false);
+                return;
+            }
+
+            try {
+                setComprobandoSolicitud(true);
+
+                const respuesta = await obtenerMisSolicitudes();
+
+                const solicitud = respuesta.solicitudes.find(
+                    (solicitud) =>
+                        solicitud.mascota.id === id &&
+                        solicitud.estado === "pendiente"
+                );
+
+                setSolicitudPendiente(solicitud || null);
+
+            } catch (error) {
+                console.error("Error al comprobar solicitud:", error);
+                setErrorSolicitud(
+                    "No se pudo comprobar si ya tienes una solicitud pendiente."
+                );
+            } finally {
+                setComprobandoSolicitud(false);
+            }
+        };
+
+        comprobarSolicitud();
+    }, [autenticado, id]);
 
     // Volver a la página anterior.
     const handleVolver = () => {
@@ -51,14 +95,41 @@ function DetalleMascota() {
         try {
             const respuesta = await crearSolicitud(id, mensaje);
 
-            setSolicitudEnviada(true);
+            setSolicitudPendiente(respuesta.solicitud);
             setMensaje("");
+
         } catch (error) {
             setErrorSolicitud(
                 error.response?.data?.msg || "Error al enviar la solicitud"
             );
         } finally {
             setEnviando(false);
+        }
+    };
+
+    // Cancelar una solicitud de adopción.
+    const handleCancelarSolicitud = async () => {
+        try {
+            setCancelando(true);
+            setErrorSolicitud("");
+
+            await cancelarSolicitud(solicitudPendiente.id);
+
+            setSolicitudPendiente(null);
+            setMensaje("");
+            setMostrarModal(false);
+
+            setToast({
+                tipo: "success",
+                mensaje: "Solicitud cancelada correctamente."
+            });
+
+        } catch (error) {
+            setErrorSolicitud(
+                error.response?.data?.msg || "No se pudo cancelar la solicitud."
+            );
+        } finally {
+            setCancelando(false);
         }
     };
 
@@ -129,62 +200,108 @@ function DetalleMascota() {
                     <p className="detalle-mascota__estado">
                         Estado: {mascota.estado}
                     </p>
-
-                    {/* Formulario de solicitud de adopción. */}
-                    {mascota.estado === "disponible" && (
-                        <div className="detalle-mascota__solicitud">
-                            <h2>¿Quieres adoptar a {mascota.nombre}?</h2>
-
-                            {!autenticado ? (
-                                <p>
-                                    <Link to="/login">
-                                        Inicia sesión
-                                    </Link>{" "}
-                                    para solicitar su adopción.
-                                </p>
-                            ) : solicitudEnviada ? (
-                                <p className="detalle-mascota__exito">
-                                    Tu solicitud se ha enviado correctamente.
-                                </p>
-                            ) : (
-                                <form onSubmit={handleEnviarSolicitud}>
-                                    <label htmlFor="mensaje">
-                                        Cuéntanos por qué quieres adoptar a {mascota.nombre}
-                                    </label>
-
-                                    <textarea
-                                        id="mensaje"
-                                        value={mensaje}
-                                        onChange={(e) => setMensaje(e.target.value)}
-                                        maxLength={1000}
-                                        placeholder="Escribe un mensaje (opcional)..."
-                                    />
-
-                                    {errorSolicitud && (
-                                        <p className="detalle-mascota__error">
-                                            {errorSolicitud}
-                                        </p>
-                                    )}
-
-                                    <button type="submit" disabled={enviando}>
-                                        {enviando ? "Enviando..." : "Solicitar adopción"}
-                                    </button>
-                                </form>
-                            )}
-                            <button type="button" onClick={handleVolver}>
-                                Cancelar
-                            </button>
-                        </div>
-                    )}
-
                 </div>
 
+                {/* Formulario de solicitud de adopción. */}
+                {mascota.estado === "disponible" && (
+                    <div className="detalle-mascota__solicitud">
+                        <h2>¿Quieres adoptar a {mascota.nombre.toUpperCase()}?</h2>
+
+                        {!autenticado ? (
+                            <p>
+                                <Link to="/login">
+                                    Inicia sesión
+                                </Link>{" "}
+                                para solicitar su adopción.
+                            </p>
+                        ) : comprobandoSolicitud ? (
+                            <p>Comprobando solicitud...</p>
+                        ) : solicitudPendiente ? (
+                            <>
+                                <p className="detalle-mascota__exito">
+                                    Tu solicitud de adopcion de <strong>{mascota.nombre.toUpperCase()}</strong> se ha enviado correctamente. ¡Gracias por tu interés en adoptar a esta mascota! 🐾 
+                                </p>
+
+                                <p className="detalle-mascota__exito">
+                                    Nos pondremos en contacto contigo por 📩 correo electrónico o 📞 teléfono 
+                                    para continuar con el <strong>proceso de adopción.</strong>
+                                </p>
+
+                                <p className="detalle-mascota__exito">
+                                    Durante este proceso tendremos una entrevista contigo para conocerte mejor,
+                                    resolver tus dudas y valorar si puedes ofrecerle el hogar que necesita. 🏠
+                                </p>
+
+                                <p className="detalle-mascota__exito">
+                                    ¡Gracias por darle una oportunidad de una nueva vida! ❤️
+                                </p>
+
+                                <button
+                                    type="button"
+                                    onClick={() => setMostrarModal(true)}
+                                    disabled={cancelando}
+                                >
+                                    Cancelar solicitud
+                                </button>
+                            </>
+                        ) : (
+                            <form onSubmit={handleEnviarSolicitud}>
+                                <label htmlFor="mensaje">
+                                    Cuéntanos por qué quieres adoptar a {mascota.nombre}
+                                </label>
+
+                                <textarea
+                                    id="mensaje"
+                                    value={mensaje}
+                                    onChange={(e) => setMensaje(e.target.value)}
+                                    maxLength={1000}
+                                    placeholder="Escribe un mensaje..."
+                                />
+
+                                {errorSolicitud && (
+                                    <p className="detalle-mascota__error">
+                                        {errorSolicitud}
+                                    </p>
+                                )}
+
+                                <button type="submit" disabled={enviando}>
+                                    {enviando ? "Enviando..." : "Solicitar adopción"}
+                                </button>
+                            </form>
+                        )}
+
+                        {errorSolicitud && !comprobandoSolicitud && (
+                            <p className="detalle-mascota__error" role="alert">
+                                {errorSolicitud}
+                            </p>
+                        )}
+                    </div>
+                )}
+
             </section>
+
+            {/* Modal de confirmación para cancelar la solicitud. */}
+            {mostrarModal && (
+                <Modal
+                    titulo="¿Cancelar solicitud?"
+                    mensaje="¿Estás seguro de que quieres cancelar esta solicitud de adopción?"
+                    onConfirmar={handleCancelarSolicitud}
+                    onCancelar={() => setMostrarModal(false)}
+                    cargando={cancelando}
+                />
+            )}
+
+            {/* Notificación de cancelación. */}
+            {toast && (
+                <Toast
+                    tipo={toast.tipo}
+                    mensaje={toast.mensaje}
+                    onCerrar={() => setToast(null)}
+                />
+            )}
 
         </main>
     );
 }
 
 export default DetalleMascota;
-
-

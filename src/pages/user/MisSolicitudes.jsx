@@ -146,10 +146,11 @@ function MisSolicitudes() {
                                             {solicitud.mensaje || "Sin mensaje"}
                                         </p>
                                     </div>
-
-                                    <Link to={`/mascotas/${solicitud.mascota.id}`}>
-                                        Ver mascota
-                                    </Link>
+                                    <p>
+                                        <Link to={`/mascotas/${solicitud.mascota.id}`}>
+                                            Ver mascota
+                                        </Link>
+                                    </p>
 
                                     {solicitud.estado === "pendiente" && (
                                         <button
