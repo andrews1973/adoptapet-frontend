@@ -3,6 +3,8 @@ import "./FiltrosMascotas.scss";
 
 function FiltrosMascotas({
     especies,
+    nombre,
+    setNombre,
     especieId,
     setEspecieId,
     sexo,
@@ -15,9 +17,29 @@ function FiltrosMascotas({
     setEdadMax,
     microchip,
     setMicrochip,
+    modo = "publico",
+    estado,
+    setEstado,
 }) {
     return (
-        <div className="filtros-mascotas">
+        <div className={`filtros-mascotas filtros-mascotas--${modo}`}>
+
+            {/* Filtro por nombre */}
+            <div className="filtros-mascotas__campo">
+                <label htmlFor="buscar-mascota">
+                    Buscar mascota por nombre:
+                </label>
+
+                <input
+                    type="search"
+                    id="buscar-mascota"
+                    placeholder="Escribe el nombre de una mascota..."
+                    value={nombre}
+                    onChange={(e) => setNombre(e.target.value)}
+                />
+            </div>
+
+            {/* Filtro por especie */}
             <div className="filtros-mascotas__campo">
                 <label htmlFor="especie">Especie:</label>
 
@@ -109,8 +131,29 @@ function FiltrosMascotas({
                     <option value="no">Sin microchip</option>
                 </select>
             </div>
+
+            {/* Filtro por estado: exclusivo de administración */}
+            {modo === "admin" && (
+                <div className="filtros-mascotas__campo">
+                    <label htmlFor="estado">Estado:</label>
+
+                    <select
+                        id="estado"
+                        value={estado}
+                        onChange={(e) => setEstado(e.target.value)}
+                    >
+                        <option value="">Todos</option>
+                        <option value="disponible">Disponibles</option>
+                        <option value="adoptada">Adoptadas</option>
+                        <option value="inactiva">Inactivas</option>
+                    </select>
+                </div>
+            )}
+
         </div>
     );
 }
 
 export default FiltrosMascotas;
+
+

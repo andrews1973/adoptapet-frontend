@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
     getMascotasAdmin,
     actualizarMascota,
@@ -10,6 +10,7 @@ import { getEspecies } from "../../servicios/especie.service.js";
 import GridMascotas from "../../components/mascotas/GridMascotas.jsx";
 import PaginacionMascotas from "../../components/mascotas/PaginacionMascotas.jsx";
 import FormularioMascota from "../../components/mascotas/FormularioMascota.jsx";
+import FiltrosMascotas from "../../components/mascotas/FiltrosMascotas.jsx";
 
 import Modal from "../../components/common/Modal.jsx";
 import Toast from "../../components/common/Toast.jsx";
@@ -24,7 +25,19 @@ function MascotasAdmin() {
 
     // Valores de los filtros.
     const [nombre, setNombre] = useState("");
+    const [especieId, setEspecieId] = useState("");
+    const [sexo, setSexo] = useState("");
+    const [tamano, setTamano] = useState("");
+    const [edadMin, setEdadMin] = useState("");
+    const [edadMax, setEdadMax] = useState("");
+    const [microchip, setMicrochip] = useState("");
     const [estado, setEstado] = useState("");
+
+    // Comprobar que el rango de edades sea válido.
+    const rangoEdadInvalido =
+        edadMin !== "" &&
+        edadMax !== "" &&
+        Number(edadMax) < Number(edadMin);
 
     // Filtros aplicados al backend.
     const [filtrosAplicados, setFiltrosAplicados] = useState({});
@@ -41,6 +54,19 @@ function MascotasAdmin() {
     const [cargandoFormulario, setCargandoFormulario] = useState(false);
     const [errorFormulario, setErrorFormulario] = useState(null);
 
+    // Referencia al formulario de edición.
+    const formularioEditarRef = useRef(null);
+
+    // Desplazar la pantalla hasta el formulario cuando se selecciona una mascota.
+    useEffect(() => {
+        if (mascotaEditar && formularioEditarRef.current) {
+            formularioEditarRef.current.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+    }, [mascotaEditar]);
+
     // Permite volver a cargar el listado.
     const [recargar, setRecargar] = useState(0);
 
@@ -51,7 +77,7 @@ function MascotasAdmin() {
     // Estado de las notificaciones.
     const [toast, setToast] = useState(null);
 
-    // Obtener las especies para el formulario.
+    // Obtener las especies para los filtros y el formulario.
     useEffect(() => {
         const cargarEspecies = async () => {
             try {
@@ -103,10 +129,36 @@ function MascotasAdmin() {
     const handleBuscar = (e) => {
         e.preventDefault();
 
+        if (rangoEdadInvalido) return;
+
         const filtros = {};
 
         if (nombre.trim()) {
             filtros.nombre = nombre.trim();
+        }
+
+        if (especieId) {
+            filtros.especieId = especieId;
+        }
+
+        if (sexo) {
+            filtros.sexo = sexo;
+        }
+
+        if (tamano) {
+            filtros.tamano = tamano;
+        }
+
+        if (edadMin !== "") {
+            filtros.edadMin = edadMin;
+        }
+
+        if (edadMax !== "") {
+            filtros.edadMax = edadMax;
+        }
+
+        if (microchip !== "") {
+            filtros.microchip = microchip;
         }
 
         if (estado) {
@@ -117,10 +169,17 @@ function MascotasAdmin() {
         setFiltrosAplicados(filtros);
     };
 
-    // Limpiar los filtros.
+    // Limpiar todos los filtros.
     const handleLimpiar = () => {
         setNombre("");
+        setEspecieId("");
+        setSexo("");
+        setTamano("");
+        setEdadMin("");
+        setEdadMax("");
+        setMicrochip("");
         setEstado("");
+
         setPagina(1);
         setFiltrosAplicados({});
     };
@@ -165,10 +224,10 @@ function MascotasAdmin() {
             });
 
             setMostrarFormularioCrear(false);
-            setPagina(1);
-            setFiltrosAplicados({});
-            setNombre("");
-            setEstado("");
+
+            // Restablecer los filtros después de crear.
+            handleLimpiar();
+
             setRecargar((valor) => valor + 1);
 
         } catch (error) {
@@ -310,7 +369,10 @@ function MascotasAdmin() {
 
             {/* Formulario de edición. */}
             {mascotaEditar && (
-                <div className="admin-mascotas__formulario">
+                <div
+                    className="admin-mascotas__formulario"
+                    ref={formularioEditarRef}
+                >
                     <h3>Editar mascota: {mascotaEditar.nombre}</h3>
 
                     <FormularioMascota
@@ -337,40 +399,39 @@ function MascotasAdmin() {
                 <h3>Buscar y filtrar mascotas</h3>
 
                 <form onSubmit={handleBuscar}>
-                    <div className="admin-mascotas__campo">
-                        <label htmlFor="buscar-nombre">
-                            Buscar por nombre
-                        </label>
+                    <FiltrosMascotas
+                        modo="admin"
+                        especies={especies}
+                        nombre={nombre}
+                        setNombre={setNombre}
+                        especieId={especieId}
+                        setEspecieId={setEspecieId}
+                        sexo={sexo}
+                        setSexo={setSexo}
+                        tamano={tamano}
+                        setTamano={setTamano}
+                        edadMin={edadMin}
+                        setEdadMin={setEdadMin}
+                        edadMax={edadMax}
+                        setEdadMax={setEdadMax}
+                        microchip={microchip}
+                        setMicrochip={setMicrochip}
+                        estado={estado}
+                        setEstado={setEstado}
+                    />
 
-                        <input
-                            type="text"
-                            id="buscar-nombre"
-                            value={nombre}
-                            onChange={(e) => setNombre(e.target.value)}
-                            placeholder="Nombre de la mascota"
-                            maxLength={100}
-                        />
-                    </div>
-
-                    <div className="admin-mascotas__campo">
-                        <label htmlFor="filtro-estado">
-                            Filtrar por estado
-                        </label>
-
-                        <select
-                            id="filtro-estado"
-                            value={estado}
-                            onChange={(e) => setEstado(e.target.value)}
-                        >
-                            <option value="">Todas</option>
-                            <option value="disponible">Disponibles</option>
-                            <option value="adoptada">Adoptadas</option>
-                            <option value="inactiva">Inactivas</option>
-                        </select>
-                    </div>
+                    {rangoEdadInvalido && (
+                        <p className="admin-mascotas__error" role="alert">
+                            La edad máxima no puede ser inferior a la edad mínima.
+                        </p>
+                    )}
 
                     <div className="admin-mascotas__botones-filtro">
-                        <button type="submit" className="admin-mascotas__boton-buscar">
+                        <button
+                            type="submit"
+                            className="admin-mascotas__boton-buscar"
+                            disabled={rangoEdadInvalido}
+                        >
                             Buscar
                         </button>
 

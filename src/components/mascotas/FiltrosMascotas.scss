@@ -1,9 +1,12 @@
+
 @use "../../styles/abstracts" as *;
 
 .filtros-mascotas {
     @include tarjeta;
     display: grid;
     grid-template-columns: 1fr;
+    width: 100%;
+    box-sizing: border-box;
     gap: $espaciado-md;
     margin-bottom: $espaciado-xl;
     padding: 1.25rem;
@@ -12,6 +15,7 @@
     &__campo {
         display: flex;
         flex-direction: column;
+        min-width: 0;
         gap: 0.45rem;
 
         label {
@@ -21,6 +25,8 @@
         select,
         input {
             @include campo-control($radio: 0.45rem);
+            width: 100%;
+            min-width: 0;
             min-height: 44px;
             padding: 0.65rem 0.75rem;
 
@@ -39,16 +45,29 @@
 
     // Tablets.
     @media (min-width: $bp-tablet) {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         padding: $espaciado-lg;
 
         &__limpiar {
             align-self: end;
         }
+
+        // En el catálogo público, el nombre ocupa toda la fila.
+        &--publico {
+            .filtros-mascotas__campo:first-child {
+                grid-column: 1 / -1;
+            }
+        }
     }
 
     // Escritorio.
     @media (min-width: $bp-escritorio) {
-        grid-template-columns: repeat(3, 1fr);
+        // Catálogo público: tres columnas.
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        // Administración: cuatro columnas.
+        &--admin {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
     }
 }

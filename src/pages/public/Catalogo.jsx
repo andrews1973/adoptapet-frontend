@@ -149,23 +149,10 @@ function Catalogo() {
             <h1>Encuentra a tu compañero</h1>
 
             <form onSubmit={handleBuscar}>
-                {/* Buscador por nombre. */}
-                <div className="catalogo__buscador">
-                    <label htmlFor="buscar-mascota">
-                        Buscar mascota por nombre
-                    </label>
-
-                    <input
-                        type="search"
-                        id="buscar-mascota"
-                        placeholder="Escribe el nombre de una mascota..."
-                        value={nombre}
-                        onChange={(e) => setNombre(e.target.value)}
-                    />
-                </div>
-
                 <FiltrosMascotas
                     especies={especies}
+                    nombre={nombre}
+                    setNombre={setNombre}
                     especieId={especieId}
                     setEspecieId={setEspecieId}
                     sexo={sexo}
@@ -227,6 +214,7 @@ function Catalogo() {
 }
 
 export default Catalogo;
+
 
 
 

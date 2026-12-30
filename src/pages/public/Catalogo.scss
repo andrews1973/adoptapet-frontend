@@ -24,28 +24,6 @@ $color-fondo-deshabilitado: #F0F3F2;
         }
     }
 
-    // Buscador de mascotas.
-    &__buscador {
-        display: flex;
-        flex-direction: column;
-        gap: $espaciado-xs;
-        margin-bottom: $espaciado-lg;
-
-        label {
-            @include etiqueta-campo;
-        }
-
-        input {
-            @include campo-control;
-            padding: 0.8rem $espaciado-md;
-            font: inherit;
-
-            &:focus {
-                @include foco-campo;
-            }
-        }
-    }
-
     // Mensaje cuando el rango de edades no es válido.
     &__error-filtro {
         @include mensaje-error($color: $color-error-filtro);
