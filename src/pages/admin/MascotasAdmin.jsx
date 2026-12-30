@@ -59,7 +59,10 @@ function MascotasAdmin() {
                 setEspecies(data.especies);
             } catch (error) {
                 console.error("Error cargando especies:", error);
-                setErrorFormulario("No se han podido cargar las especies.");
+                setErrorFormulario(
+                    error.response?.data?.msg ||
+                    "No se han podido cargar las especies."
+                );
             }
         };
 
@@ -84,7 +87,10 @@ function MascotasAdmin() {
 
             } catch (error) {
                 console.error("Error cargando mascotas:", error);
-                setError("No se han podido cargar las mascotas.");
+                setError(
+                    error.response?.data?.msg ||
+                    "No se han podido cargar las mascotas."
+                );
             } finally {
                 setCargando(false);
             }
@@ -387,7 +393,7 @@ function MascotasAdmin() {
 
             {/* Errores del listado. */}
             {error && (
-                <p className="admin-mascotas__error">{error}</p>
+                <p className="admin-mascotas__error" role="alert">{error}</p>
             )}
 
             {/* Listado de mascotas. */}

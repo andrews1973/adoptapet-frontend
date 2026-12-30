@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 
@@ -27,7 +26,10 @@ function SolicitudesAdmin() {
             setSolicitudes(respuesta.solicitudes);
         } catch (error) {
             console.error("Error al obtener solicitudes:", error);
-            setError("No se pudieron cargar las solicitudes.");
+            setError(
+                error.response?.data?.msg ||
+                "No se pudieron cargar las solicitudes."
+            );
         } finally {
             setCargando(false);
         }
@@ -182,4 +184,3 @@ function SolicitudesAdmin() {
 }
 
 export default SolicitudesAdmin;
-
