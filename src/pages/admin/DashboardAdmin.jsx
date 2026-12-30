@@ -44,6 +44,16 @@ function DashboardAdmin() {
                     </p>
                     <span>Ir a solicitudes →</span>
                 </Link>
+                <Link
+                    to="/admin//usuarios"
+                    className="dashboard-admin__tarjeta"
+                >
+                    <h2>Gestionar usuarios</h2>
+                    <p>
+                        Consulta los usuarios dados de alta y sus datos personales
+                    </p>
+                    <span>Ir a usuarios →</span>
+                </Link>
             </div>
         </section>
     );

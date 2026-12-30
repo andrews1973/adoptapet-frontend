@@ -1,8 +1,13 @@
+import "./Paginacion.scss";
 
-import "./PaginacionMascotas.scss";
-function PaginacionMascotas({ pagina, totalPaginas, setPagina }) {
+function Paginacion({
+    pagina,
+    totalPaginas,
+    setPagina,
+    ariaLabel = "Paginación"
+}) {
     return (
-        <nav className="paginacion-mascotas" aria-label="Paginación del catálogo">
+        <nav className="paginacion" aria-label={ariaLabel}>
             <button
                 type="button"
                 onClick={() => setPagina(pagina - 1)}
@@ -26,4 +31,4 @@ function PaginacionMascotas({ pagina, totalPaginas, setPagina }) {
     );
 }
 
-export default PaginacionMascotas;
+export default Paginacion;

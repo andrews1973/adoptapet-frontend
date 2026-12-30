@@ -1,0 +1,128 @@
+@use "../../styles/abstracts" as *;
+
+$color-error-fondo: #FFF1F1;
+$color-error-borde: #E8B4B4;
+$color-error-texto: #A52A2A;
+
+.admin-usuarios {
+    display: flex;
+    flex-direction: column;
+    gap: $espaciado-lg;
+    width: 100%;
+
+    // Encabezado.
+    &__cabecera {
+        display: flex;
+        flex-direction: column;
+        gap: $espaciado-xs;
+
+        h2 {
+            @include titulo(1.7rem);
+            margin: 0;
+        }
+
+        p {
+            margin: 0;
+            color: $color-texto-secundario;
+            line-height: 1.5;
+        }
+    }
+
+    // Resumen del total.
+    &__resumen {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: $espaciado-md;
+        padding: $espaciado-md 1.2rem;
+        border: 1px solid $color-borde;
+        border-radius: 0.7rem;
+        background-color: $color-superficie;
+
+        span {
+            color: $color-texto-secundario;
+            font-weight: $peso-seminegrita;
+        }
+
+        strong {
+            color: $color-principal-hover;
+            font-size: 1.4rem;
+        }
+    }
+
+    // Mensajes y errores.
+    &__mensaje {
+        margin: 0;
+        padding: $espaciado-md;
+        border-radius: $radio-pequeno;
+        background-color: $color-fondo-suave;
+        color: $color-texto-secundario;
+        text-align: center;
+    }
+
+    &__error {
+        margin: 0;
+        padding: 0.9rem $espaciado-md;
+        border: 1px solid $color-error-borde;
+        border-radius: $radio-pequeno;
+        background-color: $color-error-fondo;
+        color: $color-error-texto;
+    }
+
+    // Contenedor con scroll horizontal en pantallas pequeñas.
+    &__tabla-contenedor {
+        @include tarjeta($radio: $radio-mediano);
+        overflow-x: auto;
+    }
+
+    &__tabla {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+
+        th,
+        td {
+            padding: $espaciado-md;
+            border-bottom: 1px solid $color-borde;
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: $color-fondo-suave;
+            color: $color-texto;
+            font-size: 0.9rem;
+            font-weight: $peso-seminegrita;
+            white-space: nowrap;
+        }
+
+        td {
+            color: $color-texto;
+            line-height: 1.5;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        a {
+            color: $color-principal;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    // Etiqueta del rol del usuario.
+    &__rol {
+        display: inline-block;
+        padding: 0.25rem 0.6rem;
+        border-radius: $radio-pequeno;
+        background-color: $color-fondo-suave;
+        color: $color-principal-oscuro;
+        font-size: 0.85rem;
+        font-weight: $peso-seminegrita;
+        text-transform: capitalize;
+    }
+}

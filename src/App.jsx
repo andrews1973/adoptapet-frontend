@@ -13,6 +13,7 @@ import PublicLayout from "./layouts/PublicLayout.jsx";
 import DashboardAdmin from "./pages/admin/DashboardAdmin.jsx";
 import MascotasAdmin from "./pages/admin/MascotasAdmin.jsx";
 import SolicitudesAdmin from "./pages/admin/SolicitudesAdmin.jsx";
+import UsuariosAdmin from "./pages/admin/UsuariosAdmin.jsx";
 
 import Catalogo from "./pages/public/Catalogo.jsx";
 import DetalleMascota from "./pages/public/DetalleMascota.jsx";
@@ -49,17 +50,13 @@ function App() {
                     </Route>
 
                     {/* Zona administrativa */}
-                    <Route
-                        path="/admin"
-                        element={
-                            <AdminRoute>
-                                <AdminLayout />
-                            </AdminRoute>
-                        }
-                    >
-                        <Route index element={<DashboardAdmin />} />
-                        <Route path="mascotas" element={<MascotasAdmin />} />
-                        <Route path="solicitudes" element={<SolicitudesAdmin />} />
+                    <Route path="/admin" element={<AdminRoute />}>
+                        <Route element={<AdminLayout />}>
+                            <Route index element={<DashboardAdmin />} />
+                            <Route path="mascotas" element={<MascotasAdmin />} />
+                            <Route path="solicitudes" element={<SolicitudesAdmin />} />
+                            <Route path="usuarios" element={<UsuariosAdmin />} />
+                        </Route>
                     </Route>
 
                     {/* Ruta comodín */}

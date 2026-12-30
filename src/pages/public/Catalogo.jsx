@@ -5,7 +5,7 @@ import { getMascotas } from "../../servicios/mascota.service.js";
 import { getEspecies } from "../../servicios/especie.service.js";
 import FiltrosMascotas from "../../components/mascotas/FiltrosMascotas.jsx";
 import GridMascotas from "../../components/mascotas/GridMascotas.jsx";
-import PaginacionMascotas from "../../components/mascotas/PaginacionMascotas.jsx";
+import Paginacion from "../../components/common/Paginacion.jsx";
 
 import useAuth from "../../hooks/useAuth.js";
 
@@ -17,7 +17,6 @@ function Catalogo() {
     const [pagina, setPagina] = useState(1);
     const [totalPaginas, setTotalPaginas] = useState(0);
 
-    // Valores que el usuario introduce en los controles.
     const [nombre, setNombre] = useState("");
 
     const [especies, setEspecies] = useState([]);
@@ -200,10 +199,11 @@ function Catalogo() {
                         <GridMascotas mascotas={mascotas} />
 
                         {totalPaginas > 1 && (
-                            <PaginacionMascotas
+                            <Paginacion
                                 pagina={pagina}
                                 totalPaginas={totalPaginas}
                                 setPagina={setPagina}
+                                ariaLabel="Paginación del catálogo"
                             />
                         )}
                     </>

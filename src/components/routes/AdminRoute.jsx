@@ -1,9 +1,9 @@
+import { Navigate, Outlet } from "react-router";
 
-import { Navigate } from "react-router";
 import useAuth from "../../hooks/useAuth.js";
 
-// Comprobar si el usuario tiene permisos de administrador.
-const AdminRoute = ({ children }) => {
+// Comprobar si el usuario está autenticado y tiene permisos de administrador.
+const AdminRoute = () => {
     const { usuario, cargando, autenticado } = useAuth();
 
     // Esperamos a que Firebase compruebe la sesión.
@@ -17,11 +17,12 @@ const AdminRoute = ({ children }) => {
     }
 
     // Si no es administrador, redirigimos al catálogo.
-    if (usuario.rol !== "admin") {
+    if (usuario?.rol !== "admin") {
         return <Navigate to="/" replace />;
     }
 
-    return children;
+    // Si cumple las condiciones, mostramos la ruta hija.
+    return <Outlet />;
 };
 
 export default AdminRoute;

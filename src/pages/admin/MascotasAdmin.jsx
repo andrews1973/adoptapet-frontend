@@ -8,7 +8,7 @@ import {
 } from "../../servicios/mascota.service.js";
 import { getEspecies } from "../../servicios/especie.service.js";
 import GridMascotas from "../../components/mascotas/GridMascotas.jsx";
-import PaginacionMascotas from "../../components/mascotas/PaginacionMascotas.jsx";
+import Paginacion from "../../components/common/Paginacion.jsx";
 import FormularioMascota from "../../components/mascotas/FormularioMascota.jsx";
 import FiltrosMascotas from "../../components/mascotas/FiltrosMascotas.jsx";
 
@@ -478,10 +478,11 @@ function MascotasAdmin() {
 
             {/* Paginación. */}
             {!cargando && !error && totalPaginas > 1 && (
-                <PaginacionMascotas
+                <Paginacion
                     pagina={pagina}
                     totalPaginas={totalPaginas}
                     setPagina={setPagina}
+                    ariaLabel="Paginación de mascotas"
                 />
             )}
 
