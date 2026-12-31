@@ -16,6 +16,7 @@ import SolicitudesAdmin from "./pages/admin/SolicitudesAdmin.jsx";
 import UsuariosAdmin from "./pages/admin/UsuariosAdmin.jsx";
 
 import Catalogo from "./pages/public/Catalogo.jsx";
+import Contacto from "./pages/public/Contacto.jsx";
 import DetalleMascota from "./pages/public/DetalleMascota.jsx";
 import Inicio from "./pages/public/Inicio.jsx";
 import MisSolicitudes from "./pages/user/MisSolicitudes.jsx";
@@ -33,6 +34,7 @@ function App() {
                         <Route path="/" element={<Inicio />} />
                         <Route path="/mascotas" element={<Catalogo />} />
                         <Route path="/mascotas/:id" element={<DetalleMascota />} />
+                        <Route path="/contacto" element={<Contacto />} />
 
                         {/* Rutas exclusivas para usuarios no autenticados */}
                         <Route element={<PublicRoute />}>

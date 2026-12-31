@@ -120,7 +120,7 @@ function DetalleMascota() {
             setMostrarModal(false);
 
             setToast({
-                tipo: "success",
+                tipo: "exito",
                 mensaje: "Solicitud cancelada correctamente."
             });
 
@@ -201,6 +201,13 @@ function DetalleMascota() {
                         Estado: {mascota.estado}
                     </p>
                 </div>
+
+                {/* Enlace a contacto antes de la solicitud de adopción. */}
+                <p className="detalle-mascota__contacto">
+                    ¿Tienes alguna duda o quieres saber más sobre{" "}
+                    {mascota.nombre}?{" "}
+                    <Link to="/contacto">Contacta con nosotros</Link>
+                </p>
 
                 {/* Formulario de solicitud de adopción. */}
                 {mascota.estado === "disponible" && (

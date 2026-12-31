@@ -22,6 +22,7 @@ function NavBar({ autenticado, usuario, onLogout }) {
                 {/* Enlaces públicos disponibles para todos los visitantes. */}
                 <NavLink to="/" end>Inicio</NavLink>
                 <NavLink to="/mascotas">Mascotas</NavLink>
+                <NavLink to="/contacto">Contacto</NavLink>
 
                 {/* Si el usuario no ha iniciado sesión, muestra las opciones de acceso. */}
                 {!autenticado ? (

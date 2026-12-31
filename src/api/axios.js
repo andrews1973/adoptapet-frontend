@@ -1,5 +1,3 @@
-
-
 import axios from "axios";
 import { auth } from "../config/firebase.js";
 

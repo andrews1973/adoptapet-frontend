@@ -1,4 +1,4 @@
-
+// no se usa todavia
 function NavBarAdmin({ onLogout }) {
     return (
         <header className="navbar-admin">

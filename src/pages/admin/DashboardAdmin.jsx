@@ -45,7 +45,7 @@ function DashboardAdmin() {
                     <span>Ir a solicitudes →</span>
                 </Link>
                 <Link
-                    to="/admin//usuarios"
+                    to="/admin/usuarios"
                     className="dashboard-admin__tarjeta"
                 >
                     <h2>Gestionar usuarios</h2>
