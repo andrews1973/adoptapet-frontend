@@ -1,14 +1,15 @@
 import { Link } from "react-router";
 import "./MascotaCard.scss";
 
+// Componente que muestra la información de una mascota y sus acciones.
 function MascotaCard({
-    mascota,
-    modo = "publico",
+    mascota, // Datos de la mascota.
+    modo = "publico", // Determina si se muestra en modo público o administración.
     onEditar,
     onEliminar,
     onActivar,
 }) {
-    // Convierte el tamaño a un texto legible.
+    // Convierte el tamaño de la mascota a un texto legible.
     const formatearTamano = (tamano) => {
         const tamanos = {
             pequeno: "Pequeño",
@@ -24,7 +25,7 @@ function MascotaCard({
             className={`mascota-card ${modo === "admin" ? "mascota-card--admin" : ""
                 }`}
         >
-            {/* Imagen de la mascota. */}
+            {/* Imagen de la mascota o mensaje si no tiene fotografía. */}
             <div className="mascota-card__imagen">
                 {mascota.imagenUrl ? (
                     <img src={mascota.imagenUrl} alt={mascota.nombre} />
@@ -33,7 +34,7 @@ function MascotaCard({
                 )}
             </div>
 
-            {/* Primer bloque: información de la mascota. */}
+            {/* Información general de la mascota. */}
             <div className="mascota-card__contenido">
                 <h2>{mascota.nombre}</h2>
 
@@ -46,7 +47,7 @@ function MascotaCard({
                     <span>{formatearTamano(mascota.tamano)}</span>
                 </div>
 
-                {/* Enlace público dentro de la tarjeta. */}
+                {/* En modo público permite acceder a la ficha de la mascota. */}
                 {modo !== "admin" && (
                     <Link
                         className="mascota-card__boton"
@@ -57,7 +58,7 @@ function MascotaCard({
                 )}
             </div>
 
-            {/* Segundo bloque: información administrativa. */}
+            {/* Información adicional visible únicamente para administración. */}
             {modo === "admin" && (
                 <div className="mascota-card__datos-admin">
                     <p>
@@ -76,7 +77,7 @@ function MascotaCard({
                 </div>
             )}
 
-            {/* Tercer bloque: acciones administrativas. */}
+            {/* Acciones disponibles únicamente en modo administración. */}
             {modo === "admin" && (
                 <div className="mascota-card__acciones">
                     <Link
@@ -86,6 +87,7 @@ function MascotaCard({
                         Ver ficha
                     </Link>
 
+                    {/* Muestra el botón si el padre proporciona onEditar. */}
                     {onEditar && (
                         <button
                             type="button"
@@ -96,6 +98,7 @@ function MascotaCard({
                         </button>
                     )}
 
+                    {/* Permite dar de baja únicamente mascotas disponibles. */}
                     {onEliminar && mascota.estado === "disponible" && (
                         <button
                             type="button"
@@ -106,6 +109,7 @@ function MascotaCard({
                         </button>
                     )}
 
+                    {/* Permite reactivar mascotas inactivas. */}
                     {onActivar && mascota.estado === "inactiva" && (
                         <button
                             type="button"
