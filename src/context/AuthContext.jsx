@@ -8,31 +8,34 @@ import {
     cerrarSesionFirebase
 } from "../servicios/auth.service.js";
 
-// Creamos el contexto de autenticación.
-// El contexto y el provider conviven en este archivo de forma intencionada.
+// Crear el contexto para compartir la información de autenticación.
+// Context permite compartir información entre componentes sin tener que pasarla manualmente por cada nivel.
+// Coordina la autenticación de Firebase con el perfil y el rol del usuario almacenados en PostgreSQL.
 // eslint-disable-next-line react-refresh/only-export-components
 export const AuthContext = createContext();
 
-// Proveedor del contexto de autenticación.
+// Provider que proporciona los datos de autenticación a sus componentes hijos, Proporciona usuario, autenticación y funciones.
 export const AuthProvider = ({ children }) => {
-    const [usuario, setUsuario] = useState(null);
-    const [cargando, setCargando] = useState(true);
-    const [autenticado, setAutenticado] = useState(false);
 
-    // Recuperar el perfil del usuario desde PostgreSQL.
+    // Estados globales de autenticación.
+    const [usuario, setUsuario] = useState(null); // Guarda el perfil obtenido de PostgreSQL.
+    const [cargando, setCargando] = useState(true);
+    const [autenticado, setAutenticado] = useState(false); // Indica si tenemos un perfil autenticado.
+
+    // Obtener el perfil del usuario desde nuestro backend.
     const cargarPerfil = async (usuarioFirebase) => {
         try {
             const token = await usuarioFirebase.getIdToken();
 
-            const respuesta = await obtenerPerfilUsuario(token);
+            const respuesta = await obtenerPerfilUsuario(token); // guardamos en respuesta el perfil del usuario 
 
-            setUsuario(respuesta.usuario);
+            setUsuario(respuesta.usuario); // guardamos el perfil del usuario en el estado usuario de React
             setAutenticado(true);
 
             return respuesta.usuario;
 
         } catch (error) {
-            // Un 403 puede indicar que el usuario todavía no tiene perfil.
+            // Si no tiene perfil o falla la consulta, se considera no autenticado.
             if (error.response?.status !== 403) {
                 console.error("Error al obtener el perfil:", error);
             }
@@ -43,7 +46,7 @@ export const AuthProvider = ({ children }) => {
         }
     };
 
-    // Recargar el perfil del usuario autenticado.
+    // Volver a consultar el perfil del usuario que tiene la sesión abierta.
     const recargarPerfil = async () => {
         const usuarioFirebase = auth.currentUser;
 
@@ -56,11 +59,12 @@ export const AuthProvider = ({ children }) => {
         return await cargarPerfil(usuarioFirebase);
     };
 
+    // Escuchar los cambios de sesión de Firebase al montar el Provider.
     useEffect(() => {
-        // Escuchamos los cambios de autenticación de Firebase.
         const cancelarSuscripcion = onAuthStateChanged(
             auth,
             async (usuarioFirebase) => {
+
                 if (usuarioFirebase) {
                     await cargarPerfil(usuarioFirebase);
                 } else {
@@ -72,12 +76,12 @@ export const AuthProvider = ({ children }) => {
             }
         );
 
-        // Cancelamos la suscripción al desmontar el componente.
+        // Dejar de escuchar los cambios al desmontar el Provider.
         return () => cancelarSuscripcion();
 
     }, []);
 
-    // Cerrar la sesión del usuario.
+    // Cerrar la sesión y limpiar los estados de autenticación.
     const cerrarSesion = async () => {
         await cerrarSesionFirebase();
 
@@ -85,6 +89,7 @@ export const AuthProvider = ({ children }) => {
         setAutenticado(false);
     };
 
+    // Compartir los estados y funciones con todos los componentes hijos.
     return (
         <AuthContext.Provider
             value={{
@@ -99,3 +104,4 @@ export const AuthProvider = ({ children }) => {
         </AuthContext.Provider>
     );
 };
+

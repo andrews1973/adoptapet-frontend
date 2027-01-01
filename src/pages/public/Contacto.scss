@@ -1,8 +1,5 @@
 @use "../../styles/abstracts" as *;
 
-$color-exito-fondo: #E5F4E9;
-$color-exito-borde: #398A50;
-$color-exito-texto: #276738;
 $sombra-mapa: 0 2px 6px rgba(0, 0, 0, 0.05);
 
 .contacto {
@@ -46,108 +43,6 @@ $sombra-mapa: 0 2px 6px rgba(0, 0, 0, 0.05);
             @include titulo(1.3rem);
             margin: 0 0 $espaciado-md;
         }
-    }
-
-    &__formulario {
-        form {
-            display: flex;
-            flex-direction: column;
-            gap: $espaciado-md;
-        }
-
-        button[type="submit"] {
-            align-self: flex-start;
-            padding: 0.8rem 1.6rem;
-            @include boton-primario($radio: $radio-mediano);
-
-            &:disabled {
-                opacity: 0.6;
-                cursor: not-allowed;
-            }
-        }
-    }
-
-    // Campos del formulario.
-    &__campo {
-        display: flex;
-        flex-direction: column;
-        gap: 0.4rem;
-
-        label {
-            @include etiqueta-campo(0.95rem);
-
-            span {
-                color: $color-error;
-            }
-        }
-
-        input,
-        select,
-        textarea {
-            @include campo-control($radio: $radio-mediano);
-            min-height: 44px;
-            padding: 0.7rem 0.8rem;
-            font: inherit;
-            color: $color-texto;
-
-            &:focus {
-                @include foco-campo(1px);
-            }
-
-            &[aria-invalid="true"] {
-                border-color: $color-error;
-            }
-        }
-
-        textarea {
-            min-height: 140px;
-            resize: vertical;
-        }
-    }
-
-    // Checkbox de privacidad.
-    &__privacidad {
-        display: flex;
-        align-items: flex-start;
-        gap: 0.6rem;
-
-        input {
-            flex-shrink: 0;
-            width: 1.05rem;
-            height: 1.05rem;
-            margin-top: 0.25rem;
-            accent-color: $color-principal;
-            cursor: pointer;
-        }
-
-        label {
-            color: $color-texto-secundario;
-            font-size: 0.9rem;
-            line-height: 1.5;
-            cursor: pointer;
-
-            span {
-                color: $color-error;
-            }
-        }
-    }
-
-    // Mensajes de error y confirmación.
-    &__error {
-        @include mensaje-error($color: $color-error);
-        margin: 0;
-        font-size: 0.85rem;
-    }
-
-    &__exito {
-        margin: 0 0 $espaciado-md;
-        padding: 0.8rem $espaciado-md;
-        border-left: 4px solid $color-exito-borde;
-        border-radius: $radio-pequeno;
-        background-color: $color-exito-fondo;
-        color: $color-exito-texto;
-        font-weight: $peso-seminegrita;
-        line-height: 1.5;
     }
 
     // Datos de contacto.
@@ -203,19 +98,21 @@ $sombra-mapa: 0 2px 6px rgba(0, 0, 0, 0.05);
     // Mapa.
     &__mapa {
         h2 {
-            @include titulo(1.3rem);
+            @include titulo(2rem);
             margin: 0 0 $espaciado-md;
+            text-align: center;
         }
     }
 
     &__mapa-contenedor {
         @include tarjeta($radio: $radio-grande, $sombra: $sombra-mapa);
         overflow: hidden;
+        margin:2rem 2rem 4rem 2rem;
 
         iframe {
             display: block;
             width: 100%;
-            height: 320px;
+            height: 350px;
             border: 0;
         }
     }
@@ -236,7 +133,7 @@ $sombra-mapa: 0 2px 6px rgba(0, 0, 0, 0.05);
         }
 
         &__mapa-contenedor iframe {
-            height: 400px;
+            height: 500px;
         }
     }
 }

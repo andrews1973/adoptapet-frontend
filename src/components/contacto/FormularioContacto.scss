@@ -1,0 +1,83 @@
+@use "../../styles/abstracts" as *;
+
+.formulario-contacto {
+    display: flex;
+    flex-direction: column;
+    gap: $espaciado-md;
+
+    button[type="submit"] {
+        align-self: flex-start;
+        padding: 0.8rem 1.6rem;
+        @include boton-primario($radio: $radio-mediano);
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    }
+
+    // Campos del formulario.
+    &__campo {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+
+        label {
+            @include etiqueta-campo(0.95rem);
+
+            span {
+                color: $color-error;
+            }
+        }
+
+        input,
+        select,
+        textarea {
+            @include campo-control($radio: $radio-mediano);
+            min-height: 44px;
+            padding: 0.7rem 0.8rem;
+            font: inherit;
+            color: $color-texto;
+
+            &:focus {
+                @include foco-campo(1px);
+            }
+
+            &[aria-invalid="true"] {
+                border-color: $color-error;
+            }
+        }
+
+        textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+    }
+
+    // Checkbox de privacidad.
+    &__privacidad {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.6rem;
+
+        input {
+            flex-shrink: 0;
+            width: 1.05rem;
+            height: 1.05rem;
+            margin-top: 0.25rem;
+            accent-color: $color-principal;
+            cursor: pointer;
+        }
+
+        label {
+            color: $color-texto-secundario;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            cursor: pointer;
+
+            span {
+                color: $color-error;
+            }
+        }
+    }
+}
