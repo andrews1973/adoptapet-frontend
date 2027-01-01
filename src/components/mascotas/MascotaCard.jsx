@@ -20,8 +20,7 @@ function MascotaCard({
         return tamanos[tamano] || tamano;
     };
 
-    // Ruta par ver de la ficha según el modo: administración o público.
-    // si es admin ver ficha no manda a /admin/mascotas/${mascota.id} y si es publico no manda a `/mascotas/${mascota.id}`
+    // Ruta de la ficha según el modo: administración o público.
     const rutaFicha =
         modo === "admin"
             ? `/admin/mascotas/${mascota.id}`
@@ -54,15 +53,13 @@ function MascotaCard({
                     <span>{formatearTamano(mascota.tamano)}</span>
                 </div>
 
-                {/* si el modo es publico permite acceder a la ficha de la mascota. */}
-                {modo !== "admin" && (
-                    <Link
-                        className="mascota-card__boton"
-                        to={rutaFicha}
-                    >
-                        Ver ficha
-                    </Link>
-                )}
+                {/* Enlace único a la ficha, válido para modo público y administración. */}
+                <Link
+                    className="mascota-card__boton"
+                    to={rutaFicha}
+                >
+                    Ver ficha
+                </Link>
             </div>
 
             {/* Información adicional visible únicamente para administración. */}
@@ -87,13 +84,6 @@ function MascotaCard({
             {/* Acciones disponibles únicamente en modo administración. */}
             {modo === "admin" && (
                 <div className="mascota-card__acciones">
-                    <Link
-                        className="mascota-card__boton"
-                        to={rutaFicha}
-                    >
-                        Ver ficha
-                    </Link>
-
                     {/* Muestra el botón si el padre proporciona onEditar. */}
                     {onEditar && (
                         <button
