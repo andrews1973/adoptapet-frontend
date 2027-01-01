@@ -20,12 +20,19 @@ function MascotaCard({
         return tamanos[tamano] || tamano;
     };
 
+    // Ruta par ver de la ficha según el modo: administración o público.
+    // si es admin ver ficha no manda a /admin/mascotas/${mascota.id} y si es publico no manda a `/mascotas/${mascota.id}`
+    const rutaFicha =
+        modo === "admin"
+            ? `/admin/mascotas/${mascota.id}`
+            : `/mascotas/${mascota.id}`;
+
     return (
         <article
             className={`mascota-card ${modo === "admin" ? "mascota-card--admin" : ""
                 }`}
         >
-            {/* Imagen de la mascota o mensaje si no tiene fotografía. */}
+            {/* Mostramos la Imagen de la mascota o un mensaje si no tiene fotografía. */}
             <div className="mascota-card__imagen">
                 {mascota.imagenUrl ? (
                     <img src={mascota.imagenUrl} alt={mascota.nombre} />
@@ -47,11 +54,11 @@ function MascotaCard({
                     <span>{formatearTamano(mascota.tamano)}</span>
                 </div>
 
-                {/* En modo público permite acceder a la ficha de la mascota. */}
+                {/* si el modo es publico permite acceder a la ficha de la mascota. */}
                 {modo !== "admin" && (
                     <Link
                         className="mascota-card__boton"
-                        to={`/mascotas/${mascota.id}`}
+                        to={rutaFicha}
                     >
                         Ver ficha
                     </Link>
@@ -82,7 +89,7 @@ function MascotaCard({
                 <div className="mascota-card__acciones">
                     <Link
                         className="mascota-card__boton"
-                        to={`/mascotas/${mascota.id}`}
+                        to={rutaFicha}
                     >
                         Ver ficha
                     </Link>

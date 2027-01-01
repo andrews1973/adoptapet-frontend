@@ -96,7 +96,7 @@ function SolicitudesAdmin() {
 
                                     <strong>Código:</strong>{" "}
                                     <Link
-                                        to={`/mascotas/${solicitud.mascota.id}`}
+                                        to={`/admin/mascotas/${solicitud.mascota.id}`}
                                     >
                                         {solicitud.mascota.codigoIdentificacion}
                                     </Link>

@@ -81,6 +81,7 @@ $color-fondo-estado: #E8F4F2;
 
         strong {
             color: $color-texto;
+            overflow-wrap: anywhere;
         }
     }
 

@@ -5,7 +5,7 @@ import "./GridMascotas.scss";
 // Recibe los datos y las funciones del componente padre y los distribuye entre los componentes hijos MascotaCard (padres MascotasAdmin.jsx, Catalogo.jsx...)
 function GridMascotas({
     mascotas,
-    modo = "publico", 	// Determina si las tarjetas son públicas o de administración. (cambia el diseño y mostramos mas detalles en modo admin)
+    modo = "publico", 	// Determina si las tarjetas son públicas o de administración. (cambia el diseño y mostramos otros detalles en modo admin)
     onEditar, // Función para editar una mascota.
     onEliminar, // Función para eliminar (dar de baja) una mascota
     onActivar, // Funcion para volver a dar de alta la mascota dada de baja

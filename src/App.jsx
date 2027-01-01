@@ -56,6 +56,10 @@ function App() {
                         <Route element={<AdminLayout />}>
                             <Route index element={<DashboardAdmin />} />
                             <Route path="mascotas" element={<MascotasAdmin />} />
+                            <Route
+                                path="mascotas/:id"
+                                element={<DetalleMascota modo="admin" />}
+                            />
                             <Route path="solicitudes" element={<SolicitudesAdmin />} />
                             <Route path="usuarios" element={<UsuariosAdmin />} />
                         </Route>

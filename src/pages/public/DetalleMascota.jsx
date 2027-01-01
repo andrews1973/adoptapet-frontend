@@ -24,9 +24,12 @@ const formatearTamano = (tamano) => {
     return tamanos[tamano] || tamano;
 };
 
-function DetalleMascota() {
+function DetalleMascota({ modo = "publico" }) {
     // Recuperamos el ID de la mascota desde la URL.
     const { id } = useParams();
+
+    // Determina si la ficha se muestra en modo administración.
+    const esAdmin = modo === "admin";
 
     // Obtenemos los datos y estados mediante nuestro hook.
     const { mascota, cargando, error } = useMascota(id);
@@ -49,7 +52,8 @@ function DetalleMascota() {
     // Comprobar si el usuario ya tiene una solicitud pendiente.
     useEffect(() => {
         const comprobarSolicitud = async () => {
-            if (!autenticado) {
+            // En administración no se gestionan solicitudes desde la ficha.
+            if (esAdmin || !autenticado) {
                 setComprobandoSolicitud(false);
                 return;
             }
@@ -78,10 +82,15 @@ function DetalleMascota() {
         };
 
         comprobarSolicitud();
-    }, [autenticado, id]);
+    }, [autenticado, id, esAdmin]);
 
-    // Volver a la página anterior.
+    // Volver a la página anterior o al listado de mascotas en administración.
     const handleVolver = () => {
+        if (esAdmin) {
+            navigate("/admin/mascotas");
+            return;
+        }
+
         navigate(-1);
     };
 
@@ -190,6 +199,25 @@ function DetalleMascota() {
                             <span>Edad</span>
                             <strong>{calcularEdad(mascota.fechaNacimiento)}</strong>
                         </div>
+
+                        {/* Datos adicionales visibles únicamente en administración. */}
+                        {esAdmin && (
+                            <>
+                                <div>
+                                    <span>Código de identificación</span>
+                                    <strong>
+                                        {mascota.codigoIdentificacion}
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <span>Microchip</span>
+                                    <strong>
+                                        {mascota.microchip || "Sin microchip"}
+                                    </strong>
+                                </div>
+                            </>
+                        )}
                     </div>
 
                     <div className="detalle-mascota__descripcion">
@@ -202,15 +230,17 @@ function DetalleMascota() {
                     </p>
                 </div>
 
-                {/* Enlace a contacto antes de la solicitud de adopción. */}
-                <p className="detalle-mascota__contacto">
-                    ¿Tienes alguna duda o quieres saber más sobre{" "}
-                    {mascota.nombre}?{" "}
-                    <Link to="/contacto">Contacta con nosotros</Link>
-                </p>
+                {/* Enlace a contacto antes de la solicitud de adopción (solo modo público). */}
+                {!esAdmin && (
+                    <p className="detalle-mascota__contacto">
+                        ¿Tienes alguna duda o quieres saber más sobre{" "}
+                        {mascota.nombre}?{" "}
+                        <Link to="/contacto">Contacta con nosotros</Link>
+                    </p>
+                )}
 
-                {/* Formulario de solicitud de adopción. */}
-                {mascota.estado === "disponible" && (
+                {/* Formulario de solicitud de adopción (solo modo público). */}
+                {!esAdmin && mascota.estado === "disponible" && (
                     <div className="detalle-mascota__solicitud">
                         <h2>¿Quieres adoptar a {mascota.nombre.toUpperCase()}?</h2>
 
@@ -288,7 +318,7 @@ function DetalleMascota() {
             </section>
 
             {/* Modal de confirmación para cancelar la solicitud. */}
-            {mostrarModal && (
+            {!esAdmin && mostrarModal && (
                 <Modal
                     titulo="¿Cancelar solicitud?"
                     mensaje="¿Estás seguro de que quieres cancelar esta solicitud de adopción?"
@@ -299,7 +329,7 @@ function DetalleMascota() {
             )}
 
             {/* Notificación de cancelación. */}
-            {toast && (
+            {!esAdmin && toast && (
                 <Toast
                     tipo={toast.tipo}
                     mensaje={toast.mensaje}
