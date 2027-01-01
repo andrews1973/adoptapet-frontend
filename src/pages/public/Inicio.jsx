@@ -97,9 +97,9 @@ function Inicio() {
                         ¿Te animas a conocerla?
                     </h3>
 
-                    <a className="inicio__boton" href="/mascotas">
+                    <Link className="inicio__boton" to="/mascotas">
                         Ver todas las mascotas
-                    </a>
+                    </Link>
                 </div>
 
             </section>

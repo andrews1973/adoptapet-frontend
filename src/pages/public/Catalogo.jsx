@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 
 import { getMascotas } from "../../servicios/mascota.service.js";
 import { getEspecies } from "../../servicios/especie.service.js";
+import obtenerMensajeError from "../../helpers/obtenerMensajeError.js";
 import FiltrosMascotas from "../../components/mascotas/FiltrosMascotas.jsx";
 import GridMascotas from "../../components/mascotas/GridMascotas.jsx";
 import Paginacion from "../../components/common/Paginacion.jsx";
@@ -12,11 +13,12 @@ import useAuth from "../../hooks/useAuth.js";
 import "./Catalogo.scss";
 
 function Catalogo() {
+    // Almacena las mascotas y los datos de paginación.
     const [mascotas, setMascotas] = useState([]);
-
     const [pagina, setPagina] = useState(1);
     const [totalPaginas, setTotalPaginas] = useState(0);
 
+    // Estados de los campos de búsqueda.
     const [nombre, setNombre] = useState("");
 
     const [especies, setEspecies] = useState([]);
@@ -30,8 +32,9 @@ function Catalogo() {
     // Filtros que se enviarán al backend.
     const [filtrosAplicados, setFiltrosAplicados] = useState({});
 
+    // Controla la carga y los posibles errores.
     const [cargando, setCargando] = useState(true);
-    const [error, setError] = useState(null);
+    const [error, setError] = useState("");
 
     // Comprueba que la edad máxima no sea inferior a la mínima.
     const rangoEdadInvalido =
@@ -39,10 +42,11 @@ function Catalogo() {
         edadMax !== "" &&
         Number(edadMax) < Number(edadMin);
 
+    // Obtiene los datos del usuario autenticado.
     const { usuario, autenticado } = useAuth();
 
+    // Carga las especies al montar el componente.
     useEffect(() => {
-        // Obtiene las especies al montar el componente.
         const cargarEspecies = async () => {
             try {
                 const data = await getEspecies();
@@ -55,13 +59,14 @@ function Catalogo() {
         cargarEspecies();
     }, []);
 
-    // Consulta las mascotas cuando se aplican filtros o cambia la página.
+    // Carga las mascotas cuando cambian los filtros o la página.
     useEffect(() => {
         const cargarMascotas = async () => {
             try {
                 setCargando(true);
-                setError(null);
+                setError("");
 
+                // Solicita las mascotas con sus filtros y paginación.
                 const data = await getMascotas(
                     filtrosAplicados,
                     { pagina, limite: 9 }
@@ -72,7 +77,12 @@ function Catalogo() {
 
             } catch (error) {
                 console.error("Error al obtener mascotas:", error);
-                setError("No se pudieron cargar las mascotas.");
+                setError(
+                    obtenerMensajeError(
+                        error,
+                        "No se pudieron cargar las mascotas."
+                    )
+                );
             } finally {
                 setCargando(false);
             }
@@ -85,10 +95,12 @@ function Catalogo() {
     const handleBuscar = (e) => {
         e.preventDefault();
 
+        // Evita buscar si el rango de edad no es válido.
         if (rangoEdadInvalido) {
             return;
         }
 
+        // Construye el objeto con los filtros seleccionados.
         const filtros = {};
 
         if (nombre.trim() !== "") {
@@ -119,11 +131,12 @@ function Catalogo() {
             filtros.microchip = microchip;
         }
 
+        // Reinicia la paginación y aplica los nuevos filtros.
         setPagina(1);
         setFiltrosAplicados(filtros);
     };
 
-    // Limpia los controles y recupera todas las mascotas disponibles.
+    // Limpia los campos y recupera todas las mascotas disponibles.
     const handleLimpiar = () => {
         setNombre("");
         setEspecieId("");
@@ -138,7 +151,8 @@ function Catalogo() {
     };
 
     return (
-        <main className="catalogo">
+        <div className="catalogo">
+            {/* Muestra un saludo si el usuario está autenticado. */}
             {autenticado && (
                 <div className="catalogo__bienvenida">
                     <p>¡Bienvenido/a, {usuario?.nombre}!</p>
@@ -148,6 +162,7 @@ function Catalogo() {
             <h1>Encuentra a tu compañero</h1>
 
             <form onSubmit={handleBuscar}>
+                {/* Componente que muestra los campos de búsqueda. */}
                 <FiltrosMascotas
                     especies={especies}
                     nombre={nombre}
@@ -166,6 +181,7 @@ function Catalogo() {
                     setMicrochip={setMicrochip}
                 />
 
+                {/* Muestra un error si el rango de edad no es válido. */}
                 {rangoEdadInvalido && (
                     <p className="catalogo__error-filtro" role="alert">
                         La edad máxima no puede ser inferior a la edad mínima.
@@ -184,7 +200,7 @@ function Catalogo() {
                 </div>
             </form>
 
-            {/* Resultados de la búsqueda. */}
+            {/* Muestra los resultados de la búsqueda. */}
             <section className="catalogo__resultados" aria-live="polite">
                 {cargando ? (
                     <p>Cargando mascotas...</p>
@@ -196,8 +212,10 @@ function Catalogo() {
                     </p>
                 ) : (
                     <>
+                        {/* Muestra las tarjetas de mascotas. */}
                         <GridMascotas mascotas={mascotas} />
 
+                        {/* Muestra la paginación si hay más de una página. */}
                         {totalPaginas > 1 && (
                             <Paginacion
                                 pagina={pagina}
@@ -209,11 +227,12 @@ function Catalogo() {
                     </>
                 )}
             </section>
-        </main>
+        </div>
     );
 }
 
 export default Catalogo;
+
 
 
 

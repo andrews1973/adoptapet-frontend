@@ -18,7 +18,7 @@ $color-error-texto: #A52A2A;
         flex-direction: column;
         gap: $espaciado-md;
 
-        h2 {
+        h1 {
             @include titulo(1.7rem);
             margin: 0 0 $espaciado-xs;
         }

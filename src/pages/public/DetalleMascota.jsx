@@ -1,19 +1,11 @@
 import { Link, useNavigate, useParams } from "react-router";
 import useMascota from "../../hooks/useMascota.js";
 import calcularEdad from "../../helpers/calcularEdad.js";
+import formatearEstadoMascota from "../../helpers/formatearEstadoMascota.js";
+import formatearSexo from "../../helpers/formatearSexo.js";
+import formatearTamano from "../../helpers/formatearTamano.js";
 import SolicitudAdopcion from "../../components/mascotas/SolicitudAdopcion.jsx";
 import "./DetalleMascota.scss";
-
-// Formatea el tamaño para mostrarlo correctamente.
-const formatearTamano = (tamano) => {
-    const tamanos = {
-        pequeno: "Pequeño",
-        mediano: "Mediano",
-        grande: "Grande",
-    };
-
-    return tamanos[tamano] || tamano;
-};
 
 function DetalleMascota({ modo = "publico" }) {
     // Recuperamos el ID de la mascota desde la URL.
@@ -42,7 +34,7 @@ function DetalleMascota({ modo = "publico" }) {
     }
 
     if (error) {
-        return <p>{error}</p>;
+        return <p role="alert">{error}</p>;
     }
 
     if (!mascota) {
@@ -50,7 +42,7 @@ function DetalleMascota({ modo = "publico" }) {
     }
 
     return (
-        <main className="detalle-mascota">
+        <div className="detalle-mascota">
             <button type="button" onClick={handleVolver}>
                 Volver
             </button>
@@ -82,7 +74,7 @@ function DetalleMascota({ modo = "publico" }) {
                     <div className="detalle-mascota__caracteristicas">
                         <div>
                             <span>Sexo</span>
-                            <strong>{mascota.sexo}</strong>
+                            <strong>{formatearSexo(mascota.sexo)}</strong>
                         </div>
 
                         <div>
@@ -121,7 +113,7 @@ function DetalleMascota({ modo = "publico" }) {
                     </div>
 
                     <p className="detalle-mascota__estado">
-                        Estado: {mascota.estado}
+                        Estado: {formatearEstadoMascota(mascota.estado)}
                     </p>
                 </div>
 
@@ -141,7 +133,7 @@ function DetalleMascota({ modo = "publico" }) {
                 )}
 
             </section>
-        </main>
+        </div>
     );
 }
 

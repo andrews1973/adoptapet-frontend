@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { getUsuariosAdmin } from "../../servicios/usuario.service.js";
+import obtenerMensajeError from "../../helpers/obtenerMensajeError.js";
 import Paginacion from "../../components/common/Paginacion.jsx";
 
 import "./UsuariosAdmin.scss";
@@ -11,7 +12,7 @@ function UsuariosAdmin() {
     // Estado del listado.
     const [usuarios, setUsuarios] = useState([]);
     const [cargando, setCargando] = useState(true);
-    const [error, setError] = useState(null);
+    const [error, setError] = useState("");
 
     // Estado de la paginación.
     const [pagina, setPagina] = useState(1);
@@ -23,7 +24,7 @@ function UsuariosAdmin() {
         const cargarUsuarios = async () => {
             try {
                 setCargando(true);
-                setError(null);
+                setError("");
 
                 const data = await getUsuariosAdmin({
                     pagina,
@@ -36,8 +37,10 @@ function UsuariosAdmin() {
             } catch (error) {
                 console.error("Error cargando usuarios:", error);
                 setError(
-                    error.response?.data?.msg ||
-                    "No se han podido cargar los usuarios."
+                    obtenerMensajeError(
+                        error,
+                        "No se han podido cargar los usuarios."
+                    )
                 );
             } finally {
                 setCargando(false);
@@ -52,7 +55,7 @@ function UsuariosAdmin() {
 
             {/* Encabezado. */}
             <header className="admin-usuarios__cabecera">
-                <h2>Usuarios registrados</h2>
+                <h1>Usuarios registrados</h1>
                 <p>
                     Consulta los usuarios registrados en la protectora.
                 </p>

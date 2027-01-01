@@ -1,4 +1,7 @@
 import { Link } from "react-router";
+import formatearEstadoMascota from "../../helpers/formatearEstadoMascota.js";
+import formatearSexo from "../../helpers/formatearSexo.js";
+import formatearTamano from "../../helpers/formatearTamano.js";
 import "./MascotaCard.scss";
 
 // Componente que muestra la información de una mascota y sus acciones.
@@ -9,17 +12,6 @@ function MascotaCard({
     onEliminar,
     onActivar,
 }) {
-    // Convierte el tamaño de la mascota a un texto legible.
-    const formatearTamano = (tamano) => {
-        const tamanos = {
-            pequeno: "Pequeño",
-            mediano: "Mediano",
-            grande: "Grande",
-        };
-
-        return tamanos[tamano] || tamano;
-    };
-
     // Ruta de la ficha según el modo: administración o público.
     const rutaFicha =
         modo === "admin"
@@ -49,7 +41,7 @@ function MascotaCard({
                 </p>
 
                 <div className="mascota-card__detalles">
-                    <span>{mascota.sexo}</span>
+                    <span>{formatearSexo(mascota.sexo)}</span>
                     <span>{formatearTamano(mascota.tamano)}</span>
                 </div>
 
@@ -66,7 +58,8 @@ function MascotaCard({
             {modo === "admin" && (
                 <div className="mascota-card__datos-admin">
                     <p>
-                        <strong>Estado:</strong> {mascota.estado}
+                        <strong>Estado:</strong>{" "}
+                        {formatearEstadoMascota(mascota.estado)}
                     </p>
 
                     <p>

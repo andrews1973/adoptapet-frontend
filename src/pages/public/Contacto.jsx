@@ -141,7 +141,7 @@ function Contacto() {
     };
 
     return (
-        <main className="contacto">
+        <div className="contacto">
 
             {/* Encabezado. */}
             <header className="contacto__cabecera">
@@ -450,7 +450,7 @@ function Contacto() {
                 </div>
             </section>
 
-        </main>
+        </div>
     );
 }
 

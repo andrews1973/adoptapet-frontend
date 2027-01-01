@@ -7,6 +7,11 @@ import {
     obtenerMisSolicitudes,
     cancelarSolicitud
 } from "../../servicios/solicitudAdopcion.service.js";
+import Modal from "../../components/common/Modal.jsx";
+import Toast from "../../components/common/Toast.jsx";
+import formatearEstadoSolicitud from "../../helpers/formatearEstadoSolicitud.js";
+import formatearFecha from "../../helpers/formatearFecha.js";
+import obtenerMensajeError from "../../helpers/obtenerMensajeError.js";
 
 import "./MisSolicitudes.scss";
 
@@ -14,7 +19,13 @@ function MisSolicitudes() {
     const [solicitudes, setSolicitudes] = useState([]);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState("");
-    const [cancelandoId, setCancelandoId] = useState(null);
+
+    // Solicitud seleccionada para cancelar y estado de la confirmación.
+    const [solicitudACancelar, setSolicitudACancelar] = useState(null);
+    const [cancelando, setCancelando] = useState(false);
+
+    // Estado de las notificaciones.
+    const [toast, setToast] = useState(null);
 
     // Obtener las solicitudes del usuario autenticado.
     useEffect(() => {
@@ -29,8 +40,10 @@ function MisSolicitudes() {
             } catch (error) {
                 console.error("Error al obtener solicitudes:", error);
                 setError(
-                    error.response?.data?.msg ||
-                    "No se pudieron cargar tus solicitudes."
+                    obtenerMensajeError(
+                        error,
+                        "No se pudieron cargar tus solicitudes."
+                    )
                 );
             } finally {
                 setCargando(false);
@@ -40,58 +53,50 @@ function MisSolicitudes() {
         cargarSolicitudes();
     }, []);
 
-    // Formatear la fecha de solicitud.
-    const formatearFecha = (fecha) => {
-        return new Date(fecha).toLocaleDateString("es-ES");
+    // Abrir el modal para confirmar la cancelación de una solicitud.
+    const handleSolicitarCancelacion = (solicitud) => {
+        setSolicitudACancelar(solicitud);
     };
 
-    // Formatear el estado de la solicitud.
-    const formatearEstado = (estado) => {
-        const estados = {
-            pendiente: "Pendiente",
-            aceptada: "Aceptada",
-            rechazada: "Rechazada",
-            cancelada: "Cancelada",
-        };
-
-        return estados[estado] || estado;
-    };
-
-    // Cancelar una solicitud pendiente.
-    const handleCancelar = async (solicitud) => {
-        const confirmar = window.confirm(
-            `¿Quieres cancelar tu solicitud para ${solicitud.mascota.nombre}?`
-        );
-
-        if (!confirmar) return;
+    // Cancelar la solicitud confirmada en el modal.
+    const handleConfirmarCancelacion = async () => {
+        if (!solicitudACancelar) return;
 
         try {
-            setCancelandoId(solicitud.id);
+            setCancelando(true);
             setError("");
 
-            await cancelarSolicitud(solicitud.id);
+            await cancelarSolicitud(solicitudACancelar.id);
 
             setSolicitudes((solicitudesActuales) =>
                 solicitudesActuales.map((item) =>
-                    item.id === solicitud.id
+                    item.id === solicitudACancelar.id
                         ? { ...item, estado: "cancelada" }
                         : item
                 )
             );
 
+            setToast({
+                mensaje: "Solicitud cancelada correctamente.",
+                tipo: "exito"
+            });
+
         } catch (error) {
             console.error("Error cancelando la solicitud:", error);
             setError(
-                error.response?.data?.msg ||
-                "No se ha podido cancelar la solicitud."
+                obtenerMensajeError(
+                    error,
+                    "No se ha podido cancelar la solicitud."
+                )
             );
         } finally {
-            setCancelandoId(null);
+            setCancelando(false);
+            setSolicitudACancelar(null);
         }
     };
 
     return (
-        <main className="mis-solicitudes">
+        <div className="mis-solicitudes">
             <h1>Mis solicitudes de adopción</h1>
 
             {cargando ? (
@@ -136,7 +141,7 @@ function MisSolicitudes() {
                                     <p>
                                         <strong>Estado:</strong>{" "}
                                         <span className={`mis-solicitudes__estado mis-solicitudes__estado--${solicitud.estado}`}>
-                                            {formatearEstado(solicitud.estado)}
+                                            {formatearEstadoSolicitud(solicitud.estado)}
                                         </span>
                                     </p>
 
@@ -156,12 +161,11 @@ function MisSolicitudes() {
                                         <button
                                             type="button"
                                             className="mis-solicitudes__boton-cancelar"
-                                            onClick={() => handleCancelar(solicitud)}
-                                            disabled={cancelandoId !== null}
+                                            onClick={() =>
+                                                handleSolicitarCancelacion(solicitud)
+                                            }
                                         >
-                                            {cancelandoId === solicitud.id
-                                                ? "Cancelando..."
-                                                : "Cancelar solicitud"}
+                                            Cancelar solicitud
                                         </button>
                                     )}
                                 </div>
@@ -179,7 +183,27 @@ function MisSolicitudes() {
                     </section>
                 </>
             )}
-        </main>
+
+            {/* Modal de confirmación para cancelar la solicitud. */}
+            {solicitudACancelar && (
+                <Modal
+                    titulo="Cancelar solicitud"
+                    mensaje={`¿Quieres cancelar tu solicitud para ${solicitudACancelar.mascota.nombre}?`}
+                    onConfirmar={handleConfirmarCancelacion}
+                    onCancelar={() => setSolicitudACancelar(null)}
+                    cargando={cancelando}
+                />
+            )}
+
+            {/* Notificación de cancelación. */}
+            {toast && (
+                <Toast
+                    mensaje={toast.mensaje}
+                    tipo={toast.tipo}
+                    onCerrar={() => setToast(null)}
+                />
+            )}
+        </div>
     );
 }
 

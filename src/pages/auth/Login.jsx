@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 
 import useForm from "../../hooks/useForm.js";
+import obtenerMensajeError from "../../helpers/obtenerMensajeError.js";
 import {
     iniciarSesionFirebase,
     iniciarSesionGoogleFirebase,
@@ -89,7 +90,9 @@ const Login = () => {
             } else if (error.code === "auth/too-many-requests") {
                 setError("Demasiados intentos. Inténtalo más tarde");
             } else {
-                setError("No se ha podido iniciar sesión");
+                setError(
+                    obtenerMensajeError(error, "No se ha podido iniciar sesión")
+                );
             }
 
         } finally {
@@ -161,8 +164,10 @@ const Login = () => {
                 setError("El navegador ha bloqueado la ventana de Google");
             } else {
                 setError(
-                    error.response?.data?.msg ||
-                    "No se ha podido iniciar sesión con Google"
+                    obtenerMensajeError(
+                        error,
+                        "No se ha podido iniciar sesión con Google"
+                    )
                 );
             }
 
@@ -172,7 +177,7 @@ const Login = () => {
     };
 
     return (
-        <main className="login">
+        <div className="login">
 
             <section className="login__contenedor">
 
@@ -207,11 +212,15 @@ const Login = () => {
                     </div>
 
                     {error && (
-                        <p className="login__error">{error}</p>
+                        <p className="login__error" role="alert">
+                            {error}
+                        </p>
                     )}
 
                     {mensaje && (
-                        <p className="login__mensaje">{mensaje}</p>
+                        <p className="login__mensaje" role="status">
+                            {mensaje}
+                        </p>
                     )}
 
                     <button type="submit" disabled={cargando}>
@@ -221,7 +230,7 @@ const Login = () => {
                 </form>
 
                 <div className="login__separador">
-                    <span>O acccede con <strong>Google</strong></span>
+                    <span>O accede con <strong>Google</strong></span>
                 </div>
 
                 <button
@@ -262,7 +271,7 @@ const Login = () => {
 
             </section>
 
-        </main>
+        </div>
     );
 };
 

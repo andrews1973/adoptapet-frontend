@@ -1,72 +1,129 @@
+
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 
+// Servicios para consultar las solicitudes y actualizar su estado.
 import {
     obtenerSolicitudesAdmin,
     actualizarEstadoSolicitud
 } from "../../servicios/solicitudAdopcion.service.js";
 
+// Componentes reutilizables para confirmaciones y notificaciones.
+import Modal from "../../components/common/Modal.jsx";
+import Toast from "../../components/common/Toast.jsx";
+
+// Funciones auxiliares para mostrar estados, fechas y errores.
+import formatearEstadoSolicitud from "../../helpers/formatearEstadoSolicitud.js";
+import formatearFecha from "../../helpers/formatearFecha.js";
+import obtenerMensajeError from "../../helpers/obtenerMensajeError.js";
+
 import "./SolicitudesAdmin.scss";
 
 function SolicitudesAdmin() {
 
+    // Almacena las solicitudes obtenidas del backend.
     const [solicitudes, setSolicitudes] = useState([]);
+
+    // Controla la carga inicial y las recargas del listado.
     const [cargando, setCargando] = useState(true);
+
+    // Guarda el mensaje de error si falla la consulta.
     const [error, setError] = useState("");
-    const [actualizando, setActualizando] = useState(null);
 
-    // Obtener todas las solicitudes.
-    const cargarSolicitudes = async () => {
-        try {
-            setCargando(true);
-            setError("");
+    // Cambia su valor para volver a ejecutar el useEffect.
+    const [recargar, setRecargar] = useState(0);
 
-            const respuesta = await obtenerSolicitudesAdmin();
+    // Guarda la solicitud y el estado que se quieren confirmar.
+    const [confirmacion, setConfirmacion] = useState(null);
 
-            setSolicitudes(respuesta.solicitudes);
-        } catch (error) {
-            console.error("Error al obtener solicitudes:", error);
-            setError(
-                error.response?.data?.msg ||
-                "No se pudieron cargar las solicitudes."
-            );
-        } finally {
-            setCargando(false);
-        }
+    // Indica si se está procesando la aceptación o el rechazo.
+    const [procesando, setProcesando] = useState(false);
+
+    // Almacena los datos de la notificación que se mostrará.
+    const [toast, setToast] = useState(null);
+
+    // Obtener todas las solicitudes de adopción desde el backend.
+    useEffect(() => {
+        const cargarSolicitudes = async () => {
+            try {
+                setCargando(true);
+                setError("");
+
+                const respuesta = await obtenerSolicitudesAdmin();
+
+                setSolicitudes(respuesta.solicitudes);
+            } catch (error) {
+                console.error("Error al obtener solicitudes:", error);
+
+                setError(
+                    obtenerMensajeError(
+                        error,
+                        "No se pudieron cargar las solicitudes."
+                    )
+                );
+            } finally {
+                // Se ejecuta tanto si la consulta funciona como si falla.
+                setCargando(false);
+            }
+        };
+
+        cargarSolicitudes();
+
+    // La consulta se repite cuando cambia el valor de recargar.
+    }, [recargar]);
+
+    // Abrir el modal con la solicitud y el nuevo estado deseado.
+    const handleSolicitarCambioEstado = (solicitud, estado) => {
+        setConfirmacion({ solicitud, estado });
     };
 
-    useEffect(() => {
-        cargarSolicitudes();
-    }, []);
+    // Ejecutar el cambio de estado después de confirmar en el modal.
+    const handleConfirmarCambioEstado = async () => {
+        if (!confirmacion) return;
 
-    // Aceptar o rechazar una solicitud.
-    const handleActualizarEstado = async (id, estado) => {
+        // Recuperamos la solicitud y el estado que queremos establecer.
+        const { solicitud, estado } = confirmacion;
+
         try {
-            setActualizando(id);
-            setError("");
+            setProcesando(true);
 
-            await actualizarEstadoSolicitud(id, estado);
+            // Enviar al backend el nuevo estado de la solicitud.
+            await actualizarEstadoSolicitud(solicitud.id, estado);
 
-            // Actualizamos la lista después de cambiar el estado.
-            await cargarSolicitudes();
+            // Cerrar el modal después de actualizar correctamente.
+            setConfirmacion(null);
+
+            // Mostrar una notificación según el resultado.
+            setToast({
+                mensaje: estado === "aceptada"
+                    ? "La solicitud se ha aceptado correctamente."
+                    : "La solicitud se ha rechazado correctamente.",
+                tipo: "exito"
+            });
+
+            // Incrementar el contador para volver a cargar el listado.
+            setRecargar((valor) => valor + 1);
 
         } catch (error) {
             console.error("Error al actualizar solicitud:", error);
-            setError(
-                error.response?.data?.msg ||
-                "No se pudo actualizar la solicitud."
-            );
+
+            // Mostrar el error en una notificación.
+            setToast({
+                mensaje: obtenerMensajeError(
+                    error,
+                    "No se pudo actualizar la solicitud."
+                ),
+                tipo: "error"
+            });
+
         } finally {
-            setActualizando(null);
+            // Finalizar el estado de procesamiento.
+            setProcesando(false);
         }
     };
 
-    // Formatear la fecha de solicitud.
-    const formatearFecha = (fecha) => {
-        return new Date(fecha).toLocaleDateString("es-ES");
-    };
-
-    // Mostrar primero las solicitudes pendientes.
+    // Crear una copia y colocar primero las solicitudes pendientes.
+    // sort() modifica el array original. Al crear una copia con el operador spread (...), ordenamos los datos sin modificar directamente el estado de React
     const solicitudesOrdenadas = [...solicitudes].sort(
         (a, b) =>
             Number(b.estado === "pendiente") -
@@ -75,8 +132,9 @@ function SolicitudesAdmin() {
 
     return (
         <section className="solicitudes-admin">
-            <h2>Solicitudes de adopción</h2>
+            <h1>Solicitudes de adopción</h1>
 
+            {/* Mostrar el contenido según el estado de la consulta. */}
             {cargando ? (
                 <p>Cargando solicitudes...</p>
             ) : error ? (
@@ -84,6 +142,7 @@ function SolicitudesAdmin() {
             ) : solicitudes.length === 0 ? (
                 <p>No hay solicitudes de adopción.</p>
             ) : (
+                // Recorrer las solicitudes y crear una tarjeta para cada una.
                 <div className="solicitudes-admin__lista">
                     {solicitudesOrdenadas.map((solicitud) => (
                         <article
@@ -91,6 +150,7 @@ function SolicitudesAdmin() {
                             className="solicitudes-admin__tarjeta"
                         >
                             <div>
+                                {/* Información de la mascota solicitada. */}
                                 <div>
                                     <h3>{solicitud.mascota.nombre}</h3>
 
@@ -102,6 +162,7 @@ function SolicitudesAdmin() {
                                     </Link>
                                 </div>
 
+                                {/* Datos de contacto del solicitante. */}
                                 <p>
                                     <strong>Solicitante:</strong>{" "}
                                     {solicitud.usuario.nombre}{" "}
@@ -126,6 +187,7 @@ function SolicitudesAdmin() {
                                     )}
                                 </p>
 
+                                {/* Información de la solicitud. */}
                                 <p>
                                     <strong>Fecha:</strong>{" "}
                                     {formatearFecha(solicitud.fechaSolicitud)}
@@ -138,40 +200,35 @@ function SolicitudesAdmin() {
 
                                 <p>
                                     <strong>Estado:</strong>{" "}
-                                    {solicitud.estado}
+                                    {formatearEstadoSolicitud(solicitud.estado)}
                                 </p>
                             </div>
 
+                            {/* Solo se puede aceptar o rechazar una solicitud pendiente. */}
                             {solicitud.estado === "pendiente" && (
                                 <div className="solicitudes-admin__acciones">
                                     <button
                                         type="button"
-                                        disabled={actualizando !== null}
                                         onClick={() =>
-                                            handleActualizarEstado(
-                                                solicitud.id,
+                                            handleSolicitarCambioEstado(
+                                                solicitud,
                                                 "aceptada"
                                             )
                                         }
                                     >
-                                        {actualizando === solicitud.id
-                                            ? "Actualizando..."
-                                            : "Aceptar"}
+                                        Aceptar
                                     </button>
 
                                     <button
                                         type="button"
-                                        disabled={actualizando !== null}
                                         onClick={() =>
-                                            handleActualizarEstado(
-                                                solicitud.id,
+                                            handleSolicitarCambioEstado(
+                                                solicitud,
                                                 "rechazada"
                                             )
                                         }
                                     >
-                                        {actualizando === solicitud.id
-                                            ? "Actualizando..."
-                                            : "Rechazar"}
+                                        Rechazar
                                     </button>
                                 </div>
                             )}
@@ -179,8 +236,37 @@ function SolicitudesAdmin() {
                     ))}
                 </div>
             )}
+
+            {/* Modal de confirmación para aceptar o rechazar. */}
+            {confirmacion && (
+                <Modal
+                    titulo={
+                        confirmacion.estado === "aceptada"
+                            ? "Aceptar solicitud"
+                            : "Rechazar solicitud"
+                    }
+                    mensaje={
+                        confirmacion.estado === "aceptada"
+                            ? `¿Quieres aceptar la solicitud de ${confirmacion.solicitud.usuario.nombre} ${confirmacion.solicitud.usuario.apellidos} para adoptar a ${confirmacion.solicitud.mascota.nombre}?`
+                            : `¿Quieres rechazar la solicitud de ${confirmacion.solicitud.usuario.nombre} ${confirmacion.solicitud.usuario.apellidos} para adoptar a ${confirmacion.solicitud.mascota.nombre}?`
+                    }
+                    onConfirmar={handleConfirmarCambioEstado}
+                    onCancelar={() => setConfirmacion(null)}
+                    cargando={procesando}
+                />
+            )}
+
+            {/* Notificación del cambio de estado. */}
+            {toast && (
+                <Toast
+                    mensaje={toast.mensaje}
+                    tipo={toast.tipo}
+                    onCerrar={() => setToast(null)}
+                />
+            )}
         </section>
     );
 }
 
 export default SolicitudesAdmin;
+

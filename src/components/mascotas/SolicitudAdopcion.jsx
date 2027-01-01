@@ -6,6 +6,7 @@ import {
     obtenerMisSolicitudes,
     cancelarSolicitud
 } from "../../servicios/solicitudAdopcion.service.js";
+import obtenerMensajeError from "../../helpers/obtenerMensajeError.js";
 import Modal from "../common/Modal.jsx";
 import Toast from "../common/Toast.jsx";
 
@@ -51,7 +52,10 @@ function SolicitudAdopcion({ mascota }) {
             } catch (error) {
                 console.error("Error al comprobar solicitud:", error);
                 setErrorSolicitud(
-                    "No se pudo comprobar si ya tienes una solicitud pendiente."
+                    obtenerMensajeError(
+                        error,
+                        "No se pudo comprobar si ya tienes una solicitud pendiente."
+                    )
                 );
             } finally {
                 setComprobandoSolicitud(false);
@@ -75,8 +79,9 @@ function SolicitudAdopcion({ mascota }) {
             setMensaje("");
 
         } catch (error) {
+            console.error("Error al enviar la solicitud:", error);
             setErrorSolicitud(
-                error.response?.data?.msg || "Error al enviar la solicitud"
+                obtenerMensajeError(error, "Error al enviar la solicitud")
             );
         } finally {
             setEnviando(false);
@@ -101,8 +106,9 @@ function SolicitudAdopcion({ mascota }) {
             });
 
         } catch (error) {
+            console.error("Error al cancelar la solicitud:", error);
             setErrorSolicitud(
-                error.response?.data?.msg || "No se pudo cancelar la solicitud."
+                obtenerMensajeError(error, "No se pudo cancelar la solicitud.")
             );
         } finally {
             setCancelando(false);
@@ -125,7 +131,7 @@ function SolicitudAdopcion({ mascota }) {
                 ) : solicitudPendiente ? (
                     <>
                         <p className="detalle-mascota__exito">
-                            Tu solicitud de adopcion de <strong>{mascota.nombre.toUpperCase()}</strong> se ha enviado correctamente. ¡Gracias por tu interés en adoptar a esta mascota! 🐾
+                            Tu solicitud de adopción de <strong>{mascota.nombre.toUpperCase()}</strong> se ha enviado correctamente. ¡Gracias por tu interés en adoptar a esta mascota! 🐾
                         </p>
 
                         <p className="detalle-mascota__exito">
@@ -164,19 +170,13 @@ function SolicitudAdopcion({ mascota }) {
                             placeholder="Escribe un mensaje..."
                         />
 
-                        {errorSolicitud && (
-                            <p className="detalle-mascota__error">
-                                {errorSolicitud}
-                            </p>
-                        )}
-
                         <button type="submit" disabled={enviando}>
                             {enviando ? "Enviando..." : "Solicitar adopción"}
                         </button>
                     </form>
                 )}
 
-                {errorSolicitud && !comprobandoSolicitud && (
+                {errorSolicitud && (
                     <p className="detalle-mascota__error" role="alert">
                         {errorSolicitud}
                     </p>

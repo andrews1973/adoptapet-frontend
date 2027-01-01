@@ -1,8 +1,7 @@
-
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import useForm from "../../hooks/useForm.js";
 import "./FormularioMascota.scss";
-
+// formulario reutilizable para crear y editar mascotas
 // Valores iniciales del formulario.
 const formularioInicial = {
     nombre: "",
@@ -15,55 +14,61 @@ const formularioInicial = {
     microchip: "",
 };
 
+// Prepara los valores del formulario según sea una mascota nueva o existente.
+const obtenerValoresIniciales = (mascota) => {
+    // Si no recibimos una mascota, utilizamos los campos vacíos.
+    if (!mascota) {
+        return formularioInicial;
+    }
+
+    // Si estamos editando una mascota, cargamos los datos de la mascota.
+    return {
+        nombre: mascota.nombre ?? "",
+        especieId: String(mascota.especieId ?? ""),
+        raza: mascota.raza ?? "",
+        sexo: mascota.sexo ?? "",
+        tamano: mascota.tamano ?? "",
+        // El input date necesita el formato YYYY-MM-DD.
+        fechaNacimiento: mascota.fechaNacimiento
+            ? mascota.fechaNacimiento.split("T")[0]
+            : "",
+        descripcion: mascota.descripcion ?? "",
+        microchip: mascota.microchip ?? "",
+    };
+};
+
 function FormularioMascota({
     mascota = null,
     especies = [],
     onSubmit,
     cargando = false,
-    error = null,
+    error = "",
 }) {
-    const { valores, handleChange, setForm } = useForm(formularioInicial);
+    // Gestiona los valores y los cambios de los campos del formulario.
+    const { valores, handleChange } = useForm(obtenerValoresIniciales(mascota));
 
+    // Guarda el archivo seleccionado y la URL para mostrar su vista previa.
     const [imagen, setImagen] = useState(null);
-    const [vistaPrevia, setVistaPrevia] = useState(null);
+    const [vistaPrevia, setVistaPrevia] = useState(mascota?.imagenUrl ?? null);
 
-    // Si recibimos una mascota, cargamos sus datos para editarla.
-    // Si no, dejamos el formulario vacío.
+    // Esta referencia guarda la URL temporal que creamos para mostrar la imagen cuando estamos editando una mascota y queremos subir una imagen
+    // useRef es un Hook de React que permite guardar una referencia a un valor 
+    // y conservarla entre renderizados sin provocar un nuevo renderizado cuando cambia
+    // necesitamos conservar esa URL para poder recuperarla posteriormente, pero no necesitamos que React vuelva a renderizar el componente cuando la guardamos.
+    // se accede al valor guardado mediante .current (urlVistaPreviaRef.current)
+    const urlVistaPreviaRef = useRef(null);
+
+    // Libera la URL temporal cuando el componente se desmonta.
+    // URL.createObjectURL() y URL.revokeObjectURL() son funcionalidades propias del navegador no se importan ni son de REACT
     useEffect(() => {
-        if (mascota) {
-            setForm({
-                nombre: mascota.nombre ?? "",
-                especieId: String(mascota.especieId ?? ""),
-                raza: mascota.raza ?? "",
-                sexo: mascota.sexo ?? "",
-                tamano: mascota.tamano ?? "",
-                fechaNacimiento: mascota.fechaNacimiento
-                    ? mascota.fechaNacimiento.split("T")[0]
-                    : "",
-                descripcion: mascota.descripcion ?? "",
-                microchip: mascota.microchip ?? "",
-            });
+        return () => {
+            if (urlVistaPreviaRef.current) {
+                URL.revokeObjectURL(urlVistaPreviaRef.current);
+            }
+        };
+    }, []);
 
-            setVistaPrevia(mascota.imagenUrl ?? null);
-        } else {
-            setForm(formularioInicial);
-            setVistaPrevia(null);
-        }
-
-        setImagen(null);
-    }, [mascota]);
-
-    // Creamos una vista previa de la imagen seleccionada.
-    useEffect(() => {
-        if (!imagen) return;
-
-        const url = URL.createObjectURL(imagen);
-        setVistaPrevia(url);
-
-        return () => URL.revokeObjectURL(url);
-    }, [imagen]);
-
-    // Envía los datos del formulario al componente padre.
+    // Prepara los datos y los envía al componente padre.
     const handleSubmit = (e) => {
         e.preventDefault();
 
@@ -79,22 +84,36 @@ function FormularioMascota({
         onSubmit(datosMascota);
     };
 
-    // Guarda la imagen seleccionada.
+    // Guarda la imagen seleccionada y genera una vista previa.
     const handleImagenChange = (e) => {
         const archivo = e.target.files[0];
 
-        if (archivo) {
-            setImagen(archivo);
+        // Si no se selecciona ningún archivo, no hacemos nada.
+        if (!archivo) return;
+
+        // Libera la URL anterior si el usuario selecciona otra imagen.
+        
+        if (urlVistaPreviaRef.current) {
+            URL.revokeObjectURL(urlVistaPreviaRef.current); 
         }
+
+        // Crea una URL temporal para mostrar la imagen local.
+        const url = URL.createObjectURL(archivo);
+        urlVistaPreviaRef.current = url; // Guardamos la URL temporal.
+
+        setImagen(archivo);
+        setVistaPrevia(url);
     };
 
     return (
         <form className="formulario-mascota" onSubmit={handleSubmit}>
+
+            {/* Campo para introducir el nombre */}
             <div className="formulario-mascota__campo">
-                <label htmlFor="nombre">Nombre</label>
+                <label htmlFor="mascota-nombre">Nombre</label>
                 <input
                     type="text"
-                    id="nombre"
+                    id="mascota-nombre"
                     name="nombre"
                     value={valores.nombre}
                     onChange={handleChange}
@@ -102,10 +121,11 @@ function FormularioMascota({
                 />
             </div>
 
+            {/* Selector de especie con opciones dinámicas */}
             <div className="formulario-mascota__campo">
-                <label htmlFor="especieId">Especie</label>
+                <label htmlFor="mascota-especieId">Especie</label>
                 <select
-                    id="especieId"
+                    id="mascota-especieId"
                     name="especieId"
                     value={valores.especieId}
                     onChange={handleChange}
@@ -120,21 +140,23 @@ function FormularioMascota({
                 </select>
             </div>
 
+            {/* Campo para introducir la raza */}
             <div className="formulario-mascota__campo">
-                <label htmlFor="raza">Raza</label>
+                <label htmlFor="mascota-raza">Raza</label>
                 <input
                     type="text"
-                    id="raza"
+                    id="mascota-raza"
                     name="raza"
                     value={valores.raza}
                     onChange={handleChange}
                 />
             </div>
 
+            {/* Selector de sexo */}
             <div className="formulario-mascota__campo">
-                <label htmlFor="sexo">Sexo</label>
+                <label htmlFor="mascota-sexo">Sexo</label>
                 <select
-                    id="sexo"
+                    id="mascota-sexo"
                     name="sexo"
                     value={valores.sexo}
                     onChange={handleChange}
@@ -146,10 +168,11 @@ function FormularioMascota({
                 </select>
             </div>
 
+            {/* Selector de tamaño */}
             <div className="formulario-mascota__campo">
-                <label htmlFor="tamano">Tamaño</label>
+                <label htmlFor="mascota-tamano">Tamaño</label>
                 <select
-                    id="tamano"
+                    id="mascota-tamano"
                     name="tamano"
                     value={valores.tamano}
                     onChange={handleChange}
@@ -162,21 +185,25 @@ function FormularioMascota({
                 </select>
             </div>
 
+            {/* Campo para introducir la fecha de nacimiento */}
             <div className="formulario-mascota__campo">
-                <label htmlFor="fechaNacimiento">Fecha de nacimiento</label>
+                <label htmlFor="mascota-fechaNacimiento">
+                    Fecha de nacimiento
+                </label>
                 <input
                     type="date"
-                    id="fechaNacimiento"
+                    id="mascota-fechaNacimiento"
                     name="fechaNacimiento"
                     value={valores.fechaNacimiento}
                     onChange={handleChange}
                 />
             </div>
 
+            {/* Campo para describir la mascota */}
             <div className="formulario-mascota__campo">
-                <label htmlFor="descripcion">Descripción</label>
+                <label htmlFor="mascota-descripcion">Descripción</label>
                 <textarea
-                    id="descripcion"
+                    id="mascota-descripcion"
                     name="descripcion"
                     value={valores.descripcion}
                     onChange={handleChange}
@@ -184,28 +211,30 @@ function FormularioMascota({
                 />
             </div>
 
+            {/* Campo para introducir el número de microchip */}
             <div className="formulario-mascota__campo">
-                <label htmlFor="microchip">Microchip</label>
+                <label htmlFor="mascota-microchip">Microchip</label>
                 <input
                     type="text"
-                    id="microchip"
+                    id="mascota-microchip"
                     name="microchip"
                     value={valores.microchip}
                     onChange={handleChange}
                 />
             </div>
 
-            {/* Imagen de la mascota. */}
+            {/* Selección y vista previa de la imagen */}
             <div className="formulario-mascota__campo">
-                <label htmlFor="imagen">Imagen de la mascota</label>
+                <label htmlFor="mascota-imagen">Imagen de la mascota</label>
                 <input
                     type="file"
-                    id="imagen"
+                    id="mascota-imagen"
                     name="imagen"
                     accept="image/*"
                     onChange={handleImagenChange}
                 />
 
+                {/* Solo muestra la imagen cuando existe una vista previa */}
                 {vistaPrevia && (
                     <div className="formulario-mascota__vista-previa">
                         <img
@@ -216,10 +245,14 @@ function FormularioMascota({
                 )}
             </div>
 
+            {/* Muestra el error recibido desde el componente padre */}
             {error && (
-                <p className="formulario-mascota__error">{error}</p>
+                <p className="formulario-mascota__error" role="alert">
+                    {error}
+                </p>
             )}
 
+            {/* Deshabilita el botón mientras se guardan los datos */}
             <button type="submit" disabled={cargando}>
                 {cargando
                     ? "Guardando..."

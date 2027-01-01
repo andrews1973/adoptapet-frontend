@@ -9,6 +9,8 @@ import {
 } from "../servicios/auth.service.js";
 
 // Creamos el contexto de autenticación.
+// El contexto y el provider conviven en este archivo de forma intencionada.
+// eslint-disable-next-line react-refresh/only-export-components
 export const AuthContext = createContext();
 
 // Proveedor del contexto de autenticación.

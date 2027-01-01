@@ -2,6 +2,7 @@
 import { useState } from "react";
 import useForm from "../../hooks/useForm.js";
 import useAuth from "../../hooks/useAuth.js";
+import obtenerMensajeError from "../../helpers/obtenerMensajeError.js";
 import { registrarEnFirebase, registrarPerfil } from "../../servicios/auth.service.js";
 
 import "./Registro.scss";
@@ -87,8 +88,10 @@ const Registro = () => {
                 setError("La contraseña es demasiado débil");
             } else {
                 setError(
-                    error.response?.data?.msg ||
-                    "No se ha podido completar el registro"
+                    obtenerMensajeError(
+                        error,
+                        "No se ha podido completar el registro"
+                    )
                 );
             }
 
@@ -98,7 +101,7 @@ const Registro = () => {
     };
 
     return (
-        <main className="registro">
+        <div className="registro">
 
             <section className="registro__contenedor">
 
@@ -184,11 +187,15 @@ const Registro = () => {
                     </div>
 
                     {error && (
-                        <p className="registro__error">{error}</p>
+                        <p className="registro__error" role="alert">
+                            {error}
+                        </p>
                     )}
 
                     {mensaje && (
-                        <p className="registro__mensaje">{mensaje}</p>
+                        <p className="registro__mensaje" role="status">
+                            {mensaje}
+                        </p>
                     )}
 
                     <button type="submit" disabled={cargando}>
@@ -199,7 +206,7 @@ const Registro = () => {
 
             </section>
 
-        </main>
+        </div>
     );
 };
 

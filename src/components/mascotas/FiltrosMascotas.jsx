@@ -1,6 +1,7 @@
-
 import "./FiltrosMascotas.scss";
 
+// Componente reutilizable para filtrar mascotas.
+// Los valores y sus funciones de actualización llegan desde el componente padre.
 function FiltrosMascotas({
     especies,
     nombre,
@@ -22,29 +23,30 @@ function FiltrosMascotas({
     setEstado,
 }) {
     return (
+        // La clase cambia según el modo público o administrativo.
         <div className={`filtros-mascotas filtros-mascotas--${modo}`}>
 
-            {/* Filtro por nombre */}
+            {/* Filtro por nombre, htmlFor, equivale a for en HTML */}
             <div className="filtros-mascotas__campo">
-                <label htmlFor="buscar-mascota">
+                <label htmlFor="filtro-buscar-mascota">
                     Buscar mascota por nombre:
                 </label>
 
                 <input
                     type="search"
-                    id="buscar-mascota"
+                    id="filtro-buscar-mascota"
                     placeholder="Escribe el nombre de una mascota..."
                     value={nombre}
                     onChange={(e) => setNombre(e.target.value)}
                 />
             </div>
 
-            {/* Filtro por especie */}
+            {/* Filtro por especie: las opciones se generan dinámicamente */}
             <div className="filtros-mascotas__campo">
-                <label htmlFor="especie">Especie:</label>
+                <label htmlFor="filtro-especie">Especie:</label>
 
                 <select
-                    id="especie"
+                    id="filtro-especie"
                     value={especieId}
                     onChange={(e) => setEspecieId(e.target.value)}
                 >
@@ -60,10 +62,10 @@ function FiltrosMascotas({
 
             {/* Filtro por sexo */}
             <div className="filtros-mascotas__campo">
-                <label htmlFor="sexo">Sexo:</label>
+                <label htmlFor="filtro-sexo">Sexo:</label>
 
                 <select
-                    id="sexo"
+                    id="filtro-sexo"
                     value={sexo}
                     onChange={(e) => setSexo(e.target.value)}
                 >
@@ -75,10 +77,10 @@ function FiltrosMascotas({
 
             {/* Filtro por tamaño */}
             <div className="filtros-mascotas__campo">
-                <label htmlFor="tamano">Tamaño:</label>
+                <label htmlFor="filtro-tamano">Tamaño:</label>
 
                 <select
-                    id="tamano"
+                    id="filtro-tamano"
                     value={tamano}
                     onChange={(e) => setTamano(e.target.value)}
                 >
@@ -91,11 +93,11 @@ function FiltrosMascotas({
 
             {/* Filtro por edad mínima */}
             <div className="filtros-mascotas__campo">
-                <label htmlFor="edadMin">Edad mínima:</label>
+                <label htmlFor="filtro-edadMin">Edad mínima:</label>
 
                 <input
                     type="number"
-                    id="edadMin"
+                    id="filtro-edadMin"
                     min="0"
                     value={edadMin}
                     onChange={(e) => setEdadMin(e.target.value)}
@@ -105,11 +107,11 @@ function FiltrosMascotas({
 
             {/* Filtro por edad máxima */}
             <div className="filtros-mascotas__campo">
-                <label htmlFor="edadMax">Edad máxima:</label>
+                <label htmlFor="filtro-edadMax">Edad máxima:</label>
 
                 <input
                     type="number"
-                    id="edadMax"
+                    id="filtro-edadMax"
                     min="0"
                     value={edadMax}
                     onChange={(e) => setEdadMax(e.target.value)}
@@ -119,10 +121,10 @@ function FiltrosMascotas({
 
             {/* Filtro por microchip */}
             <div className="filtros-mascotas__campo">
-                <label htmlFor="microchip">Microchip:</label>
+                <label htmlFor="filtro-microchip">Microchip:</label>
 
                 <select
-                    id="microchip"
+                    id="filtro-microchip"
                     value={microchip}
                     onChange={(e) => setMicrochip(e.target.value)}
                 >
@@ -132,13 +134,13 @@ function FiltrosMascotas({
                 </select>
             </div>
 
-            {/* Filtro por estado: exclusivo de administración */}
+            {/* Filtro por estado: solo aparece en administración */}
             {modo === "admin" && (
                 <div className="filtros-mascotas__campo">
-                    <label htmlFor="estado">Estado:</label>
+                    <label htmlFor="filtro-estado">Estado:</label>
 
                     <select
-                        id="estado"
+                        id="filtro-estado"
                         value={estado}
                         onChange={(e) => setEstado(e.target.value)}
                     >
@@ -155,5 +157,3 @@ function FiltrosMascotas({
 }
 
 export default FiltrosMascotas;
-
-

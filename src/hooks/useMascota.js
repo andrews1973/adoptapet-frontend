@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getMascotaById } from "../servicios/mascota.service.js";
+import obtenerMensajeError from "../helpers/obtenerMensajeError.js";
 
 // Hook personalizado para obtener una mascota del backend mediante su ID.
 const useMascota = (id) => {
@@ -11,7 +12,7 @@ const useMascota = (id) => {
     const [cargando, setCargando] = useState(true);
 
     // Almacena un mensaje si ocurre algún error durante la petición.
-    const [error, setError] = useState(null);
+    const [error, setError] = useState("");
 
     // Ejecutamos el efecto cuando se monta el componente o cambia el ID.
     useEffect(() => {
@@ -21,7 +22,7 @@ const useMascota = (id) => {
             try {
                 // Activamos el indicador de carga y limpiamos errores anteriores.
                 setCargando(true);
-                setError(null);
+                setError("");
 
                 // Solicitamos al backend la mascota correspondiente al ID.
                 const data = await getMascotaById(id);
@@ -34,7 +35,12 @@ const useMascota = (id) => {
                 console.error("Error cargando la mascota:", error);
 
                 // Guardamos un mensaje para mostrarlo en la interfaz.
-                setError("No se ha podido cargar la información de la mascota.");
+                setError(
+                    obtenerMensajeError(
+                        error,
+                        "No se ha podido cargar la información de la mascota."
+                    )
+                );
 
             } finally {
                 // Desactivamos la carga tanto si la petición funciona como si falla.
@@ -48,7 +54,7 @@ const useMascota = (id) => {
     }, [id]); // Se vuelve a ejecutar cuando cambia el identificador de la mascota.
 
     // Devolvemos un objeto con los estados que necesita el componente.
-    // El hook no devuelve JSX ni se encarga de dibujar la interfaz.
+    // (un hook no devuelve JSX ni se encarga de dibujar la interfaz).
     return {
         mascota,
         cargando,

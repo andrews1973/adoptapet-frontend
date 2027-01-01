@@ -1,25 +1,33 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import "./Toast.scss";
 
 // Componente reutilizable para mostrar mensajes temporales.
-// 
+//
 function Toast({
     mensaje,
     tipo = "exito", // Tipo de mensaje por defecto para el css principalmente y accesibilidad.
     onCerrar, // Función que se ejecuta al cerrar el Toast
-    duracion = 5000 // Tiempo visible en milisegundos (4 segundos).
+    duracion = 4000 // Tiempo visible en milisegundos (4 segundos).
 }) {
 
-    // Ejecuta un temporizador para cerrar automáticamente el mensaje a los 5s.
+    // Guardamos la referencia para no reiniciar el temporizador
+    // si el componente padre se vuelve a renderizar.
+    const onCerrarRef = useRef(onCerrar);
+
+    useEffect(() => {
+        onCerrarRef.current = onCerrar;
+    });
+
+    // Ejecuta un temporizador para cerrar automáticamente el mensaje a los 4s.
     useEffect(() => {
         const temporizador = setTimeout(() => {
-            onCerrar();
+            onCerrarRef.current();
         }, duracion);
 
         // Limpia el temporizador si el componente se desmonta
-        // o cambian las dependencias del efecto.
+        // o cambian el mensaje o la duración.
         return () => clearTimeout(temporizador);
-    }, [mensaje, duracion, onCerrar]); // ejecuta el temporizador cuando aparece el componente o cambian sus dependencias.
+    }, [mensaje, duracion]);
 
     return (
         <div

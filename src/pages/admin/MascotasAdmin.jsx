@@ -1,5 +1,6 @@
 
 import { useEffect, useRef, useState } from "react";
+
 import {
     getMascotasAdmin,
     actualizarMascota,
@@ -7,6 +8,7 @@ import {
     eliminarMascota
 } from "../../servicios/mascota.service.js";
 import { getEspecies } from "../../servicios/especie.service.js";
+import obtenerMensajeError from "../../helpers/obtenerMensajeError.js";
 import GridMascotas from "../../components/mascotas/GridMascotas.jsx";
 import Paginacion from "../../components/common/Paginacion.jsx";
 import FormularioMascota from "../../components/mascotas/FormularioMascota.jsx";
@@ -16,14 +18,14 @@ import Modal from "../../components/common/Modal.jsx";
 import Toast from "../../components/common/Toast.jsx";
 
 import "./MascotasAdmin.scss";
-
+// también coordina las operaciones CRUD (crear, consultar, actualizar y dar de baja/alta),
 function MascotasAdmin() {
-    // Estado del listado.
+    // Estados del listado de mascotas.
     const [mascotas, setMascotas] = useState([]);
     const [cargando, setCargando] = useState(true);
-    const [error, setError] = useState(null);
+    const [error, setError] = useState("");
 
-    // Valores de los filtros.
+    // Estados de los campos de búsqueda.
     const [nombre, setNombre] = useState("");
     const [especieId, setEspecieId] = useState("");
     const [sexo, setSexo] = useState("");
@@ -33,31 +35,31 @@ function MascotasAdmin() {
     const [microchip, setMicrochip] = useState("");
     const [estado, setEstado] = useState("");
 
-    // Comprobar que el rango de edades sea válido.
+    // Comprueba que la edad máxima no sea inferior a la mínima.
     const rangoEdadInvalido =
         edadMin !== "" &&
         edadMax !== "" &&
         Number(edadMax) < Number(edadMin);
 
-    // Filtros aplicados al backend.
+    // Filtros que se enviarán al backend.
     const [filtrosAplicados, setFiltrosAplicados] = useState({});
 
-    // Estado de la paginación.
+    // Estados de la paginación.
     const [pagina, setPagina] = useState(1);
     const [totalPaginas, setTotalPaginas] = useState(1);
     const [total, setTotal] = useState(0);
 
-    // Estado de creación y edición.
+    // Estados de creación y edición de mascotas.
     const [mascotaEditar, setMascotaEditar] = useState(null);
     const [mostrarFormularioCrear, setMostrarFormularioCrear] = useState(false);
     const [especies, setEspecies] = useState([]);
     const [cargandoFormulario, setCargandoFormulario] = useState(false);
-    const [errorFormulario, setErrorFormulario] = useState(null);
+    const [errorFormulario, setErrorFormulario] = useState("");
 
-    // Referencia al formulario de edición.
+    // Referencia al formulario de edición para desplazar la pantalla.
     const formularioEditarRef = useRef(null);
 
-    // Desplazar la pantalla hasta el formulario cuando se selecciona una mascota.
+    // Desplaza la pantalla hasta el formulario cuando se selecciona una mascota.
     useEffect(() => {
         if (mascotaEditar && formularioEditarRef.current) {
             formularioEditarRef.current.scrollIntoView({
@@ -67,17 +69,17 @@ function MascotasAdmin() {
         }
     }, [mascotaEditar]);
 
-    // Permite volver a cargar el listado.
+    // Permite volver a cargar el listado cuando cambia su valor.
     const [recargar, setRecargar] = useState(0);
 
-    // Estado del modal de confirmación.
+    // Estados del modal de confirmación.
     const [modal, setModal] = useState(null);
     const [cargandoModal, setCargandoModal] = useState(false);
 
     // Estado de las notificaciones.
     const [toast, setToast] = useState(null);
 
-    // Obtener las especies para los filtros y el formulario.
+    // Carga las especies para los filtros y el formulario.
     useEffect(() => {
         const cargarEspecies = async () => {
             try {
@@ -86,8 +88,10 @@ function MascotasAdmin() {
             } catch (error) {
                 console.error("Error cargando especies:", error);
                 setErrorFormulario(
-                    error.response?.data?.msg ||
-                    "No se han podido cargar las especies."
+                    obtenerMensajeError(
+                        error,
+                        "No se han podido cargar las especies."
+                    )
                 );
             }
         };
@@ -95,12 +99,12 @@ function MascotasAdmin() {
         cargarEspecies();
     }, []);
 
-    // Obtener mascotas del backend.
+    // Carga las mascotas cuando cambian los filtros, la página o recargar.
     useEffect(() => {
         const cargarMascotas = async () => {
             try {
                 setCargando(true);
-                setError(null);
+                setError("");
 
                 const data = await getMascotasAdmin(
                     filtrosAplicados,
@@ -114,8 +118,10 @@ function MascotasAdmin() {
             } catch (error) {
                 console.error("Error cargando mascotas:", error);
                 setError(
-                    error.response?.data?.msg ||
-                    "No se han podido cargar las mascotas."
+                    obtenerMensajeError(
+                        error,
+                        "No se han podido cargar las mascotas."
+                    )
                 );
             } finally {
                 setCargando(false);
@@ -125,12 +131,13 @@ function MascotasAdmin() {
         cargarMascotas();
     }, [pagina, filtrosAplicados, recargar]);
 
-    // Aplicar los filtros.
+    // Aplica los filtros cuando el usuario pulsa Buscar.
     const handleBuscar = (e) => {
         e.preventDefault();
 
         if (rangoEdadInvalido) return;
 
+        // Construye el objeto con los filtros seleccionados.
         const filtros = {};
 
         if (nombre.trim()) {
@@ -165,11 +172,12 @@ function MascotasAdmin() {
             filtros.estado = estado;
         }
 
+        // Reinicia la página y aplica los nuevos filtros.
         setPagina(1);
         setFiltrosAplicados(filtros);
     };
 
-    // Limpiar todos los filtros.
+    // Limpia los campos y recupera todas las mascotas.
     const handleLimpiar = () => {
         setNombre("");
         setEspecieId("");
@@ -184,37 +192,37 @@ function MascotasAdmin() {
         setFiltrosAplicados({});
     };
 
-    // Mostrar el formulario de creación.
+    // Muestra el formulario para crear una mascota.
     const handleMostrarCrear = () => {
         setMascotaEditar(null);
         setMostrarFormularioCrear(true);
-        setErrorFormulario(null);
+        setErrorFormulario("");
     };
 
-    // Seleccionar una mascota para editar.
+    // Selecciona una mascota y muestra su formulario de edición.
     const handleEditar = (mascota) => {
         setMostrarFormularioCrear(false);
         setMascotaEditar(mascota);
-        setErrorFormulario(null);
+        setErrorFormulario("");
     };
 
-    // Cancelar la creación.
+    // Cancela la creación y oculta el formulario.
     const handleCancelarCrear = () => {
         setMostrarFormularioCrear(false);
-        setErrorFormulario(null);
+        setErrorFormulario("");
     };
 
-    // Cancelar la edición.
+    // Cancela la edición y oculta el formulario.
     const handleCancelarEdicion = () => {
         setMascotaEditar(null);
-        setErrorFormulario(null);
+        setErrorFormulario("");
     };
 
-    // Crear una nueva mascota.
+    // Crea una nueva mascota.
     const handleCrear = async (datosMascota) => {
         try {
             setCargandoFormulario(true);
-            setErrorFormulario(null);
+            setErrorFormulario("");
 
             await crearMascota(datosMascota);
 
@@ -225,7 +233,7 @@ function MascotasAdmin() {
 
             setMostrarFormularioCrear(false);
 
-            // Restablecer los filtros después de crear.
+            // Restablece los filtros después de crear.
             handleLimpiar();
 
             setRecargar((valor) => valor + 1);
@@ -233,19 +241,21 @@ function MascotasAdmin() {
         } catch (error) {
             console.error("Error creando mascota:", error);
             setErrorFormulario(
-                error.response?.data?.msg ||
-                "No se ha podido crear la mascota."
+                obtenerMensajeError(
+                    error,
+                    "No se ha podido crear la mascota."
+                )
             );
         } finally {
             setCargandoFormulario(false);
         }
     };
 
-    // Guardar los cambios de la mascota.
+    // Actualiza los datos de una mascota.
     const handleActualizar = async (datosMascota) => {
         try {
             setCargandoFormulario(true);
-            setErrorFormulario(null);
+            setErrorFormulario("");
 
             await actualizarMascota(mascotaEditar.id, datosMascota);
 
@@ -260,25 +270,27 @@ function MascotasAdmin() {
         } catch (error) {
             console.error("Error actualizando mascota:", error);
             setErrorFormulario(
-                error.response?.data?.msg ||
-                "No se han podido guardar los cambios."
+                obtenerMensajeError(
+                    error,
+                    "No se han podido guardar los cambios."
+                )
             );
         } finally {
             setCargandoFormulario(false);
         }
     };
 
-    // Abrir el modal para dar de baja una mascota.
+    // Abre el modal para dar de baja una mascota.
     const handleEliminar = (mascota) => {
         setModal({ mascota, accion: "baja" });
     };
 
-    // Abrir el modal para dar de alta una mascota.
+    // Abre el modal para dar de alta una mascota.
     const handleActivar = (mascota) => {
         setModal({ mascota, accion: "alta" });
     };
 
-    // Confirmar la acción del modal.
+    // Ejecuta la acción confirmada en el modal.
     const handleConfirmarModal = async () => {
         if (!modal) return;
 
@@ -286,7 +298,7 @@ function MascotasAdmin() {
 
         try {
             setCargandoModal(true);
-            setError(null);
+            setError("");
 
             if (accion === "baja") {
                 await eliminarMascota(mascota.id);
@@ -310,10 +322,12 @@ function MascotasAdmin() {
             console.error("Error realizando la acción:", error);
 
             setToast({
-                mensaje: error.response?.data?.msg ||
-                    (accion === "baja"
+                mensaje: obtenerMensajeError(
+                    error,
+                    accion === "baja"
                         ? "No se ha podido dar de baja la mascota."
-                        : "No se ha podido dar de alta la mascota."),
+                        : "No se ha podido dar de alta la mascota."
+                ),
                 tipo: "error"
             });
         } finally {
@@ -324,10 +338,10 @@ function MascotasAdmin() {
     return (
         <section className="admin-mascotas">
 
-            {/* Encabezado. */}
+            {/* Encabezado de la página. */}
             <header className="admin-mascotas__cabecera">
                 <div>
-                    <h2>Gestión de mascotas</h2>
+                    <h1>Gestión de mascotas</h1>
                     <p>
                         Desde aquí podrás gestionar las mascotas de la protectora.
                     </p>
@@ -376,6 +390,7 @@ function MascotasAdmin() {
                     <h3>Editar mascota: {mascotaEditar.nombre}</h3>
 
                     <FormularioMascota
+                        key={mascotaEditar.id}
                         mascota={mascotaEditar}
                         especies={especies}
                         onSubmit={handleActualizar}
@@ -394,7 +409,7 @@ function MascotasAdmin() {
                 </div>
             )}
 
-            {/* Buscador y filtros. */}
+            {/* Buscador y filtros de administración. */}
             <section className="admin-mascotas__filtros">
                 <h3>Buscar y filtrar mascotas</h3>
 
@@ -446,18 +461,18 @@ function MascotasAdmin() {
                 </form>
             </section>
 
-            {/* Total de mascotas. */}
+            {/* Resumen del total de mascotas. */}
             <div className="admin-mascotas__resumen">
                 <span>Total de mascotas</span>
                 <strong>{total}</strong>
             </div>
 
-            {/* Errores del listado. */}
+            {/* Muestra los posibles errores del listado. */}
             {error && (
                 <p className="admin-mascotas__error" role="alert">{error}</p>
             )}
 
-            {/* Listado de mascotas. */}
+            {/* Resultados del listado. reutilizamos GridMascotas y le pasamos más propiedades porque necesitamos acciones administrativas*/}
             {cargando ? (
                 <p className="admin-mascotas__mensaje">
                     Cargando mascotas...
@@ -476,7 +491,7 @@ function MascotasAdmin() {
                 />
             )}
 
-            {/* Paginación. */}
+            {/* Paginación del listado. */}
             {!cargando && !error && totalPaginas > 1 && (
                 <Paginacion
                     pagina={pagina}
@@ -486,7 +501,7 @@ function MascotasAdmin() {
                 />
             )}
 
-            {/* Modal de confirmación. */}
+            {/* Modal para confirmar las acciones de alta y baja. */}
             {modal && (
                 <Modal
                     titulo={
@@ -505,7 +520,7 @@ function MascotasAdmin() {
                 />
             )}
 
-            {/* Notificación Toast. */}
+            {/* Notificación de éxito o error. */}
             {toast && (
                 <Toast
                     mensaje={toast.mensaje}
