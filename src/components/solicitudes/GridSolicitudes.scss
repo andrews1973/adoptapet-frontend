@@ -1,0 +1,7 @@
+@use "../../styles/abstracts" as *;
+
+.grid-solicitudes {
+    display: flex;
+    flex-direction: column;
+    gap: $espaciado-md;
+}

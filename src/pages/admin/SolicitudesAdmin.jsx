@@ -1,6 +1,5 @@
 
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
 
 // Servicios para consultar las solicitudes y actualizar su estado.
 import {
@@ -11,10 +10,9 @@ import {
 // Componentes reutilizables para confirmaciones y notificaciones.
 import Modal from "../../components/common/Modal.jsx";
 import Toast from "../../components/common/Toast.jsx";
+import GridSolicitudes from "../../components/solicitudes/GridSolicitudes.jsx";
 
-// Funciones auxiliares para mostrar estados, fechas y errores.
-import formatearEstadoSolicitud from "../../helpers/formatearEstadoSolicitud.js";
-import formatearFecha from "../../helpers/formatearFecha.js";
+// Funciones auxiliares para mostrar errores.
 import obtenerMensajeError from "../../helpers/obtenerMensajeError.js";
 
 import "./SolicitudesAdmin.scss";
@@ -143,98 +141,10 @@ function SolicitudesAdmin() {
                 <p>No hay solicitudes de adopción.</p>
             ) : (
                 // Recorrer las solicitudes y crear una tarjeta para cada una.
-                <div className="solicitudes-admin__lista">
-                    {solicitudesOrdenadas.map((solicitud) => (
-                        <article
-                            key={solicitud.id}
-                            className="solicitudes-admin__tarjeta"
-                        >
-                            <div>
-                                {/* Información de la mascota solicitada. */}
-                                <div>
-                                    <h3>{solicitud.mascota.nombre}</h3>
-
-                                    <strong>Código:</strong>{" "}
-                                    <Link
-                                        to={`/admin/mascotas/${solicitud.mascota.id}`}
-                                    >
-                                        {solicitud.mascota.codigoIdentificacion}
-                                    </Link>
-                                </div>
-
-                                {/* Datos de contacto del solicitante. */}
-                                <p>
-                                    <strong>Solicitante:</strong>{" "}
-                                    {solicitud.usuario.nombre}{" "}
-                                    {solicitud.usuario.apellidos}
-                                </p>
-
-                                <p>
-                                    <strong>Correo:</strong>{" "}
-                                    <a href={`mailto:${solicitud.usuario.email}`}>
-                                        {solicitud.usuario.email}
-                                    </a>
-                                </p>
-
-                                <p>
-                                    <strong>Teléfono:</strong>{" "}
-                                    {solicitud.usuario.telefono ? (
-                                        <a href={`tel:${solicitud.usuario.telefono}`}>
-                                            {solicitud.usuario.telefono}
-                                        </a>
-                                    ) : (
-                                        "No facilitado"
-                                    )}
-                                </p>
-
-                                {/* Información de la solicitud. */}
-                                <p>
-                                    <strong>Fecha:</strong>{" "}
-                                    {formatearFecha(solicitud.fechaSolicitud)}
-                                </p>
-
-                                <p>
-                                    <strong>Mensaje:</strong>{" "}
-                                    {solicitud.mensaje || "Sin mensaje"}
-                                </p>
-
-                                <p>
-                                    <strong>Estado:</strong>{" "}
-                                    {formatearEstadoSolicitud(solicitud.estado)}
-                                </p>
-                            </div>
-
-                            {/* Solo se puede aceptar o rechazar una solicitud pendiente. */}
-                            {solicitud.estado === "pendiente" && (
-                                <div className="solicitudes-admin__acciones">
-                                    <button
-                                        type="button"
-                                        onClick={() =>
-                                            handleSolicitarCambioEstado(
-                                                solicitud,
-                                                "aceptada"
-                                            )
-                                        }
-                                    >
-                                        Aceptar
-                                    </button>
-
-                                    <button
-                                        type="button"
-                                        onClick={() =>
-                                            handleSolicitarCambioEstado(
-                                                solicitud,
-                                                "rechazada"
-                                            )
-                                        }
-                                    >
-                                        Rechazar
-                                    </button>
-                                </div>
-                            )}
-                        </article>
-                    ))}
-                </div>
+                <GridSolicitudes
+                    solicitudes={solicitudesOrdenadas}
+                    onSolicitarCambioEstado={handleSolicitarCambioEstado}
+                />
             )}
 
             {/* Modal de confirmación para aceptar o rechazar. */}

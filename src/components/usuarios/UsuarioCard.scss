@@ -1,0 +1,15 @@
+@use "../../styles/abstracts" as *;
+
+.usuario-card {
+    // Etiqueta del rol del usuario.
+    &__rol {
+        display: inline-block;
+        padding: 0.25rem 0.6rem;
+        border-radius: $radio-pequeno;
+        background-color: $color-fondo-suave;
+        color: $color-principal-oscuro;
+        font-size: 0.85rem;
+        font-weight: $peso-seminegrita;
+        text-transform: capitalize;
+    }
+}

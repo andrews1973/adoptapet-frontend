@@ -1,3 +1,4 @@
+
 import { Link, useNavigate, useParams } from "react-router";
 import useMascota from "../../hooks/useMascota.js";
 import calcularEdad from "../../helpers/calcularEdad.js";
@@ -8,48 +9,50 @@ import SolicitudAdopcion from "../../components/mascotas/SolicitudAdopcion.jsx";
 import "./DetalleMascota.scss";
 
 function DetalleMascota({ modo = "publico" }) {
-    // Recuperamos el ID de la mascota desde la URL.
+
+    // Recuperar el ID de la mascota desde los parámetros de la URL.
     const { id } = useParams();
 
-    // Obtenemos los datos y estados mediante nuestro hook.
+    // Obtener la mascota y los estados de carga y error mediante el hook.
     const { mascota, cargando, error } = useMascota(id);
 
+    // Permite navegar a otras páginas de la aplicación.
     const navigate = useNavigate();
 
-    // Determina si la ficha se muestra en modo administración.
+    // Determinar si la ficha se muestra en administración.
     const esAdmin = modo === "admin";
 
-    // Volver a la página anterior o al listado de mascotas en administración.
+    // Volver siempre a la página anterior del historial.
     const handleVolver = () => {
-        if (esAdmin) {
-            navigate("/admin/mascotas");
-            return;
-        }
-
         navigate(-1);
     };
 
+    // Mostrar un mensaje mientras se cargan los datos.
     if (cargando) {
         return <p>Cargando información de la mascota...</p>;
     }
 
+    // Mostrar el error si falla la consulta.
     if (error) {
         return <p role="alert">{error}</p>;
     }
 
+    // Comprobar si no se ha encontrado la mascota.
     if (!mascota) {
         return <p>Mascota no encontrada.</p>;
     }
 
     return (
         <div className="detalle-mascota">
+
+            {/* Botón para volver a la página anterior. */}
             <button type="button" onClick={handleVolver}>
                 Volver
             </button>
 
             <section className="detalle-mascota__contenido">
 
-                {/* Imagen principal. */}
+                {/* Imagen principal de la mascota. */}
                 <div className="detalle-mascota__imagen">
                     {mascota.imagenUrl ? (
                         <img
@@ -61,7 +64,7 @@ function DetalleMascota({ modo = "publico" }) {
                     )}
                 </div>
 
-                {/* Información principal. */}
+                {/* Información general de la mascota. */}
                 <div className="detalle-mascota__informacion">
                     <h1>{mascota.nombre}</h1>
 
@@ -71,6 +74,7 @@ function DetalleMascota({ modo = "publico" }) {
                         {mascota.raza || "Sin raza"}
                     </p>
 
+                    {/* Características principales. */}
                     <div className="detalle-mascota__caracteristicas">
                         <div>
                             <span>Sexo</span>
@@ -87,7 +91,7 @@ function DetalleMascota({ modo = "publico" }) {
                             <strong>{calcularEdad(mascota.fechaNacimiento)}</strong>
                         </div>
 
-                        {/* Datos adicionales visibles únicamente en administración. */}
+                        {/* Mostrar datos adicionales únicamente en administración. */}
                         {esAdmin && (
                             <>
                                 <div>
@@ -107,17 +111,19 @@ function DetalleMascota({ modo = "publico" }) {
                         )}
                     </div>
 
+                    {/* Descripción de la mascota. */}
                     <div className="detalle-mascota__descripcion">
                         <h2>Sobre {mascota.nombre}</h2>
                         <p>{mascota.descripcion}</p>
                     </div>
 
+                    {/* Estado actual de la mascota. */}
                     <p className="detalle-mascota__estado">
                         Estado: {formatearEstadoMascota(mascota.estado)}
                     </p>
                 </div>
 
-                {/* Contacto y solicitud de adopción (solo modo público). */}
+                {/* Contacto y solicitud de adopción únicamente en modo público. */}
                 {!esAdmin && (
                     <>
                         <p className="detalle-mascota__contacto">
@@ -126,6 +132,7 @@ function DetalleMascota({ modo = "publico" }) {
                             <Link to="/contacto">Contacta con nosotros</Link>
                         </p>
 
+                        {/* Solo permitir solicitudes si la mascota está disponible. */}
                         {mascota.estado === "disponible" && (
                             <SolicitudAdopcion mascota={mascota} />
                         )}

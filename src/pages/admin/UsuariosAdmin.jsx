@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { getUsuariosAdmin } from "../../servicios/usuario.service.js";
 import obtenerMensajeError from "../../helpers/obtenerMensajeError.js";
 import Paginacion from "../../components/common/Paginacion.jsx";
+import GridUsuarios from "../../components/usuarios/GridUsuarios.jsx";
 
 import "./UsuariosAdmin.scss";
 
@@ -82,46 +83,7 @@ function UsuariosAdmin() {
                     No hay usuarios registrados.
                 </p>
             ) : (
-                <div className="admin-usuarios__tabla-contenedor">
-                    <table className="admin-usuarios__tabla">
-                        <thead>
-                            <tr>
-                                <th scope="col">Nombre y apellidos</th>
-                                <th scope="col">Email</th>
-                                <th scope="col">Teléfono</th>
-                                <th scope="col">Rol</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {usuarios.map((usuario) => (
-                                <tr key={usuario.id}>
-                                    <td>
-                                        {usuario.nombre} {usuario.apellidos}
-                                    </td>
-                                    <td>
-                                        <a href={`mailto:${usuario.email}`}>
-                                            {usuario.email}
-                                        </a>
-                                    </td>
-                                    <td>
-                                        {usuario.telefono ? (
-                                            <a href={`tel:${usuario.telefono}`}>
-                                                {usuario.telefono}
-                                            </a>
-                                        ) : (
-                                            "No facilitado"
-                                        )}
-                                    </td>
-                                    <td>
-                                        <span className="admin-usuarios__rol">
-                                            {usuario.rol.nombre}
-                                        </span>
-                                    </td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
+                <GridUsuarios usuarios={usuarios} />
             )}
 
             {/* Paginación. */}

@@ -1,0 +1,46 @@
+@use "../../styles/abstracts" as *;
+
+// Contenedor con scroll horizontal en pantallas pequeñas.
+.grid-usuarios {
+    @include tarjeta($radio: $radio-mediano);
+    overflow-x: auto;
+
+    &__tabla {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+
+        th,
+        td {
+            padding: $espaciado-md;
+            border-bottom: 1px solid $color-borde;
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: $color-fondo-suave;
+            color: $color-texto;
+            font-size: 0.9rem;
+            font-weight: $peso-seminegrita;
+            white-space: nowrap;
+        }
+
+        td {
+            color: $color-texto;
+            line-height: 1.5;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        a {
+            color: $color-principal;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}
