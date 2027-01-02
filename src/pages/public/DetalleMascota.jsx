@@ -1,11 +1,19 @@
-
+// Componentes y hooks de React Router para navegar y obtener parámetros de la URL.
 import { Link, useNavigate, useParams } from "react-router";
+
+// Hook personalizado para obtener los datos de una mascota.
 import useMascota from "../../hooks/useMascota.js";
+
+// Helpers para calcular y formatear los datos de la mascota.
 import calcularEdad from "../../helpers/calcularEdad.js";
 import formatearEstadoMascota from "../../helpers/formatearEstadoMascota.js";
 import formatearSexo from "../../helpers/formatearSexo.js";
 import formatearTamano from "../../helpers/formatearTamano.js";
+
+// Componente que permite solicitar la adopción de una mascota.
 import SolicitudAdopcion from "../../components/mascotas/SolicitudAdopcion.jsx";
+
+// Estilos específicos de la página de detalle de mascota.
 import "./DetalleMascota.scss";
 
 function DetalleMascota({ modo = "publico" }) {
